@@ -1,96 +1,33 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wisdom Sure Success — SSC 2027</title><meta name="description" content="Wisdom Sure Success SSC 2027 study app: books, videos, questions, model tests.">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#6d28d9">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#f6f3ff;color:#1e1b2e}
-body.dark{background:#14101f;color:#eee}header{position:sticky;top:0;background:#6d28d9;color:#fff;padding:14px 16px;z-index:5}
-h1{margin:0;font-size:22px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
-nav{display:flex;gap:6px;overflow:auto;padding:10px;background:#fff;position:sticky;top:74px;z-index:4}
-body.dark nav{background:#1e1830}nav button,.btn{border:1px solid #c4b5fd;background:#ede9fe;color:#4c1d95;padding:9px 13px;border-radius:999px;font-weight:700;cursor:pointer;white-space:nowrap}
-nav button.on{background:#6d28d9;color:#fff}main{max-width:980px;margin:auto;padding:14px}
-.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 4px #0001}body.dark .card{background:#211a36}
-input,select,textarea{width:100%;padding:11px;border:1px solid #c4b5fd;border-radius:10px;margin:6px 0;font:inherit;background:inherit;color:inherit}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.tag{font-size:12px;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:2px 8px}
-.small{font-size:13px;opacity:.8}.hide{display:none}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-a.btn{text-decoration:none;display:inline-block}progress{width:100%}
-</style></head><body>
-<header><h1>🎓 Wisdom Sure Success</h1><p>SSC 2027 • বই • ভিডিও • প্রশ্ন • মডেল টেস্ট</p></header>
-<nav id="tabs"></nav><main>
-<section id="tab-library">
- <div class="row"><input id="q" placeholder="🔎 বই / ভিডিও খুঁজুন…" style="flex:2"><select id="subj" style="flex:1"></select><select id="type" style="flex:1"><option value="">সব ধরন</option><option>বই / PDF</option><option>ভিডিও</option><option>মডেল টেস্ট</option></select>
- <button class="btn" onclick="location.reload()">🔄 রিফ্রেশ</button><button class="btn" onclick="document.body.classList.toggle('dark');save('dark',document.body.classList.contains('dark'))">🌙</button></div>
- <p class="small" id="count"></p><div class="grid" id="list"></div><button class="btn" id="more">আরো দেখাও</button>
- <p class="small">নোট: public version-এ ক্যাটালগ আছে; PDF/ভিডিও ফাইল এখানে bundle করা হয়নি — সেগুলো GitHub Release / আলাদা hosting থেকে যোগ হবে।</p>
-</section>
-<section id="tab-questions" class="hide"><h2>❓ প্রশ্ন</h2><div id="qlist"></div>
- <div class="card"><h3>নিজের প্রশ্ন যোগ করুন</h3><input id="nq" placeholder="প্রশ্ন"><input id="no" placeholder="অপশন (কমা দিয়ে: A,B,C,D)"><input id="na" placeholder="সঠিক উত্তর"><button class="btn" onclick="addQ()">যোগ করুন</button></div>
- <div class="row"><button class="btn" onclick="shareSel()">📤 বাছা প্রশ্ন শেয়ার</button><button class="btn" onclick="copySel()">📋 কপি</button><button class="btn" onclick="dlSel()">⬇️ ডাউনলোড</button></div></section>
-<section id="tab-test" class="hide"><h2>📝 মডেল টেস্ট</h2><div class="card">
- <label>প্রশ্ন সংখ্যা <select id="tn"><option>5</option><option selected>10</option><option>20</option></select></label>
- <label>সময় (মিনিট) <select id="tm"><option>5</option><option selected>10</option><option>20</option></select></label>
- <button class="btn" onclick="startTest(false)">▶️ টেস্ট শুরু</button> <button class="btn" onclick="startTest(true)">বাছা প্রশ্নে টেস্ট</button>
- <p id="timer"></p><div id="testbox"></div></div></section>
-<section id="tab-features" class="hide"><h2>⭐ ফিচার ১০০</h2><div class="grid" id="feat"></div></section>
-<section id="tab-github" class="hide"><h2>🐙 GitHub</h2><div class="card">
- <p>Public repository:</p><a class="btn" target="_blank" href="https://github.com/Munna-Hossain/wisdom-sure-success">GitHub Repository</a>
- <p class="small">GitHub Pages চালু হলে public link: https://munna-hossain.github.io/wisdom-sure-success/</p>
- <a class="btn" target="_blank" href="https://github.com/Munna-Hossain/wisdom-sure-success/releases">APK / Release ডাউনলোড</a></div></section>
-<section id="tab-ai" class="hide"><h2>🤖 ChatGPT</h2><div class="card">
- <p>ChatGPT আলাদা tab-এ খুলবে। app-এর ভিতরে চালাতে API key লাগবে।</p>
- <a class="btn" target="_blank" href="https://chatgpt.com/">ChatGPT খুলুন</a>
- <button class="btn" onclick="navigator.clipboard.writeText('SSC 2027 এর জন্য সহজ বাংলায় ১০টা MCQ বানাও, উত্তরসহ।');alert('Prompt কপি হইছে')">AI প্রশ্ন Prompt কপি</button></div></section>
-</main>
+<title>Wisdom Sure Success — SSC 2027</title><link rel="manifest" href="manifest.webmanifest">
+<style>body{font-family:system-ui,'Noto Sans Bengali',sans-serif;margin:0;background:#f4f6fb;color:#14213d}
+header{background:#1b2a6b;color:#fff;text-align:center;padding:18px 10px}header img{width:76px;height:76px;border-radius:50%;object-fit:cover}
+h1{margin:6px 0 2px;font-size:22px}header p{margin:0;opacity:.85}
+nav{display:flex;gap:8px;justify-content:center;padding:12px;position:sticky;top:0;background:#f4f6fb}
+nav button{border:0;border-radius:20px;padding:10px 18px;font-size:16px;background:#dde3f5;cursor:pointer}
+nav button.on{background:#1b2a6b;color:#fff}
+.wrap{max-width:720px;margin:auto;padding:0 12px 30px}
+input,select{width:100%;padding:12px;border:1px solid #c5cdea;border-radius:10px;font-size:16px;margin:6px 0;box-sizing:border-box}
+.card{background:#fff;border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 1px 4px #0002}
+.card b{font-size:17px}.meta{color:#667;font-size:14px;margin:4px 0 10px}
+a.btn{display:inline-block;background:#1b2a6b;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;margin-right:8px}
+a.dl{background:#e8ecfa;color:#1b2a6b}</style></head><body>
+<header><img src="logo.jpg" alt="WSS"><h1>Wisdom Sure Success</h1><p>SSC 2027 — বই, মডেল টেস্ট, রুটিন</p></header>
+<nav><button data-cat="বই" class="on">📚 বই</button><button data-cat="মডেল টেস্ট">📝 মডেল টেস্ট</button><button data-cat="রুটিন">🗓️ রুটিন</button></nav>
+<div class="wrap"><input id="q" placeholder="🔍 খুঁজুন…"><select id="sub"><option value="">সব বিষয়</option></select><div id="list"></div></div>
 <script>
-const CAT=[{"t": "Accounting Nogodan", "s": "ব্যবসায় শিক্ষা", "y": "বই / PDF"}, {"t": "Accounting Nogodan Model Test", "s": "ব্যবসায় শিক্ষা", "y": "মডেল টেস্ট"}, {"t": "Nogodan Part1", "s": "ব্যবসায় শিক্ষা", "y": "ভিডিও"}, {"t": "Nogodan Part2", "s": "ব্যবসায় শিক্ষা", "y": "ভিডিও"}, {"t": "Nogodan Part3", "s": "ব্যবসায় শিক্ষা", "y": "ভিডিও"}, {"t": "Nogodan Part4", "s": "ব্যবসায় শিক্ষা", "y": "ভিডিও"}, {"t": "Bangla 2Nd Paper Model Test  Full Book", "s": "বাংলা", "y": "মডেল টেস্ট"}, {"t": "Biology Ch3", "s": "জীববিজ্ঞান", "y": "বই / PDF"}, {"t": "Biology Ch3 Model Test", "s": "জীববিজ্ঞান", "y": "মডেল টেস্ট"}, {"t": "Biology Ch3 Part1 Cell Division Mitosis Prophase", "s": "জীববিজ্ঞান", "y": "ভিডিও"}, {"t": "Biology Ch3 Part2 Metaphase Anaphase Telophase Importance", "s": "জীববিজ্ঞান", "y": "ভিডিও"}, {"t": "Biology Ch3 Part3 Meiosis", "s": "জীববিজ্ঞান", "y": "ভিডিও"}, {"t": "Biology Ch3 Part4 Comparison Mcq", "s": "জীববিজ্ঞান", "y": "ভিডিও"}, {"t": "Boi Pora V2 Part1 Full", "s": "বাংলা", "y": "ভিডিও"}, {"t": "Boi Pora V2 Part2 Full", "s": "বাংলা", "y": "ভিডিও"}, {"t": "Wisdom Book Distribution Register", "s": "স্কুল / রুটিন", "y": "বই / PDF"}, {"t": "Completing Story Video01 Stories01 03", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video02 Stories04 06", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video03 Stories07 09", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video04 Stories10 12", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video05 Stories13 15", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video06 Stories16 18", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video07 Stories19 21", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video08 Stories22 24", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video09 Stories25 27", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video10 Stories28 30", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video11 Stories31 33", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video12 Stories34 36", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video13 Stories37 39", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video14 Stories40 42", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Video15 Stories43 45", "s": "English", "y": "ভিডিও"}, {"t": "Dialogue", "s": "English", "y": "বই / PDF"}, {"t": "Ict Suggestion  Upgraded", "s": "ICT", "y": "বই / PDF"}, {"t": "Islam Ch3 Ibadat", "s": "ইসলাম শিক্ষা", "y": "বই / PDF"}, {"t": "Islam Ch3 Model Test", "s": "ইসলাম শিক্ষা", "y": "মডেল টেস্ট"}, {"t": "Islam Ch3 Ibadat Part1", "s": "ইসলাম শিক্ষা", "y": "ভিডিও"}, {"t": "Islam Ch3 Ibadat Part2", "s": "ইসলাম শিক্ষা", "y": "ভিডিও"}, {"t": "Islam Ch3 Ibadat Part3", "s": "ইসলাম শিক্ষা", "y": "ভিডিও"}, {"t": "Islam Ch3 Ibadat Part4", "s": "ইসলাম শিক্ষা", "y": "ভিডিও"}, {"t": "Physics Ch4", "s": "পদার্থবিজ্ঞান", "y": "বই / PDF"}, {"t": "Physics Ch4 Model Test", "s": "পদার্থবিজ্ঞান", "y": "মডেল টেস্ট"}, {"t": "Physics Ch4 Part1", "s": "পদার্থবিজ্ঞান", "y": "ভিডিও"}, {"t": "Physics Ch4 Part2", "s": "পদার্থবিজ্ঞান", "y": "ভিডিও"}, {"t": "Physics Ch4 Part3", "s": "পদার্থবিজ্ঞান", "y": "ভিডিও"}, {"t": "Physics Ch4 Part4", "s": "পদার্থবিজ্ঞান", "y": "ভিডিও"}, {"t": "Polli Sahitya Story Part1", "s": "English", "y": "ভিডিও"}, {"t": "Polli Sahitya Story Part2", "s": "English", "y": "ভিডিও"}, {"t": "Pollisahitto Model Test", "s": "বাংলা", "y": "মডেল টেস্ট"}, {"t": "Prottyupokar", "s": "বাংলা", "y": "বই / PDF"}, {"t": "Prottyupokar Model Test", "s": "বাংলা", "y": "মডেল টেস্ট"}, {"t": "Prottyupokar Part1", "s": "বাংলা", "y": "ভিডিও"}, {"t": "Prottyupokar Part2", "s": "বাংলা", "y": "ভিডিও"}, {"t": "Wisdom Result Sheet", "s": "স্কুল / রুটিন", "y": "বই / PDF"}, {"t": "General Math Ch2 Set Function 25P", "s": "গণিত", "y": "বই / PDF"}, {"t": "Set Function Model Test", "s": "গণিত", "y": "মডেল টেস্ট"}, {"t": "Set Function Part 1", "s": "গণিত", "y": "ভিডিও"}, {"t": "Set Function Part 1 .Mp4.V2Tmp", "s": "গণিত", "y": "ভিডিও"}, {"t": "Set Function Part 2", "s": "গণিত", "y": "ভিডিও"}, {"t": "Set Function Part 2 .Mp4.V2Tmp", "s": "গণিত", "y": "ভিডিও"}, {"t": "Set Function Part 3", "s": "গণিত", "y": "ভিডিও"}, {"t": "Set Function Part 3 .Mp4.V2Tmp", "s": "গণিত", "y": "ভিডিও"}, {"t": "Set Function Part 4", "s": "গণিত", "y": "ভিডিও"}, {"t": "Set Function Part 4 .Mp4.V2Tmp", "s": "গণিত", "y": "ভিডিও"}, {"t": "Shohid Buddhijibi 14Dec School", "s": "স্কুল / রুটিন", "y": "ভিডিও"}, {"t": "Shohid Buddhijibi 14Dec Wss", "s": "অন্যান্য", "y": "ভিডিও"}, {"t": "Shompaddo  25P", "s": "গণিত", "y": "বই / PDF"}, {"t": "Shompaddo Model Test", "s": "গণিত", "y": "মডেল টেস্ট"}, {"t": "Shompaddo Part1 Triangle", "s": "গণিত", "y": "ভিডিও"}, {"t": "Shompaddo Part2 Quadrilateral", "s": "গণিত", "y": "ভিডিও"}, {"t": "Shompaddo Part3 Tangent", "s": "গণিত", "y": "ভিডিও"}, {"t": "Shompaddo Part4 Circles", "s": "গণিত", "y": "ভিডিও"}, {"t": "Bagjontro Page 10 Recreated", "s": "বাংলা", "y": "বই / PDF"}, {"t": "English 1St Paper 90 Day Plan", "s": "English", "y": "বই / PDF"}, {"t": "English 1St Paper Routine First 2 Weeks", "s": "English", "y": "বই / PDF"}, {"t": "English 2Nd Paper 90 Day Plan", "s": "English", "y": "বই / PDF"}, {"t": "English 2Nd Paper Routine First 2 Weeks", "s": "English", "y": "বই / PDF"}, {"t": "English 2Nd Paper Short Suggestion", "s": "English", "y": "বই / PDF"}, {"t": "English Sohoje Pass Guide", "s": "English", "y": "বই / PDF"}, {"t": "First 2 Weeks Routine All Subjects", "s": "স্কুল / রুটিন", "y": "বই / PDF"}, {"t": "Next 2 Weeks Routine All Subjects V2", "s": "স্কুল / রুটিন", "y": "বই / PDF"}, {"t": "Next 2 Weeks Routine All Subjects", "s": "স্কুল / রুটিন", "y": "বই / PDF"}, {"t": "Next 2 Weeks Routine Students Business", "s": "ব্যবসায় শিক্ষা", "y": "বই / PDF"}, {"t": "Next 2 Weeks Routine Students Science", "s": "স্কুল / রুটিন", "y": "বই / PDF"}, {"t": "Tag Question", "s": "English", "y": "বই / PDF"}, {"t": "Tag Question Model Test", "s": "English", "y": "মডেল টেস্ট"}, {"t": "Tag Question Rules Sheet", "s": "English", "y": "বই / PDF"}, {"t": "Tag Question Part1", "s": "English", "y": "ভিডিও"}, {"t": "Tag Question Part2", "s": "English", "y": "ভিডিও"}, {"t": "Tag Question Part3", "s": "English", "y": "ভিডিও"}, {"t": "Tag Question Part4", "s": "English", "y": "ভিডিও"}, {"t": "Week3 4 Book Status", "s": "অন্যান্য", "y": "বই / PDF"}, {"t": "Wisdom Admission Emotional", "s": "স্কুল / রুটিন", "y": "ভিডিও"}, {"t": "Wisdom Admission Emotional  V2", "s": "স্কুল / রুটিন", "y": "ভিডিও"}, {"t": "Wisdom Admission Emotional  V3", "s": "স্কুল / রুটিন", "y": "ভিডিও"}, {"t": "Wisdom Admission Story V2 Upgraded", "s": "English", "y": "ভিডিও"}, {"t": "Wisdom Kindergarten Nursery Syllabus Clean", "s": "স্কুল / রুটিন", "y": "বই / PDF"}, {"t": "Wisdom Kindergarten High School Nursery Syllabus Bw", "s": "স্কুল / রুটিন", "y": "বই / PDF"}, {"t": "Completing Story Videos  Completing Story Video01 Stories01 03 Mp4", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Videos  Completing Story Video02 Stories04 06 Mp4", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Videos  Completing Story Video03 Stories07 09 Mp4.Mp4.Tmp", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Videos  Completing Story Video04 Stories10 12 Mp4.Mp4.Tmp", "s": "English", "y": "ভিডিও"}, {"t": "Completing Story Videos  Completing Story Video05 Stories13 15 Mp4.Mp4.Tmp", "s": "English", "y": "ভিডিও"}, {"t": "Shompaddo Videos  Shompaddo Part1 Triangle Mp4", "s": "গণিত", "y": "ভিডিও"}, {"t": "Shompaddo Videos  Shompaddo Part2 Quadrilateral Mp4", "s": "গণিত", "y": "ভিডিও"}, {"t": "Shompaddo Videos  Shompaddo Part3 Tangent Mp4", "s": "গণিত", "y": "ভিডিও"}, {"t": "Shompaddo Videos  Shompaddo Part4 Circles Mp4", "s": "গণিত", "y": "ভিডিও"}, {"t": "Tag Question Videos  Tag Question Part1 Mp4", "s": "English", "y": "ভিডিও"}, {"t": "Tag Question Videos  Tag Question Part2 Mp4", "s": "English", "y": "ভিডিও"}, {"t": "Tag Question Videos  Tag Question Part3 Mp4", "s": "English", "y": "ভিডিও"}, {"t": "Tag Question Videos  Tag Question Part4 Mp4", "s": "English", "y": "ভিডিও"}], FEAT=["বই লাইব্রেরি", "ভিডিও লাইব্রেরি", "মডেল টেস্ট লাইব্রেরি", "বিষয় ফিল্টার", "সার্চ", "বুকমার্ক", "পড়ার প্রগ্রেস", "ডার্ক মোড", "রিফ্রেশ", "অফলাইন PWA", "প্রশ্ন ব্যাংক", "প্রশ্ন সিলেক্ট", "প্রশ্ন শেয়ার", "প্রশ্ন কপি", "প্রশ্ন ডাউনলোড", "নিজের প্রশ্ন যোগ", "MCQ প্র্যাকটিস", "উত্তর দেখা", "ব্যাখ্যা", "টাইমার টেস্ট", "স্কোর", "ভুল প্রশ্ন রিভিউ", "মডেল টেস্ট মেকার", "বাছা প্রশ্নে টেস্ট", "র‍্যান্ডম প্রশ্ন", "রুটিন ট্র্যাকার", "দিনের পড়া", "সাপ্তাহিক লক্ষ্য", "পরীক্ষার কাউন্টডাউন", "SSC 2027 রুটিন", "English 1st প্ল্যান", "English 2nd প্ল্যান", "গণিত ফোকাস", "পরিসংখ্যান প্র্যাকটিস", "সম্পাদ্য প্র্যাকটিস", "Tag Question প্র্যাকটিস", "Completing Story", "Dialogue প্র্যাকটিস", "Suffix-Prefix", "Changing Sentences", "বাংলা ১ম", "বাংলা ২য়", "পদার্থবিজ্ঞান", "জীববিজ্ঞান", "রসায়ন", "ICT", "ইসলাম শিক্ষা", "হিসাববিজ্ঞান", "কৃষি শিক্ষা", "বাংলাদেশ ও বিশ্বপরিচয়", "বোর্ড প্রশ্ন ট্যাগ", "গুরুত্বপূর্ণ প্রশ্ন", "অধ্যায়ভিত্তিক পড়া", "সাজেশন", "পাস টার্গেট ৬৬", "নম্বর হিসাব", "দুর্বল বিষয় ট্র্যাক", "স্টাডি স্ট্রিক", "নোট সেভ", "হাইলাইট নোট", "PDF ক্যাটালগ", "ভিডিও ক্যাটালগ", "অডিও ক্যাটালগ", "শেয়ার বাটন", "WhatsApp শেয়ার", "Facebook পেজ লিংক", "GitHub রিপো", "GitHub Pages", "APK রিলিজ লিংক", "ChatGPT বাটন", "AI প্রশ্ন প্রম্পট কপি", "শিক্ষক মোড", "স্কুল নোটিশ", "রেজাল্ট শিট", "বই বিতরণ রেজিস্টার", "ভর্তি তথ্য", "ক্লাস রুটিন", "পরীক্ষার রুটিন", "OMR প্র্যাকটিস", "CQ প্র্যাকটিস", "জ্ঞানমূলক প্রশ্ন", "অনুধাবনমূলক প্রশ্ন", "সৃজনশীল প্রশ্ন", "সংক্ষিপ্ত প্রশ্ন", "বহুনির্বাচনি", "ব্যাকরণ প্র্যাকটিস", "শব্দভান্ডার", "অনুবাদ প্র্যাকটিস", "প্যারাগ্রাফ", "ইমেইল রাইটিং", "কম্পোজিশন", "গল্প পড়া", "কবিতা পড়া", "সূত্র শিট", "ক্যালকুলেটর টিপস", "জ্যামিতি চিত্র", "বিজ্ঞান চিত্র", "রিভিশন চেকলিস্ট", "শেষ মুহূর্তের পড়া", "প্রগ্রেস রিপোর্ট"];
-const SEED=[
-{q:"2, 5, 8, 11, … পরের পদ কোনটি?",o:["13","14","15","16"],a:"14",s:"গণিত"},
-{q:"x²−5x+6=0 এর সমাধান কোনটি?",o:["2,3","1,6","−2,−3","5,6"],a:"2,3",s:"গণিত"},
-{q:"He ___ to school every day.",o:["go","goes","gone","going"],a:"goes",s:"English"},
-{q:"Tag question: You are a student, ___?",o:["aren't you","isn't you","don't you","won't you"],a:"aren't you",s:"English"},
-{q:"পানির রাসায়নিক সংকেত কোনটি?",o:["CO₂","H₂O","O₂","NaCl"],a:"H₂O",s:"বিজ্ঞান"},
-{q:"কোষের শক্তিঘর কোনটি?",o:["নিউক্লিয়াস","রাইবোসোম","মাইটোকন্ড্রিয়া","গলজি বস্তু"],a:"মাইটোকন্ড্রিয়া",s:"জীববিজ্ঞান"},
-{q:"বাংলাদেশের জাতীয় ফল কোনটি?",o:["আম","কাঁঠাল","লিচু","কলা"],a:"কাঁঠাল",s:"বাংলা"},
-{q:"কম্পিউটারের মস্তিষ্ক বলা হয় কোনটিকে?",o:["RAM","CPU","Monitor","Keyboard"],a:"CPU",s:"ICT"},
-{q:"বলের একক কোনটি?",o:["জুল","ওয়াট","নিউটন","প্যাসকেল"],a:"নিউটন",s:"পদার্থবিজ্ঞান"},
-{q:"12 এর 25% কত?",o:["2","3","4","6"],a:"3",s:"গণিত"}];
-const $=id=>document.getElementById(id);
-const load=(k,d)=>JSON.parse(localStorage.getItem('wss-'+k)||JSON.stringify(d));
-const save=(k,v)=>localStorage.setItem('wss-'+k,JSON.stringify(v));
-if(load('dark',false))document.body.classList.add('dark');
-let bm=new Set(load('bm',[])), prog=load('prog',{}), sel=new Set(load('sel',[])), myq=load('myq',[]);
-const tabs=[['library','📚 লাইব্রেরি'],['questions','❓ প্রশ্ন'],['test','📝 টেস্ট'],['features','⭐ ফিচার ১০০'],['github','🐙 GitHub'],['ai','🤖 ChatGPT']];
-$('tabs').innerHTML=tabs.map(([k,n],i)=>`<button class="${i?'':'on'}" onclick="show('${k}',this)">${n}</button>`).join('');
-function show(k,b){tabs.forEach(([x])=>$('tab-'+x).classList.toggle('hide',x!==k));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');scrollTo(0,0)}
-$('subj').innerHTML='<option value="">সব বিষয়</option>'+[...new Set(CAT.map(c=>c.s))].map(s=>`<option>${s}</option>`).join('');
-let shown=30;
-function render(){const q=$('q').value.toLowerCase(),s=$('subj').value,t=$('type').value;
- const r=CAT.filter(c=>(!s||c.s===s)&&(!t||c.y===t)&&c.t.toLowerCase().includes(q));
- $('count').textContent=r.length+' টি আইটেম • ⭐ বুকমার্ক '+bm.size;
- $('list').innerHTML=r.slice(0,shown).map(c=>`<div class="card"><b>${c.t}</b><p><span class="tag">${c.s}</span> <span class="tag">${c.y}</span></p>
- <label class="small"><input type="checkbox" style="width:auto" ${bm.has(c.t)?'checked':''} onchange="toggleBm('${c.t.replace(/'/g,"")}')"> ⭐ বুকমার্ক</label>
- <label class="small">প্রগ্রেস <input type="range" min="0" max="100" value="${prog[c.t]||0}" onchange="prog['${c.t.replace(/'/g,"")}']=this.value;save('prog',prog)"></label></div>`).join('');
- $('more').style.display=r.length>shown?'':'none'}
-function toggleBm(t){bm.has(t)?bm.delete(t):bm.add(t);save('bm',[...bm]);render()}
-['q','subj','type'].forEach(id=>$(id).oninput=()=>{shown=30;render()});$('more').onclick=()=>{shown+=30;render()};render();
-function allQ(){return SEED.concat(myq)}
-function renderQ(){$('qlist').innerHTML=allQ().map((x,i)=>`<div class="card"><label><input type="checkbox" style="width:auto" ${sel.has(i)?'checked':''} onchange="toggleSel(${i})"> <b>${i+1}. ${x.q}</b></label>
- <p class="small">${x.s||''} • ${x.o.join(' / ')}</p><details><summary>উত্তর</summary>${x.a}</details></div>`).join('')}
-function toggleSel(i){sel.has(i)?sel.delete(i):sel.add(i);save('sel',[...sel])}
-function addQ(){const q=$('nq').value.trim();if(!q)return;myq.push({q,o:$('no').value.split(',').map(x=>x.trim()),a:$('na').value,s:'নিজের প্রশ্ন'});save('myq',myq);renderQ()}
-function selText(){return [...sel].map(i=>allQ()[i]).filter(Boolean).map((x,i)=>`${i+1}. ${x.q}\n${x.o.join(' / ')}\nউত্তর: ${x.a}`).join('\n\n')||'কোনো প্রশ্ন বাছা হয়নি'}
-async function shareSel(){const t=selText();if(navigator.share)await navigator.share({title:'Wisdom Sure Success প্রশ্ন',text:t});else copySel()}
-function copySel(){navigator.clipboard.writeText(selText());alert('কপি হইছে')}
-function dlSel(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([selText()],{type:'text/plain'}));a.download='wss-questions.txt';a.click()}
-renderQ();
-let test=[],timerInt;
-function startTest(selected){let pool=selected?[...sel].map(i=>allQ()[i]).filter(Boolean):allQ().slice().sort(()=>Math.random()-.5);
- test=pool.slice(0,+$('tn').value);if(!test.length){alert('আগে প্রশ্ন বাছুন');return}
- $('testbox').innerHTML=test.map((x,i)=>`<div class="card"><b>${i+1}. ${x.q}</b>${x.o.map(o=>`<label style="display:block"><input type="radio" name="t${i}" value="${o}" style="width:auto"> ${o}</label>`).join('')}</div>`).join('')
- +'<button class="btn" onclick="submitTest()">জমা দিন</button>';
- let sec=+$('tm').value*60;clearInterval(timerInt);timerInt=setInterval(()=>{$('timer').textContent='⏱️ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(--sec<0){clearInterval(timerInt);submitTest()}},1000)}
-function submitTest(){clearInterval(timerInt);let sc=0;test.forEach((x,i)=>{const v=document.querySelector(`input[name=t${i}]:checked`);if(v&&v.value===x.a)sc++});
- $('testbox').innerHTML=`<h3>স্কোর: ${sc} / ${test.length}</h3>`+test.map((x,i)=>`<p>${i+1}. ${x.q}<br>সঠিক উত্তর: <b>${x.a}</b></p>`).join('');
- const h=load('scores',[]);h.push({d:new Date().toISOString(),sc,n:test.length});save('scores',h)}
-$('feat').innerHTML=FEAT.map((f,i)=>`<div class="card"><b>${i+1}.</b> ${f}</div>`).join('');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let items=[],cat='বই';
+const list=document.getElementById('list'),q=document.getElementById('q'),sub=document.getElementById('sub');
+function render(){
+ const subs=[...new Set(items.filter(x=>x.cat===cat).map(x=>x.sub))];
+ const cur=sub.value; sub.innerHTML='<option value="">সব বিষয়</option>'+subs.map(s=>'<option '+(s===cur?'selected':'')+'>'+s+'</option>').join('');
+ const f=items.filter(x=>x.cat===cat&&(!sub.value||x.sub===sub.value)&&(x.title+x.sub).includes(q.value.trim()));
+ list.innerHTML=f.length?f.map(x=>'<div class="card"><b>'+x.title+'</b><div class="meta">'+x.sub+' • PDF • '+x.mb+' MB</div><a class="btn" href="'+x.file+'" target="_blank" rel="noopener">পড়ুন</a><a class="btn dl" href="'+x.file+'" download>⬇ ডাউনলোড</a></div>').join('')
+ :'<p style="text-align:center">কিছু পাওয়া যায়নি</p>';
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;sub.value='';
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));render()});
+q.oninput=render;sub.onchange=render;
+fetch('catalogue.json').then(r=>r.json()).then(d=>{items=d;render()})
+ .catch(()=>list.innerHTML='<p style="text-align:center">লোড হয়নি, আবার চেষ্টা করুন</p>');
 </script></body></html>

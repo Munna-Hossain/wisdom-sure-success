@@ -1,0 +1,254 @@
+[
+ {
+  "cat": "বই",
+  "sub": "গণিত",
+  "title": "গণিত MCQ — শুধু প্রশ্ন (Vol 1)",
+  "file": "books/01.pdf",
+  "mb": 0.9
+ },
+ {
+  "cat": "বই",
+  "sub": "গণিত",
+  "title": "গণিত MCQ — উত্তর ও ব্যাখ্যা (Vol 2)",
+  "file": "books/02.pdf",
+  "mb": 1.0
+ },
+ {
+  "cat": "বই",
+  "sub": "গণিত",
+  "title": "সেট ও ফাংশন Easy Way",
+  "file": "books/03.pdf",
+  "mb": 0.7
+ },
+ {
+  "cat": "বই",
+  "sub": "গণিত",
+  "title": "সম্পাদ্য Easy Way",
+  "file": "books/04.pdf",
+  "mb": 0.4
+ },
+ {
+  "cat": "বই",
+  "sub": "বাংলা",
+  "title": "পল্লিসাহিত্য — মডেল টেস্ট বই",
+  "file": "books/05.pdf",
+  "mb": 0.1
+ },
+ {
+  "cat": "বই",
+  "sub": "বাংলা",
+  "title": "প্রত্যুপকার Easy Way",
+  "file": "books/06.pdf",
+  "mb": 0.3
+ },
+ {
+  "cat": "বই",
+  "sub": "ইংরেজি",
+  "title": "Changing Sentences Easy Way",
+  "file": "books/07.pdf",
+  "mb": 0.2
+ },
+ {
+  "cat": "বই",
+  "sub": "ইংরেজি",
+  "title": "Tag Question Easy Way",
+  "file": "books/08.pdf",
+  "mb": 0.3
+ },
+ {
+  "cat": "বই",
+  "sub": "ইংরেজি",
+  "title": "Tag Question Rules Sheet",
+  "file": "books/09.pdf",
+  "mb": 0.2
+ },
+ {
+  "cat": "বই",
+  "sub": "ইংরেজি",
+  "title": "Dialogue Easy Way",
+  "file": "books/10.pdf",
+  "mb": 0.3
+ },
+ {
+  "cat": "বই",
+  "sub": "ইংরেজি",
+  "title": "English 2nd Paper Short Suggestion",
+  "file": "books/11.pdf",
+  "mb": 0.6
+ },
+ {
+  "cat": "বই",
+  "sub": "পদার্থ",
+  "title": "পদার্থবিজ্ঞান অধ্যায় ৪ Easy Way",
+  "file": "books/12.pdf",
+  "mb": 0.6
+ },
+ {
+  "cat": "বই",
+  "sub": "জীববিজ্ঞান",
+  "title": "জীববিজ্ঞান অধ্যায় ৩ Easy Way",
+  "file": "books/13.pdf",
+  "mb": 0.8
+ },
+ {
+  "cat": "বই",
+  "sub": "ইসলাম",
+  "title": "ইসলাম শিক্ষা — ইবাদত",
+  "file": "books/14.pdf",
+  "mb": 0.4
+ },
+ {
+  "cat": "বই",
+  "sub": "ICT",
+  "title": "ICT Suggestion",
+  "file": "books/15.pdf",
+  "mb": 0.4
+ },
+ {
+  "cat": "বই",
+  "sub": "হিসাববিজ্ঞান",
+  "title": "হিসাববিজ্ঞান — নগদান বই",
+  "file": "books/16.pdf",
+  "mb": 0.2
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "বাংলা",
+  "title": "প্রত্যুপকার মডেল টেস্ট",
+  "file": "books/17.pdf",
+  "mb": 0.1
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "ইংরেজি",
+  "title": "Changing Sentences মডেল টেস্ট",
+  "file": "books/18.pdf",
+  "mb": 0.2
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "ইংরেজি",
+  "title": "Tag Question মডেল টেস্ট",
+  "file": "books/19.pdf",
+  "mb": 0.4
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "গণিত",
+  "title": "সেট ও ফাংশন মডেল টেস্ট",
+  "file": "books/20.pdf",
+  "mb": 0.2
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "গণিত",
+  "title": "সম্পাদ্য মডেল টেস্ট",
+  "file": "books/21.pdf",
+  "mb": 0.3
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "পদার্থ",
+  "title": "পদার্থবিজ্ঞান অধ্যায় ৪ মডেল টেস্ট",
+  "file": "books/22.pdf",
+  "mb": 0.1
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "জীববিজ্ঞান",
+  "title": "জীববিজ্ঞান অধ্যায় ৩ মডেল টেস্ট",
+  "file": "books/23.pdf",
+  "mb": 0.3
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "ইসলাম",
+  "title": "ইসলাম শিক্ষা মডেল টেস্ট",
+  "file": "books/24.pdf",
+  "mb": 0.1
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "হিসাববিজ্ঞান",
+  "title": "নগদান বই মডেল টেস্ট",
+  "file": "books/25.pdf",
+  "mb": 0.1
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "সাপ্তাহিক",
+  "title": "Week 3 সেট ক — বিজ্ঞান (প্রশ্ন)",
+  "file": "books/26.pdf",
+  "mb": 0.4
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "সাপ্তাহিক",
+  "title": "Week 3 সেট ক — উত্তর",
+  "file": "books/27.pdf",
+  "mb": 0.1
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "সাপ্তাহিক",
+  "title": "Week 3 সেট খ — বিজ্ঞান (প্রশ্ন)",
+  "file": "books/28.pdf",
+  "mb": 0.3
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "সাপ্তাহিক",
+  "title": "Week 3 সেট খ — উত্তর",
+  "file": "books/29.pdf",
+  "mb": 0.1
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "সাপ্তাহিক",
+  "title": "Week 3 সেট গ — ব্যবসায় (প্রশ্ন)",
+  "file": "books/30.pdf",
+  "mb": 0.3
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "সাপ্তাহিক",
+  "title": "Week 3 সেট গ — উত্তর",
+  "file": "books/31.pdf",
+  "mb": 0.1
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "সাপ্তাহিক",
+  "title": "Week 3 সেট ঘ — ব্যবসায় (প্রশ্ন)",
+  "file": "books/32.pdf",
+  "mb": 0.3
+ },
+ {
+  "cat": "মডেল টেস্ট",
+  "sub": "সাপ্তাহিক",
+  "title": "Week 3 সেট ঘ — উত্তর",
+  "file": "books/33.pdf",
+  "mb": 0.1
+ },
+ {
+  "cat": "রুটিন",
+  "sub": "সাপ্তাহিক",
+  "title": "Performance Result Sheet — Week 3",
+  "file": "books/34.pdf",
+  "mb": 0.2
+ },
+ {
+  "cat": "রুটিন",
+  "sub": "হাজিরা",
+  "title": "হাজিরা শিট — বাসা",
+  "file": "books/35.pdf",
+  "mb": 0.2
+ },
+ {
+  "cat": "রুটিন",
+  "sub": "হাজিরা",
+  "title": "হাজিরা শিট — স্কুল",
+  "file": "books/36.pdf",
+  "mb": 0.2
+ }
+]
