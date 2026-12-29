@@ -3,152 +3,342 @@
 <meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>Wisdom Sure Success — SSC 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hind Siliguri",sans-serif;background:#fdf8ec;color:#211d16;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hind Siliguri",sans-serif;background:#fdf8ec;color:#211d16;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3,.serif{font-family:"Noto Serif Bengali",serif;line-height:1.25}
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;min-height:40px}
 .wrap{max-width:1220px;margin:auto;padding:0 22px}
+/* ===== motion graphics keyframes ===== */
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(var(--r,0deg))}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes spineGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sway{0%,100%{transform:rotate(2.5deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-10px)}}
+@keyframes sparkRise{0%{transform:translateY(10px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-90px) scale(1.15) rotate(40deg);opacity:0}}
+@keyframes drawLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pageFlip{0%{transform:rotateY(0deg)}55%,100%{transform:rotateY(-178deg)}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 #be123c66}100%{box-shadow:0 0 0 30px #be123c00}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes lampGlow{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes dashMove{to{background-position-x:28px}}
+@keyframes eqBar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes shineSweep{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(240%) skewX(-18deg)}}
+@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+.reveal{opacity:1}
+.reveal.in{animation:riseIn .75s cubic-bezier(.2,.8,.25,1) both}
+/* ===== topbar / header ===== */
 .topbar{background:#1c1a15;color:#f5eeda;font-size:13px;padding:8px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .topbar b{color:#fbbf24}
 header{position:sticky;top:0;z-index:50;background:rgba(253,248,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid #eadfc6}
-.nav{display:flex;align-items:center;gap:26px;padding:12px 0}.logo{display:flex;gap:10px;align-items:center;margin-right:auto}
-.logoMark{width:42px;height:42px;border-radius:10px;background:#0f766e;color:#fff;display:grid;place-items:center;font-family:"Noto Serif Bengali";font-weight:900;font-size:20px}
+.nav{display:flex;align-items:center;gap:22px;padding:12px 0}.logo{display:flex;gap:10px;align-items:center;margin-right:auto}
+.logoMark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;display:grid;place-items:center;font-family:"Noto Serif Bengali";font-weight:900;font-size:20px;animation:bob 3.4s ease-in-out infinite}
 .logo b{font-family:"Noto Serif Bengali";font-size:20px;display:block;line-height:1}.logo small{color:#6b6252;font-size:11px}
-.nav nav{display:flex;gap:22px;font-weight:600}.nav nav a{padding:8px 2px}.nav nav a:first-child{color:#0f766e;border-bottom:3px solid #0f766e}
-.pill{background:#1c1a15;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700}
-.hero{padding:64px 0 70px;background:radial-gradient(700px 400px at 85% 20%,#fde9bd,transparent),#fdf8ec}
-.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.nav nav{display:flex;gap:20px;font-weight:600}.nav nav a{padding:8px 2px;position:relative}
+.nav nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:#0f766e;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav nav a:hover:after,.nav nav a:first-child:after{transform:scaleX(1)}
+.nav nav a:first-child{color:#0f766e}
+.searchPill{border:1.5px solid #cbbd97;background:#fffdf4;border-radius:999px;padding:8px 16px;font-weight:600}
+.pill{background:#1c1a15;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;transition:transform .25s}
+.pill:hover{transform:translateY(-2px) scale(1.03)}
+/* ===== hero ===== */
+.hero{padding:64px 0 74px;background:radial-gradient(700px 400px at 85% 20%,#fde9bd,transparent),#fdf8ec;position:relative;overflow:hidden}
+.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative}
 .kicker{color:#0f766e;font-weight:700}.red{color:#be123c}
-.hero h1{font-size:clamp(44px,6vw,76px);margin:10px 0}.hero h1 .red{box-shadow:inset 0 -14px 0 #fcd9a0}
+.hero h1{font-size:clamp(44px,6vw,76px);margin:10px 0}
+.hero h1 .red{position:relative;display:inline-block}
+.hero h1 .red:after{content:"";position:absolute;left:-2px;right:-2px;bottom:4px;height:15px;background:#fcd9a0;z-index:-1;border-radius:4px;transform-origin:left;animation:drawLine 1s .5s cubic-bezier(.2,.8,.25,1) both}
 .lead{font-size:20px;line-height:1.8;color:#4b4436;max-width:560px}
-.cta{display:inline-block;background:#0f766e;color:#fff;padding:15px 28px;border-radius:999px;font-weight:700;font-size:18px;box-shadow:0 12px 24px #0f766e33;margin-top:14px}
+.cta{display:inline-block;background:#0f766e;color:#fff;padding:15px 28px;border-radius:999px;font-weight:700;font-size:18px;box-shadow:0 12px 24px #0f766e33;margin-top:14px;transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 32px #0f766e44}
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:17px}.stats b{font-family:"Noto Serif Bengali";font-size:30px;color:#0f766e}
-/* bookshelf */
-.shelf{position:relative;padding:30px 10px 0}.spines{display:flex;align-items:flex-end;gap:7px;justify-content:center}
-.spine{width:52px;border-radius:6px 6px 0 0;color:#fff;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:700;font-size:14px;padding:12px 0;box-shadow:inset -6px 0 0 #0002}
-.board{height:16px;background:linear-gradient(#b07a45,#8a5a2e);border-radius:4px;box-shadow:0 10px 18px #0003}
-.float{position:absolute;background:#fff;border-radius:16px;box-shadow:0 12px 28px #0002;padding:12px 16px;font-weight:700}
+/* animated bookshelf */
+.shelf{position:relative;padding:44px 10px 0;transition:transform .3s ease-out;will-change:transform}
+.spines{display:flex;align-items:flex-end;gap:7px;justify-content:center;padding-right:120px}
+.spine{width:50px;border-radius:6px 6px 0 0;color:#fff;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:700;font-size:14px;padding:12px 0;box-shadow:inset -6px 0 0 #0002;transform-origin:bottom;animation:spineGrow .55s cubic-bezier(.2,.9,.3,1.2) both}
+.board{height:16px;background:linear-gradient(#b07a45,#8a5a2e);border-radius:4px;box-shadow:0 10px 18px #0003;position:relative;z-index:3}
+.frontBook{position:absolute;right:2%;bottom:14px;width:150px;height:212px;border-radius:6px 12px 12px 6px;background:linear-gradient(160deg,#15803d,#14532d);color:#fff;padding:16px 14px;box-shadow:-8px 14px 28px #0004,inset 6px 0 0 #0003;z-index:2;animation:sway 5.5s ease-in-out infinite;transform-origin:bottom center;text-align:center}
+.frontBook b{font-family:"Noto Serif Bengali";font-size:24px;display:block}
+.frontBook small{opacity:.9}
+.frontBook .art{margin:12px auto 8px;width:92px;height:74px;background:#fff8e7;border-radius:10px;display:grid;place-items:center;font-size:40px}
+.float{position:absolute;background:#fff;border-radius:18px;box-shadow:0 12px 28px #0002;width:60px;height:60px;display:grid;place-items:center;font-size:28px;z-index:4;animation:floaty 3.6s ease-in-out infinite}
+.spark{position:absolute;color:#f59e0b;font-size:18px;z-index:1;animation:sparkRise 3.4s ease-in infinite;pointer-events:none}
+/* marquee */
+.marquee{background:#0f766e;color:#fff;overflow:hidden;padding:11px 0;font-weight:700}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:marquee 26s linear infinite;white-space:nowrap}
+.marquee:hover .track{animation-play-state:paused}
+/* sections */
 section{padding:72px 0}.secKick{color:#be123c;font-weight:700}h2{font-size:clamp(32px,4.5vw,52px);margin:8px 0 14px}
 .two{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
 .videoCard{background:#2a1a12;color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px #0003}
-.videoCard .screen{padding:52px 30px;text-align:center;background:radial-gradient(400px 220px at 50% 0,#7c4a21,#2a1a12)}
-.play{width:74px;height:74px;border-radius:50%;background:#be123c;color:#fff;border:4px solid #fff;font-size:28px}
+.videoCard .screen{padding:52px 30px;text-align:center;position:relative;background:radial-gradient(400px 220px at 50% 0,#7c4a21,#2a1a12)}
+.videoCard .screen:before{content:"";position:absolute;inset:0;background:radial-gradient(220px 150px at 50% 38%,#fbbf2455,transparent 70%);animation:lampGlow 2.8s ease-in-out infinite}
+.star{position:absolute;color:#fde68a;font-size:13px;animation:twinkle 2.2s ease-in-out infinite}
+.play{width:74px;height:74px;border-radius:50%;background:#be123c;color:#fff;border:4px solid #fff;font-size:28px;position:relative;z-index:2;animation:pulseRing 1.8s ease-out infinite;transition:transform .2s}
+.play:hover{transform:scale(1.1)}
+.eq{display:none;gap:5px;justify-content:center;align-items:flex-end;height:34px;margin-top:16px;position:relative;z-index:2}
+.eq.on{display:flex}.eq i{width:7px;height:34px;background:#f59e0b;border-radius:4px;transform-origin:bottom;animation:eqBar .7s ease-in-out infinite}
 .videoCard .cap{background:#fff;color:#211d16;padding:20px 24px}
-.yellow{background:#f7c948;text-align:center;padding:70px 0 0;overflow:hidden}
-.openBook{margin:36px auto -10px;width:min(760px,92%);height:210px;background:linear-gradient(90deg,#fff8e7 49.6%,#d9c9a3 50%,#fffdf4 50.4%);border:8px solid #0f766e;border-bottom:0;border-radius:14px 14px 0 0;transform:perspective(700px) rotateX(18deg);display:grid;place-items:center;font-family:"Noto Serif Bengali";font-size:24px;padding:20px}
+/* yellow count + flipping open book */
+.yellow{background:linear-gradient(120deg,#f7c948,#fbbf24,#f59e0b);background-size:200% 200%;animation:gradShift 9s ease infinite;text-align:center;padding:70px 0 0;overflow:hidden}
+.openBook{margin:40px auto 0;width:min(760px,92%);height:230px;position:relative;perspective:1200px}
+.openBook .pages{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;border:8px solid #0f766e;border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden;background:#fffdf4}
+.openBook .pg{padding:26px 22px;font-family:"Noto Serif Bengali";font-size:21px;line-height:1.9;color:#4b4436}
+.openBook .pg:first-child{background:linear-gradient(90deg,#fff8e7,#fdf0d2);border-right:2px solid #d9c9a3}
+.flipPage{position:absolute;top:8px;right:8px;width:calc(50% - 10px);height:calc(100% - 8px);background:linear-gradient(90deg,#fffdf4,#fdf0d2);transform-origin:left center;animation:pageFlip 3.6s ease-in-out infinite;border-radius:0 8px 0 0;box-shadow:-6px 0 14px #0002;display:grid;place-items:center;font-size:44px}
+/* cards */
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
-.card{background:#fff;border-radius:22px;padding:28px;box-shadow:0 16px 36px #7a5a1e1f;position:relative}
-.num{position:absolute;top:-14px;right:22px;width:40px;height:40px;border-radius:50%;background:#f59e0b;display:grid;place-items:center;font-weight:800}
-.icon{font-size:38px}.card h3{font-size:24px;margin:10px 0}.card p{color:#554d3d;line-height:1.75;font-size:17px}
+.card{background:#fff;border-radius:22px;padding:28px;box-shadow:0 16px 36px #7a5a1e1f;position:relative;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 26px 46px #7a5a1e2e}
+.num{position:absolute;top:-14px;right:22px;width:40px;height:40px;border-radius:50%;background:#f59e0b;display:grid;place-items:center;font-weight:800;animation:popIn .6s both}
+.icon{font-size:38px;display:inline-block}.card:hover .icon{animation:wiggle .55s ease-in-out}
+.card h3{font-size:24px;margin:10px 0}.card p{color:#554d3d;line-height:1.75;font-size:17px}
+.stripVideo{margin-top:26px;background:#fff;border-radius:22px;box-shadow:0 16px 36px #7a5a1e1f;display:grid;grid-template-columns:340px 1fr;overflow:hidden}
+.stripVideo .thumb{background:linear-gradient(135deg,#fef3c7,#fde68a);display:grid;place-items:center;padding:34px;position:relative}
+.stripVideo .thumb .big{font-family:"Noto Serif Bengali";font-weight:900;font-size:30px;text-align:center;line-height:1.4}
+.stripVideo .thumb .big s{color:#be123c}
+.stripVideo .body{padding:30px 34px}
 .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
 .feat .card{border-top:7px solid var(--c)}
+.feat .icon{animation:bob 3s ease-in-out infinite}
 /* books */
 .booksSec{background:#fff7e0}
+.classGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0 8px}
+.classCard{border:0;text-align:left;background:#fff;border-radius:18px;padding:20px;box-shadow:0 12px 26px #7a5a1e1c;position:relative;overflow:hidden;transition:transform .28s,box-shadow .28s}
+.classCard:before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:var(--c)}
+.classCard:hover{transform:translateY(-6px) scale(1.02)}
+.classCard.on{outline:3px solid var(--c);transform:translateY(-4px)}
+.classCard b{font-family:"Noto Serif Bengali";font-size:20px;display:block;padding-right:66px;line-height:1.35}
+.classCard span{color:#6b6252;font-size:14px}
+.classCard .cnt{position:absolute;top:14px;right:14px;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 11px;font-weight:800;font-size:13px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
 .tools input{flex:1;min-width:220px;padding:13px 18px;border-radius:999px;border:2px solid #e3d3ac;font-family:inherit;font-size:16px;background:#fff}
-.chip{border:2px solid #e3d3ac;background:#fff;border-radius:999px;padding:9px 18px;font-weight:700}
+.chip{border:2px solid #e3d3ac;background:#fff;border-radius:999px;padding:9px 18px;font-weight:700;transition:transform .2s,background .2s}
+.chip:hover{transform:translateY(-2px)}
 .chip.on{background:#0f766e;color:#fff;border-color:#0f766e}
 .bookGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.book{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px #7a5a1e22;display:flex;flex-direction:column}
-.cover{height:190px;color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,var(--c),#1c1a15 160%)}
-.cover small{letter-spacing:.06em;font-weight:700;opacity:.9}.cover b{font-family:"Noto Serif Bengali";font-size:23px;line-height:1.35}
+.book{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px #7a5a1e22;display:flex;flex-direction:column;animation:riseIn .55s both;min-width:0;transition:transform .3s,box-shadow .3s}
+.book:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 26px 44px #7a5a1e30}
+.cover{height:190px;color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,var(--c),#1c1a15 165%);position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,#ffffff38,transparent);transform:translateX(-130%) skewX(-18deg)}
+.book:hover .cover:after{animation:shineSweep .9s ease}
+.cover small{letter-spacing:.05em;font-weight:700;opacity:.92}.cover b{font-family:"Noto Serif Bengali";font-size:23px;line-height:1.35}
 .book .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .book .info span{color:#6b6252;font-size:14px}.tag{align-self:flex-start;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700}
-.dark{background:linear-gradient(120deg,#12211d,#3a2a10);color:#fff;text-align:center}
+/* dark */
+.dark{background:linear-gradient(120deg,#12211d,#3a2a10,#12211d);background-size:200% 200%;animation:gradShift 12s ease infinite;color:#fff;text-align:center}
 .dark h2{color:#fff}.dark .gold{color:#fcd9a0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:38px 0}
-.steps div{border-top:2px dashed #f59e0b88;padding-top:22px;position:relative;line-height:1.7}
-.steps i{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:#f59e0b;color:#1c1a15;display:grid;place-items:center;font-style:normal;font-weight:800}
-.btnGold{background:#f59e0b;border:0;border-radius:999px;padding:15px 28px;font-weight:800;font-size:17px}
-.btnGhost{background:transparent;color:#fff;border:2px solid #ffffff88;border-radius:999px;padding:14px 26px;font-weight:700;font-size:17px;margin-left:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:44px 0}
+.steps div{padding-top:26px;position:relative;line-height:1.7}
+.steps div:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background-image:linear-gradient(90deg,#f59e0b 55%,transparent 45%);background-size:28px 3px;animation:dashMove 1.2s linear infinite}
+.steps i{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:#f59e0b;color:#1c1a15;display:grid;place-items:center;font-style:normal;font-weight:800;animation:bob 2.8s ease-in-out infinite}
+.btnGold{background:#f59e0b;border:0;border-radius:999px;padding:15px 28px;font-weight:800;font-size:17px;transition:transform .25s}
+.btnGold:hover{transform:translateY(-3px) scale(1.04)}
+.btnGhost{background:transparent;color:#fff;border:2px solid #ffffff88;border-radius:999px;padding:14px 26px;font-weight:700;font-size:17px;margin-left:10px;transition:transform .25s}
+.btnGhost:hover{transform:translateY(-3px)}
 .check{list-style:none;padding:0;line-height:2.1;font-size:18px}.check li:before{content:"✓ ";color:#0f766e;font-weight:900}
+.parentGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.parentCard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 16px 36px #7a5a1e1f;transition:transform .3s}
+.parentCard:hover{transform:translateY(-7px)}
+.parentCard .thumb{height:170px;display:grid;place-items:center;position:relative}
+.parentCard .thumb .play{width:58px;height:58px;font-size:21px}
+.parentCard .body{padding:20px 24px}.parentCard h3{margin:0 0 6px;font-size:23px}.parentCard p{color:#554d3d;line-height:1.7;margin:0}
 footer{background:#1c1a15;color:#d8cfba;padding:60px 0 0}
-.footGrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+.footGrid{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.15fr 1fr;gap:30px}
 footer h4{color:#fff;font-family:"Noto Serif Bengali";border-bottom:3px solid #f59e0b;display:inline-block;padding-bottom:5px}
-footer a{display:block;padding:6px 0}footer p{line-height:1.8}
+footer a{display:block;padding:6px 0;transition:transform .2s,color .2s}footer a:hover{transform:translateX(4px);color:#fcd9a0}
+footer p{line-height:1.8}
 .bottom{border-top:1px solid #ffffff22;margin-top:44px;padding:18px 0;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-@media(max-width:900px){.nav nav{display:none}.heroGrid,.two{grid-template-columns:1fr}.cards3,.feat,.steps{grid-template-columns:1fr}.bookGrid{grid-template-columns:repeat(2,1fr)}.footGrid{grid-template-columns:1fr 1fr}.spine{width:40px}}
-@media(max-width:520px){.bookGrid{grid-template-columns:1fr}.footGrid{grid-template-columns:1fr}.btnGhost{margin:10px 0 0}}
+@media(max-width:1000px){.nav nav{display:none}.footGrid{grid-template-columns:1fr 1fr 1fr}.classGrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.heroGrid,.two{grid-template-columns:1fr}.cards3,.feat,.steps{grid-template-columns:1fr}.bookGrid{grid-template-columns:repeat(2,1fr)}.stripVideo{grid-template-columns:1fr}.spine{width:38px}.spines{padding-right:104px}.frontBook{width:124px;height:178px}.searchPill{display:none}}
+@media(max-width:560px){.logo b{font-size:16px}.logo small{font-size:10px}.logoMark{width:36px;height:36px}.pill{padding:8px 13px;font-size:14px}.nav{gap:10px}.bookGrid,.parentGrid{grid-template-columns:1fr}.footGrid{grid-template-columns:1fr 1fr}.classGrid{grid-template-columns:repeat(2,1fr)}.btnGhost{margin:10px 0 0}.spine{width:30px;font-size:12px}.spines{padding-right:88px;gap:5px}.frontBook{width:104px;height:152px;padding:12px 10px}.frontBook b{font-size:19px}.frontBook .art{width:70px;height:54px;font-size:30px}.float{width:48px;height:48px;font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.openBtn{align-self:flex-start;margin-top:8px;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:700;transition:transform .2s}.openBtn:hover{transform:translateY(-2px) scale(1.04)}
+.modalBg{position:fixed;inset:0;background:#1c1a15aa;z-index:90;display:none;place-items:center;padding:20px}
+.modalBg.on{display:grid}
+.modal{background:#fffdf4;border-radius:24px;max-width:520px;width:100%;padding:34px;box-shadow:0 30px 70px #0006;animation:popIn .45s both;position:relative}
+.modal h3{font-size:30px;margin:6px 0 10px}.modal p{color:#554d3d;line-height:1.8;font-size:17px}
+.modal .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fef3c7;font-size:18px;font-weight:800}
 </style></head><body>
-<div class="topbar"><div class="wrap"><span>🎓 SSC 2027 · Science + Business Studies · বোর্ড প্রশ্নসহ</span><span><b>২৬</b> বই &nbsp;·&nbsp; <b>৬১৮</b> বাংলা MCQ &nbsp;·&nbsp; <b>৬৩৭</b> গণিত MCQ</span></div></div>
+<div class="topbar"><div class="wrap"><span>🎓 প্রথম থেকে দ্বাদশ শ্রেণির পাঠ্যবই · সম্পূর্ণ বাংলায় · বিনামূল্যে</span><span><b id="tbBooks">–</b>টি বই &nbsp;·&nbsp; <b>১২</b>টি শ্রেণি &nbsp;·&nbsp; <b>২৬</b>টি WSS বই &nbsp;·&nbsp; <b>২০০০+</b> MCQ</span></div></div>
 <header><div class="wrap nav">
-<a class="logo" href="#"><span class="logoMark">W</span><span><b>Wisdom Sure Success</b><small>Easy Way · SSC 2027</small></span></a>
+<a class="logo" href="#"><span class="logoMark">W</span><span><b>Wisdom Sure Success</b><small>অ্যানিমেশনে বাংলায় পাঠ্যবই · SSC 2027</small></span></a>
 <nav><a href="#">হোম</a><a href="#golpo">আমাদের কথা</a><a href="#books">বই ▾</a><a href="#video">ভিডিও লাইব্রেরি</a><a href="#shikkhok">শিক্ষকের সাহায্য ▾</a><a href="#jogajog">যোগাযোগ</a></nav>
-<a class="pill" href="#books">📚 বইয়ের তাক</a>
+<button class="searchPill" onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('q').focus()},600)">🔍 খুঁজুন</button>
+<a class="pill" href="#wss">📚 ড্যাশবোর্ড</a>
 </div></header>
 
 <div class="hero"><div class="wrap heroGrid">
-<div><div class="kicker">SSC 2027 · সম্পূর্ণ বাংলায় · বোর্ড প্রশ্ন ট্যাগসহ</div>
+<div class="reveal"><div class="kicker">প্রথম থেকে দ্বাদশ শ্রেণি · সম্পূর্ণ বাংলায়</div>
 <h1>বইয়ের পাতা এখন<br><span class="red">জীবন্ত!</span></h1>
-<p class="lead">প্রতিটি অধ্যায় এখানে দাগানো লাইন, বোর্ড প্রশ্ন, MCQ আর মডেল টেস্ট নিয়ে সাজানো। একজন ঘরের শিক্ষকের মতো ধাপে ধাপে, সহজ বাংলায় — A+ থেকে পাস, সবার জন্য।</p>
+<p class="lead">পাঠ্যবইয়ের প্রতিটি অধ্যায় এখানে হয়ে ওঠে অ্যানিমেশন, থ্রিডি মডেল, চার্ট আর খেলা। একজন ঘরের শিক্ষকের মতো ধাপে ধাপে, সহজ বাংলায় — বয়স বুঝে সাজানো। সঙ্গে SSC 2027-এর জন্য বোর্ড প্রশ্ন ট্যাগসহ Wisdom Sure Success-এর নিজের বই।</p>
 <a class="cta" href="#books">বইয়ের তাক খুলে দেখো</a>
-<div class="stats"><span><b>১৫+১৫</b> গদ্য-পদ্য</span><span><b>২৬</b> টি বই</span><span><b>২০০০+</b> MCQ</span></div></div>
-<div class="shelf"><div class="float" style="top:0;left:2%">🔬 বিজ্ঞান</div><div class="float" style="top:6px;right:2%">▶ ভিডিও</div>
-<div class="spines" id="spines"></div><div class="board"></div></div>
+<div class="stats"><span><b data-count="12">১২</b> টি শ্রেণি</span><span><b data-count="155" id="statBooks">১৫৫</b> টি বই</span><span><b data-count="26">২৬</b> টি WSS বই</span><span><b data-count="2000" data-plus="1">২০০০+</b> MCQ</span></div></div>
+<div class="shelf" id="shelf">
+<div class="float" style="top:0;left:4%;--r:-6deg">🔬</div>
+<div class="float" style="top:-6px;right:16%;--r:5deg;animation-delay:.7s">🧊</div>
+<div class="float" style="top:120px;left:38%;--r:-3deg;animation-delay:1.3s">▶️</div>
+<div class="float" style="top:170px;right:0;--r:6deg;animation-delay:1.9s">📋</div>
+<span class="spark" style="left:12%;bottom:120px">✦</span><span class="spark" style="left:46%;bottom:90px;animation-delay:1.1s">✦</span><span class="spark" style="right:24%;bottom:150px;animation-delay:2s">✦</span>
+<div class="spines" id="spines"></div>
+<div class="frontBook"><b>বিজ্ঞান</b><small>নবম-দশম শ্রেণি</small><div class="art">🌺</div><small>Wisdom Sure Success</small></div>
+<div class="board"></div></div>
 </div></div>
 
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
 <section id="golpo"><div class="wrap two">
-<div><div class="secKick">আমাদের গল্প</div><h2>যে জানালায়<br>আলো জ্বলে</h2>
-<p class="lead">রাত এগারোটা। পুরো গ্রাম ঘুমিয়ে গেছে, শুধু একটা জানালায় আলো। পাশে বসে বুঝিয়ে দেওয়ার কেউ নেই — Wisdom Sure Success সেই শিক্ষক, যে সবসময় পাশে থাকে।</p></div>
-<div class="videoCard" id="video"><div class="screen"><div class="serif" style="font-size:34px;margin-bottom:18px">যে জানালায় আলো জ্বলে</div><button class="play" onclick="this.textContent='❚❚';document.getElementById('vmsg').textContent='ভিডিও লাইব্রেরি শীঘ্রই আসছে — আপাতত বইয়ের তাক থেকে পড়া শুরু করো।'">▶</button><div style="margin-top:16px"><span style="background:#0f766e;padding:8px 20px;border-radius:999px;font-weight:700">বিনামূল্যে সব পড়া</span></div></div>
-<div class="cap"><h3 style="margin:0">ভিডিওটি দেখো</h3><p id="vmsg" style="color:#6b6252;margin:6px 0 0">Wisdom Sure Success-এ কী কী আছে, এক গল্পে</p></div></div>
+<div class="reveal"><div class="secKick">আমাদের গল্প</div><h2>যে জানালায়<br>আলো জ্বলে</h2>
+<p class="lead">রাত এগারোটা। পুরো গ্রাম ঘুমিয়ে গেছে, শুধু একটা জানালায় আলো। পাশে বসে বুঝিয়ে দেওয়ার কেউ নেই। এই গল্পটা মায়ার, আর হয়তো তোমার চেনা কারও।</p></div>
+<div class="videoCard reveal" id="video"><div class="screen">
+<span class="star" style="top:22px;left:36px">✦</span><span class="star" style="top:44px;right:52px;animation-delay:.6s">✦</span><span class="star" style="bottom:70px;left:70px;animation-delay:1.2s">✦</span><span class="star" style="top:90px;left:22%;animation-delay:1.7s">✦</span>
+<div class="serif" style="font-size:34px;margin-bottom:18px;position:relative;z-index:2">যে জানালায় আলো জ্বলে</div>
+<button class="play" id="playBtn" aria-label="ভিডিও চালাও">▶</button>
+<div class="eq" id="eq"><i></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.5s"></i></div>
+<div style="margin-top:16px;position:relative;z-index:2"><span style="background:#0f766e;padding:8px 20px;border-radius:999px;font-weight:700">বিনামূল্যে সব পড়া</span></div></div>
+<div class="cap"><h3 style="margin:0">ভিডিওটি দেখো</h3><p id="vmsg" style="color:#6b6252;margin:6px 0 0">Wisdom Sure Success-এ কী কী আছে, এক গল্পে — ভিডিও শীঘ্রই আসছে</p></div></div>
 </div></section>
 
-<div class="yellow"><div class="wrap"><h2>গুনে দেখো, আমরা এখন কতজন</h2><p style="font-size:19px">যাঁরা পড়ান আর যারা পড়ে, সবাইকে নিয়ে Wisdom-এর পরিবার।<br><b class='serif' style='font-size:28px'>২৬টি বই · ২০০০+ MCQ · ৯ জন শিক্ষার্থী · ৩টি কোচিং ক্লাস</b></p>
-<div class="openBook">📖 &nbsp;বাংলা · গণিত · ইংরেজি · বিজ্ঞান · হিসাববিজ্ঞান</div></div></div>
+<div class="yellow"><div class="wrap reveal"><h2>গুনে দেখো, আমরা এখন কতজন</h2>
+<p style="font-size:19px">যাঁরা পড়ান আর যারা পড়ে, সবাইকে নিয়ে Wisdom-এর পরিবার।<br>
+<b class="serif" style="font-size:28px"><span data-count="12">১২</span>টি শ্রেণি · <span id="yellowBooks">১৫৫</span>টি বই · ২৬টি WSS বই · ২০০০+ MCQ · ৯ জন শিক্ষার্থী · ৩টি কোচিং ক্লাস</b></p>
+<div class="openBook"><div class="pages">
+<div class="pg">বাংলা · গণিত<br>ইংরেজি · বিজ্ঞান<br>হিসাববিজ্ঞান</div>
+<div class="pg" id="flipWord">পদার্থবিজ্ঞান<br>রসায়ন · জীববিজ্ঞান<br>উচ্চতর গণিত</div>
+</div><div class="flipPage">📖</div></div>
+</div></div>
 
-<section><div class="wrap"><div class="secKick">কীভাবে শিখবে</div><h2>তিন ধাপে পৌঁছে যাও তোমার অধ্যায়ে</h2>
+<section><div class="wrap"><div class="secKick reveal">কীভাবে শিখবে</div><h2 class="reveal">তিন ধাপে পৌঁছে যাও তোমার অধ্যায়ে</h2>
 <div class="cards3">
-<div class="card"><span class="num">১</span><div class="icon">🎓</div><h3>বিষয় বাছো</h3><p>বাংলা, গণিত, ইংরেজি, পদার্থ, রসায়ন, জীববিজ্ঞান, হিসাববিজ্ঞান — তোমার বিষয়ের বাক্সে চাপ দাও।</p></div>
-<div class="card"><span class="num">২</span><div class="icon">📚</div><h3>বই বাছো</h3><p>A+ One Book, Short Version, Super MCQ, মডেল টেস্ট — প্রচ্ছদ দেখে বইটি খোলো।</p></div>
-<div class="card"><span class="num">৩</span><div class="icon">▶️</div><h3>অধ্যায় পড়ো, দেখো, খেলো</h3><p>দাগানো লাইন পড়ো, বোর্ড প্রশ্ন দেখো, MCQ দিয়ে নিজেকে যাচাই করো।</p></div>
-</div></div></section>
+<div class="card reveal"><span class="num">১</span><div class="icon">🎓</div><h3>শ্রেণি বাছো</h3><p>তাকে সাজানো আছে প্রথম থেকে দ্বাদশ শ্রেণি (নবম-দশম আর একাদশ-দ্বাদশের বই একসাথে)। তোমার শ্রেণির বাক্সে চাপ দাও।</p></div>
+<div class="card reveal"><span class="num">২</span><div class="icon">📚</div><h3>বই বাছো</h3><p>বাংলা, গণিত, বিজ্ঞান… তোমার পাঠ্যবইয়ের প্রচ্ছদ দেখে বইটি খোলো।</p></div>
+<div class="card reveal"><span class="num">৩</span><div class="icon">▶️</div><h3>অধ্যায় পড়ো, দেখো, খেলো</h3><p>সূচিপত্র থেকে অধ্যায় বেছে নাও — ভিডিও-দৃশ্য দেখো, মডেল ঘোরাও, কুইজ দাও।</p></div>
+</div>
+<div class="stripVideo reveal"><div class="thumb"><div class="big"><s>পারি না</s><br><span style="color:#be123c">এখনো পারি</span><br><span style="color:#0f766e;font-size:22px">কীভাবে শিখবে</span></div></div>
+<div class="body"><h3 style="font-size:27px;margin:0 0 10px">কীভাবে শিখবে: পাঁচটি সহজ উপায়</h3>
+<p style="color:#554d3d;line-height:1.8;font-size:17px;margin:0">“আমাকে দিয়ে হবে না” বলে খাতা ছুড়ে ফেলেছিল নিলয়। তারপর দাদির কাঁথার ফোঁড় দেখে সে শিখল, কীভাবে শিখতে হয়।</p>
+<button class="play" style="width:56px;height:56px;font-size:20px;margin-top:16px" onclick="document.getElementById('video').scrollIntoView({behavior:'smooth'})" aria-label="ভিডিও দেখো">▶</button></div></div>
+</div></section>
 
 <section class="booksSec" id="books"><div class="wrap">
-<div class="secKick">আমার বইয়ের তাক</div><h2>Wisdom Sure Success-এর সব বই</h2>
-<p class="lead">Munna Hossain-এর তৈরি SSC 2027 বই — বোর্ড প্রশ্ন ট্যাগসহ, যাচাই না হলে “গুরুত্বপূর্ণ”। খুঁজো বা বিষয় বেছে নাও।</p>
-<div class="tools"><input id="q" type="search" placeholder="🔍 বই খুঁজুন — যেমন: বাংলা, MCQ, হিসাববিজ্ঞান…" aria-label="বই খুঁজুন"><span id="chips"></span></div>
+<div class="secKick reveal">বইয়ের তাক</div><h2 class="reveal">প্রথম থেকে দ্বাদশ — সব শ্রেণির সব বই</h2>
+<p class="lead reveal">শ্রেণির বাক্সে চাপ দিলেই সেই শ্রেণির সব পাঠ্যবই নিচে সাজিয়ে আসবে। খুঁজেও বের করতে পারো।</p>
+<div class="classGrid" id="classGrid"></div>
+<div class="tools"><input id="q" type="search" placeholder="🔍 বই খুঁজুন — যেমন: বাংলা, গণিত, হিসাববিজ্ঞান…" aria-label="বই খুঁজুন"></div>
 <p id="count" style="font-weight:700;color:#0f766e"></p>
 <div class="bookGrid" id="grid"></div>
 <p id="empty" style="display:none;font-size:18px">এই নামে বই পাওয়া যায়নি — অন্য শব্দে খুঁজে দেখো।</p>
 </div></section>
 
-<section style="padding-top:20px"><div class="wrap"><div class="secKick">পাঠে যা থাকে</div><h2>প্রতিটি অধ্যায় যেন একটি ছোট্ট অভিযান</h2>
-<p class="lead">বইয়ের কথাগুলোই থাকে — শুধু বোঝানো হয় চোখে দেখে, হাতে-কলমে করে।</p>
+<section id="wss"><div class="wrap">
+<div class="secKick reveal">আমার বই</div><h2 class="reveal">Wisdom Sure Success-এর SSC 2027 বই</h2>
+<p class="lead reveal">Munna Hossain-এর তৈরি বই — বোর্ড প্রশ্ন ট্যাগসহ, যাচাই না হলে “গুরুত্বপূর্ণ”। বিষয় বেছে নাও।</p>
+<div class="tools"><span id="chips"></span></div>
+<p id="wssCount" style="font-weight:700;color:#0f766e"></p>
+<div class="bookGrid" id="wssGrid"></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap"><div class="secKick reveal">পাঠে যা থাকে</div><h2 class="reveal">প্রতিটি অধ্যায় যেন একটি ছোট্ট অভিযান</h2>
+<p class="lead reveal">বইয়ের কথাগুলোই থাকে — শুধু বোঝানো হয় চোখে দেখে, হাতে-কলমে করে।</p>
 <div class="feat" id="feat"></div></div></section>
 
-<section class="dark"><div class="wrap">
+<section class="dark"><div class="wrap reveal">
 <div style="color:#fcd9a0;font-weight:700">তুমিও হতে পারো কারো শিক্ষক</div>
 <h2>তোমার বানানো একটি ভিডিও, <span class="gold">হাজারো শিক্ষার্থীর আলো</span></h2>
+<p style="font-size:18px;line-height:1.8;max-width:760px;margin:auto">“দেওয়ায় কেউ নেই? তোমার বানানো ছোট্ট একটা ভিডিও হয়তো সেই রাতে তার শিক্ষক হয়ে উঠবে।”</p>
 <div class="steps"><div><i>১</i>বইয়ের তাক থেকে যেকোনো পাঠ খোলো</div><div><i>২</i>পাতার নিচে ভিডিও বানাও চাপো</div><div><i>৩</i>নিজের মতো করে বানিয়ে জমা দাও; অনুমোদনের পর সবাই দেখবে</div></div>
-<button class="btnGold" onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">▶ বই থেকে শুরু করো</button>
+<button class="btnGold" onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">▶ কীভাবে ভিডিও বানাবো?</button>
 <button class="btnGhost" onclick="document.getElementById('video').scrollIntoView({behavior:'smooth'})">বানানো ভিডিওগুলো দেখো</button>
 </div></section>
 
 <section id="shikkhok"><div class="wrap two">
-<div><div class="secKick">অভিভাবক ও শিক্ষকদের জন্য</div><h2>পাঠ্যবইয়ের সঙ্গে,<br>পাঠ্যবইয়ের বদলে নয়</h2>
-<p class="lead">প্রতিটি পাঠ NCTB পাঠ্যবইয়ের অধ্যায় অনুসরণ করে তৈরি — সংজ্ঞা, উদাহরণ, কাজ ও অনুশীলনী বইয়ের মতোই।</p>
+<div class="reveal"><div class="secKick">অভিভাবক ও শিক্ষকদের জন্য</div><h2>পাঠ্যবইয়ের সঙ্গে,<br>পাঠ্যবইয়ের বদলে নয়</h2>
+<p class="lead">প্রতিটি পাঠ জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের পাঠ্যবইয়ের অধ্যায় অনুসরণ করে তৈরি — সংজ্ঞা, উদাহরণ, কাজ ও অনুশীলনী বইয়ের মতোই। অ্যানিমেশন আর খেলা শুধু বোঝাটাকে সহজ করে। পরীক্ষার উত্তরে বইয়ের ভাষাই লিখতে উৎসাহ দিন।</p>
 <ul class="check"><li>কোনো লগইন বা টাকা লাগে না</li><li>মোবাইলেও চলে</li><li>একের পর এক নতুন অধ্যায় যোগ হচ্ছে</li></ul></div>
-<div class="cards3" style="grid-template-columns:1fr 1fr;margin:0">
-<div class="card"><div class="icon">👨‍👧</div><h3>অভিভাবকদের জন্য</h3><p>এক প্রবাসী বাবা নিজে শিখে নেন মেয়ের পড়া।</p></div>
-<div class="card"><div class="icon">👨‍🏫</div><h3>শিক্ষকদের জন্য</h3><p>এক শিক্ষা অফিসার ফিরে পান তাঁর পুরোনো স্যারকে।</p></div>
+<div class="parentGrid">
+<div class="parentCard reveal"><div class="thumb" style="background:linear-gradient(120deg,#3b82f6 50%,#fb923c 50%)"><span class="serif" style="position:absolute;top:14px;left:16px;color:#fff;font-weight:800">ক্লাস থ্রি</span><span class="serif" style="position:absolute;top:14px;right:16px;color:#fff;font-weight:800">ক্লাস ফোর</span><button class="play" onclick="document.getElementById('video').scrollIntoView({behavior:'smooth'})" aria-label="অভিভাবকদের ভিডিও">▶</button><span style="position:absolute;bottom:12px;background:#1c1a15;color:#fff;padding:4px 14px;border-radius:999px;font-weight:700">বাবা এখন মেয়ের ছাত্র</span></div>
+<div class="body"><h3>অভিভাবকদের জন্য</h3><p>এক প্রবাসী বাবা নিজে শিখে নেন মেয়ের ক্লাস ফোরের পড়া।</p></div></div>
+<div class="parentCard reveal"><div class="thumb" style="background:repeating-conic-gradient(from 0deg at 50% 50%,#f472b6 0 18deg,#fbbf24 18deg 36deg)"><button class="play" onclick="document.getElementById('video').scrollIntoView({behavior:'smooth'})" aria-label="শিক্ষকদের ভিডিও">▶</button><span style="position:absolute;bottom:12px;background:#1c1a15;color:#fff;padding:4px 14px;border-radius:999px;font-weight:700">অফিসের দেওয়ালে স্যারের ছবি কেন?</span></div>
+<div class="body"><h3>শিক্ষকদের জন্য</h3><p>এক শিক্ষা অফিসার ফিরে পান তাঁর পুরোনো স্যারকে।</p></div></div>
 </div></div></section>
 
 <footer id="jogajog"><div class="wrap">
-<div style="text-align:center;margin-bottom:36px"><span class="logoMark" style="display:inline-grid">W</span> <b class="serif" style="font-size:28px;color:#fff">Wisdom Sure Success</b><div>Easy Way · SSC 2027</div></div>
+<div style="text-align:center;margin-bottom:36px"><span class="logoMark" style="display:inline-grid">W</span> <b class="serif" style="font-size:28px;color:#fff">Wisdom Sure Success</b><div>অ্যানিমেশনে বাংলায় পাঠ্যবই · Easy Way · SSC 2027</div></div>
 <div class="footGrid">
-<div><p>SSC 2027-এর প্রতিটি অধ্যায় দাগানো লাইন, বোর্ড প্রশ্ন আর MCQ-তে সহজ বাংলায়। যার বাড়িতে গৃহশিক্ষক নেই, তার জন্যও একজন শিক্ষক।</p><p><a href="https://www.facebook.com/WisdomSchool2011" target="_blank" rel="noopener">📘 Facebook পেজ — Wisdom School</a></p></div>
-<div><h4>Wisdom Sure Success</h4><a href="#golpo">আমাদের কথা</a><a href="#books">বইয়ের তাক</a><a href="#video">ভিডিও লাইব্রেরি</a><a href="#shikkhok">শিক্ষকের সাহায্য</a></div>
-<div><h4>বিষয়</h4><a href="#books">বাংলা ১ম ও ২য়</a><a href="#books">গণিত ও উচ্চতর গণিত</a><a href="#books">ইংরেজি ১ম ও ২য়</a><a href="#books">বিজ্ঞান বিভাগ</a><a href="#books">ব্যবসায় শিক্ষা</a></div>
-<div><h4>সাহায্য</h4><a href="#books">A+ বই</a><a href="#books">পাস বই</a><a href="#books">মডেল টেস্ট</a><a href="#jogajog">যোগাযোগ</a></div>
+<div><p>জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের বই ধরে প্রথম থেকে দ্বাদশ শ্রেণির প্রতিটি অধ্যায় অ্যানিমেশন, খেলা আর কুইজে সহজ বাংলায়, একেবারে বিনামূল্যে। যার বাড়িতে গৃহশিক্ষক নেই, তার জন্যও একজন শিক্ষক।</p>
+<p><a href="https://www.facebook.com/WisdomSchool2011" target="_blank" rel="noopener">📘 Facebook পেজ — Wisdom School</a></p></div>
+<div><h4>Wisdom Sure Success</h4><a href="#golpo">আমাদের কথা</a><a href="#video">ভিডিও লাইব্রেরি</a><a href="#wss">আমার বই</a><a href="#books">বইয়ের তাক</a><a href="#jogajog">যোগাযোগ</a></div>
+<div><h4>প্রাথমিক</h4><a href="#books" data-cls="0">প্রথম শ্রেণি</a><a href="#books" data-cls="1">দ্বিতীয় শ্রেণি</a><a href="#books" data-cls="2">তৃতীয় শ্রেণি</a><a href="#books" data-cls="3">চতুর্থ শ্রেণি</a><a href="#books" data-cls="4">পঞ্চম শ্রেণি</a></div>
+<div><h4>মাধ্যমিক ও উচ্চমাধ্যমিক</h4><a href="#books" data-cls="5">ষষ্ঠ শ্রেণি</a><a href="#books" data-cls="6">সপ্তম শ্রেণি</a><a href="#books" data-cls="7">অষ্টম শ্রেণি</a><a href="#books" data-cls="8">নবম-দশম শ্রেণি</a><a href="#books" data-cls="9">একাদশ-দ্বাদশ শ্রেণি</a></div>
+<div><h4>অ্যাকাউন্ট ও সহায়তা</h4><a href="#wss">ড্যাশবোর্ড</a><a href="#books">কীভাবে শিখবে</a><a href="#shikkhok">শিক্ষকের সাহায্য</a><a href="#jogajog">সাহায্য চাই</a></div>
 </div>
-<div class="bottom"><span>এটি NCTB-র অফিসিয়াল ওয়েবসাইট নয়। বইয়ের প্রচ্ছদ ও বিষয়বস্তুর স্বত্ব সংশ্লিষ্ট কর্তৃপক্ষের।</span><span>স্বত্ব ২০২৬ Wisdom Sure Success · Made by Munna Hossain</span></div>
+<div class="bottom"><span>এটি জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) অফিসিয়াল ওয়েবসাইট নয়। বইয়ের প্রচ্ছদ ও বিষয়বস্তুর স্বত্ব সংশ্লিষ্ট কর্তৃপক্ষের।</span><span>স্বত্ব ২০২৬ Wisdom Sure Success · Made by Munna Hossain</span></div>
 </div></footer>
 
+<div class="modalBg" id="modalBg" role="dialog" aria-modal="true"><div class="modal">
+<button class="x" id="modalX" aria-label="বন্ধ করো">✕</button>
+<span class="tag" id="mCls"></span><h3 id="mTitle"></h3><p id="mNote"></p>
+<p>এই বইয়ের অধ্যায়ভিত্তিক অ্যানিমেশন পাঠ, কুইজ আর খেলা একে একে যোগ হচ্ছে। SSC 2027-এর বোর্ড প্রশ্নসহ তৈরি বই এখনই নিচের তাকে পাবে।</p>
+<button class="openBtn" onclick="closeModal();document.getElementById('wss').scrollIntoView({behavior:'smooth'})">WSS বইয়ের তাকে যাও</button>
+</div></div>
 <script>
+var BN='০১২৩৪৫৬৭৮৯';
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d]})}
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* hero shelf */
 var spines=[["বাংলা","#e05252",230],["গণিত","#2563eb",205],["ইংরেজি","#7c3aed",260],["বিজ্ঞান","#16a34a",225],["পদার্থ","#ea580c",245],["রসায়ন","#0891b2",215],["হিসাব","#be123c",235]];
-document.getElementById('spines').innerHTML=spines.map(function(s){return '<div class="spine" style="background:'+s[1]+';height:'+s[2]+'px">'+s[0]+'</div>'}).join('');
-var feats=[["▶️","ভিডিও-দৃশ্য","বাংলা উপশিরোনামসহ ছোট অ্যানিমেশন — যেমন “মশা কামড়ালে দেহে কী ঘটে?”","#ec4899"],["🧊","থ্রিডি মডেল","ভাইরাস, কোষ, সৌরজগৎ — আঙুল দিয়ে ঘুরিয়ে ভেতরটা দেখো।","#7c3aed"],["📊","চার্ট ও চিত্র","তুলনা আর সংখ্যা এক নজরে — বইয়ের চিত্র নতুন করে আঁকা।","#0ea5e9"],["🎮","খেলা ও কাজ","মেলাও, সাজাও, স্লাইডার টেনে পরীক্ষা করো — বইয়ের “কাজ”গুলো হাতে-কলমে।","#10b981"],["📋","কুইজ ও প্রশ্ন","বহুনির্বাচনি, সংক্ষিপ্ত ও সৃজনশীল প্রশ্ন — সঙ্গে উত্তরের ইঙ্গিত।","#f59e0b"],["🎓","লক্ষ্য বুঝে ডিজাইন","পাস, ৬০, ৭০, ৮০+, A+ — তোমার লক্ষ্য অনুযায়ী সাজানো পড়া।","#f97316"]];
-document.getElementById('feat').innerHTML=feats.map(function(f){return '<div class="card" style="--c:'+f[3]+'"><div class="icon">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>'}).join('');
+document.getElementById('spines').innerHTML=spines.map(function(s,i){return '<div class="spine" style="background:'+s[1]+';height:'+s[2]+'px;animation-delay:'+(i*.06)+'s">'+s[0]+'</div>'}).join('');
+/* marquee */
+var subjects=["বাংলা","গণিত","English","বিজ্ঞান","পদার্থবিজ্ঞান","রসায়ন","জীববিজ্ঞান","উচ্চতর গণিত","হিসাববিজ্ঞান","ফিন্যান্স ও ব্যাংকিং","বাংলাদেশ ও বিশ্বপরিচয়","তথ্য ও যোগাযোগ প্রযুক্তি","ইসলাম শিক্ষা","কৃষিশিক্ষা"];
+var track=subjects.map(function(s){return '<span>✦ '+s+'</span>'}).join('');
+document.getElementById('marquee').innerHTML=track+track;
+/* features */
+var feats=[["▶️","ভিডিও-দৃশ্য","বাংলা উপশিরোনামসহ ছোট অ্যানিমেশন — যেমন “মশা কামড়ালে দেহে কী ঘটে?”","#ec4899"],["🧊","থ্রিডি মডেল","ভাইরাস, কোষ, সৌরজগৎ — আঙুল দিয়ে ঘুরিয়ে ভেতরটা দেখো।","#7c3aed"],["📊","চার্ট ও চিত্র","তুলনা আর সংখ্যা এক নজরে — বইয়ের চিত্র নতুন করে আঁকা।","#0ea5e9"],["🎮","খেলা ও কাজ","মেলাও, সাজাও, স্লাইডার টেনে পরীক্ষা করো — বইয়ের “কাজ”গুলো হাতে-কলমে।","#10b981"],["📋","কুইজ ও প্রশ্ন","বহুনির্বাচনি, সংক্ষিপ্ত ও সৃজনশীল প্রশ্ন — সঙ্গে উত্তরের ইঙ্গিত।","#f59e0b"],["🎓","বয়স বুঝে ডিজাইন","ছোটদের জন্য রঙিন খেলাঘর, বড়দের জন্য পরিষ্কার পরীক্ষার প্রস্তুতি।","#f97316"]];
+document.getElementById('feat').innerHTML=feats.map(function(f,i){return '<div class="card reveal" style="--c:'+f[3]+';animation-delay:'+(i%3*.12)+'s"><div class="icon" style="animation-delay:'+(i*.35)+'s">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>'}).join('');
+/* ===== class-wise textbook catalogue (NCTB book titles) ===== */
+var palette=["#e05252","#2563eb","#7c3aed","#16a34a","#ea580c","#0891b2","#be123c","#b45309","#0f766e","#5b21b6","#0369a1","#c026d3"];
+var primary345=["আমার বাংলা বই","English for Today","প্রাথমিক গণিত","বাংলাদেশ ও বিশ্বপরিচয়","প্রাথমিক বিজ্ঞান","ইসলাম শিক্ষা","হিন্দুধর্ম শিক্ষা","বৌদ্ধধর্ম শিক্ষা","খ্রিষ্টধর্ম শিক্ষা","চারু ও কারুকলা","শারীরিক শিক্ষা ও স্বাস্থ্য","সংগীত"];
+var junior=["চারুপাঠ","আনন্দপাঠ","বাংলা ব্যাকরণ ও নির্মিতি","English for Today","English Grammar and Composition","গণিত","বিজ্ঞান","বাংলাদেশ ও বিশ্বপরিচয়","তথ্য ও যোগাযোগ প্রযুক্তি","ইসলাম শিক্ষা","হিন্দুধর্ম শিক্ষা","কৃষিশিক্ষা","গার্হস্থ্যবিজ্ঞান","চারু ও কারুকলা","শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা"];
+var classes=[
+["প্রথম শ্রেণি","প্রাথমিক",["আমার বাংলা বই","English for Today","প্রাথমিক গণিত"]],
+["দ্বিতীয় শ্রেণি","প্রাথমিক",["আমার বাংলা বই","English for Today","প্রাথমিক গণিত"]],
+["তৃতীয় শ্রেণি","প্রাথমিক",primary345],
+["চতুর্থ শ্রেণি","প্রাথমিক",primary345],
+["পঞ্চম শ্রেণি","প্রাথমিক",primary345],
+["ষষ্ঠ শ্রেণি","মাধ্যমিক",junior],
+["সপ্তম শ্রেণি","মাধ্যমিক",junior],
+["অষ্টম শ্রেণি","মাধ্যমিক",["সাহিত্য কণিকা","আনন্দপাঠ","বাংলা ব্যাকরণ ও নির্মিতি","English for Today","English Grammar and Composition","গণিত","বিজ্ঞান","বাংলাদেশ ও বিশ্বপরিচয়","তথ্য ও যোগাযোগ প্রযুক্তি","ইসলাম শিক্ষা","হিন্দুধর্ম শিক্ষা","কৃষিশিক্ষা","গার্হস্থ্যবিজ্ঞান","চারু ও কারুকলা","শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা"]],
+["নবম-দশম শ্রেণি","মাধ্যমিক · SSC",["বাংলা সাহিত্য","বাংলা সহপাঠ","বাংলা ভাষার ব্যাকরণ ও নির্মিতি","English for Today","English Grammar and Composition","গণিত","তথ্য ও যোগাযোগ প্রযুক্তি","বিজ্ঞান","পদার্থবিজ্ঞান","রসায়ন","জীববিজ্ঞান","উচ্চতর গণিত","ভূগোল ও পরিবেশ","অর্থনীতি","কৃষিশিক্ষা","পৌরনীতি ও নাগরিকতা","বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা","হিসাববিজ্ঞান","ফিন্যান্স ও ব্যাংকিং","ব্যবসায় উদ্যোগ","ইসলাম শিক্ষা","হিন্দুধর্ম শিক্ষা","বৌদ্ধধর্ম শিক্ষা","খ্রিষ্টধর্ম শিক্ষা","বাংলাদেশ ও বিশ্বপরিচয়","ক্যারিয়ার শিক্ষা","গার্হস্থ্যবিজ্ঞান","শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা","আরবি","সংস্কৃত","পালি","সংগীত","চারু ও কারুকলা"]],
+["একাদশ-দ্বাদশ শ্রেণি","উচ্চমাধ্যমিক · HSC",["বাংলা ১ম পত্র","বাংলা ২য় পত্র","English 1st Paper","English 2nd Paper","তথ্য ও যোগাযোগ প্রযুক্তি","পদার্থবিজ্ঞান ১ম পত্র","পদার্থবিজ্ঞান ২য় পত্র","রসায়ন ১ম পত্র","রসায়ন ২য় পত্র","জীববিজ্ঞান ১ম পত্র","জীববিজ্ঞান ২য় পত্র","উচ্চতর গণিত ১ম পত্র","উচ্চতর গণিত ২য় পত্র","হিসাববিজ্ঞান ১ম পত্র","হিসাববিজ্ঞান ২য় পত্র","ফিন্যান্স, ব্যাংকিং ও বীমা ১ম পত্র","ফিন্যান্স, ব্যাংকিং ও বীমা ২য় পত্র","ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম পত্র","ব্যবসায় সংগঠন ও ব্যবস্থাপনা ২য় পত্র","উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম পত্র","উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র","অর্থনীতি ১ম পত্র","অর্থনীতি ২য় পত্র","পৌরনীতি ও সুশাসন ১ম পত্র","পৌরনীতি ও সুশাসন ২য় পত্র","সমাজকর্ম ১ম পত্র","সমাজকর্ম ২য় পত্র","যুক্তিবিদ্যা ১ম পত্র","যুক্তিবিদ্যা ২য় পত্র","ভূগোল ১ম পত্র","ভূগোল ২য় পত্র","কৃষিশিক্ষা ১ম পত্র","কৃষিশিক্ষা ২য় পত্র","ইসলাম শিক্ষা ১ম পত্র","ইসলাম শিক্ষা ২য় পত্র"]]
+];
+var totalBooks=classes.reduce(function(a,c){return a+c[2].length},0);
+document.getElementById('tbBooks').textContent=bn(totalBooks);
+document.getElementById('statBooks').dataset.count=totalBooks;
+document.getElementById('yellowBooks').textContent=bn(totalBooks);
+var curCls=8;
+var classGrid=document.getElementById('classGrid');
+classGrid.innerHTML=classes.map(function(c,i){return '<button class="classCard reveal'+(i===curCls?' on':'')+'" data-i="'+i+'" style="--c:'+palette[i%palette.length]+';animation-delay:'+(i%4*.08)+'s"><span class="cnt">'+bn(c[2].length)+'টি বই</span><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('');
+function renderBooks(){
+ var q=document.getElementById('q').value.trim().toLowerCase();
+ var list=[];
+ classes.forEach(function(c,ci){c[2].forEach(function(t,bi){
+   if(q){ if((t+c[0]).toLowerCase().indexOf(q)>-1) list.push([t,c,ci,bi]); }
+   else if(ci===curCls) list.push([t,c,ci,bi]);
+ })});
+ document.getElementById('grid').innerHTML=list.map(function(x,i){
+  return '<article class="book" style="animation-delay:'+Math.min(i,16)*.05+'s"><div class="cover" style="--c:'+palette[(x[2]+x[3])%palette.length]+'"><small>'+x[1][0]+' · '+x[1][1]+'</small><b>'+x[0]+'</b><small>জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড</small></div><div class="info"><span class="tag">'+x[1][0]+'</span><b>'+x[0]+'</b><span>অধ্যায়ভিত্তিক পাঠ শীঘ্রই আসছে</span><button class="openBtn" data-title="'+x[0]+'" data-cls="'+x[1][0]+'">বইটি খোলো</button></div></article>'}).join('');
+ document.getElementById('count').textContent=(q?'খুঁজে পাওয়া ':classes[curCls][0]+' — ')+bn(list.length)+'টি বই দেখাচ্ছে';
+ document.getElementById('empty').style.display=list.length?'none':'block';
+}
+classGrid.addEventListener('click',function(e){var b=e.target.closest('.classCard');if(!b)return;curCls=+b.dataset.i;
+ [].forEach.call(classGrid.children,function(x){x.classList.toggle('on',+x.dataset.i===curCls)});
+ document.getElementById('q').value='';renderBooks();});
+document.getElementById('q').addEventListener('input',renderBooks);
+document.querySelectorAll('[data-cls]').forEach(function(a){a.addEventListener('click',function(){curCls=+a.dataset.cls;
+ [].forEach.call(classGrid.children,function(x){x.classList.toggle('on',+x.dataset.i===curCls)});renderBooks();})});
+renderBooks();
+/* ===== WSS books ===== */
 var books=[
 ["বাংলা ১ম A+ One Book","বাংলা","১৫ গদ্য + ১৫ পদ্য + সহপাঠ · ১২০ পৃষ্ঠা","A+","#be123c"],
 ["বাংলা ১ম Short Version","বাংলা","সংক্ষিপ্ত সাজেশন · ৪৪ পৃষ্ঠা","Short","#e11d48"],
@@ -180,12 +370,40 @@ var books=[
 var cats=["সব","বাংলা","গণিত","ইংরেজি","বিজ্ঞান","ব্যবসায়","প্রাথমিক","মডেল টেস্ট"],cur="সব";
 var chips=document.getElementById('chips');
 chips.innerHTML=cats.map(function(c){return '<button class="chip'+(c==="সব"?" on":"")+'" data-c="'+c+'">'+c+'</button>'}).join(' ');
-chips.addEventListener('click',function(e){if(e.target.dataset.c){cur=e.target.dataset.c;[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.dataset.c===cur)});render();}});
-document.getElementById('q').addEventListener('input',render);
-function render(){var q=document.getElementById('q').value.trim().toLowerCase();
-var list=books.filter(function(b){return (cur==="সব"||b[1]===cur)&&(!q||(b[0]+b[1]+b[2]+b[3]).toLowerCase().indexOf(q)>-1)});
-document.getElementById('grid').innerHTML=list.map(function(b){return '<article class="book"><div class="cover" style="--c:'+b[4]+'"><small>WISDOM SURE SUCCESS · SSC 2027</small><b>'+b[0]+'</b><small>Made by Munna Hossain</small></div><div class="info"><span class="tag">'+b[3]+'</span><b>'+b[0]+'</b><span>'+b[2]+'</span><span>বিষয়: '+b[1]+'</span></div></article>'}).join('');
-document.getElementById('count').textContent=String(list.length).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})+'টি বই দেখাচ্ছে';
-document.getElementById('empty').style.display=list.length?'none':'block';}
-render();
+chips.addEventListener('click',function(e){if(e.target.dataset.c){cur=e.target.dataset.c;[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.dataset.c===cur)});renderWss();}});
+function renderWss(){
+ var list=books.filter(function(b){return cur==="সব"||b[1]===cur});
+ document.getElementById('wssGrid').innerHTML=list.map(function(b,i){return '<article class="book" style="animation-delay:'+Math.min(i,16)*.05+'s"><div class="cover" style="--c:'+b[4]+'"><small>WISDOM SURE SUCCESS · SSC 2027</small><b>'+b[0]+'</b><small>Made by Munna Hossain</small></div><div class="info"><span class="tag">'+b[3]+'</span><b>'+b[0]+'</b><span>'+b[2]+'</span><span>বিষয়: '+b[1]+'</span><button class="openBtn" data-title="'+b[0]+'" data-cls="SSC 2027 · '+b[1]+'" data-note="'+b[2]+'">বইটি খোলো</button></div></article>'}).join('');
+ document.getElementById('wssCount').textContent=bn(list.length)+'টি বই দেখাচ্ছে';
+}
+renderWss();
+/* ===== motion: reveal, counters, parallax, play, flip words ===== */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+function countUp(el){var target=+el.dataset.count,plus=el.dataset.plus?'+':'';
+ el.textContent=bn(target)+plus;
+ if(!reduced){el.style.display='inline-block';el.style.animation='popIn .7s cubic-bezier(.2,.9,.3,1.3) both'}}
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target)}})},{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+if(!reduced&&window.matchMedia('(hover:hover)').matches){
+ var shelf=document.getElementById('shelf');
+ document.querySelector('.hero').addEventListener('mousemove',function(e){
+  var x=(e.clientX/window.innerWidth-.5)*14,y=(e.clientY/window.innerHeight-.5)*10;
+  shelf.style.transform='translate('+x+'px,'+y+'px) rotate('+(x*.12)+'deg)';});
+}
+var playing=false;
+document.getElementById('playBtn').addEventListener('click',function(){
+ playing=!playing;this.textContent=playing?'❚❚':'▶';
+ document.getElementById('eq').classList.toggle('on',playing);
+ document.getElementById('vmsg').textContent=playing?'ভিডিও লাইব্রেরি শীঘ্রই আসছে — আপাতত বইয়ের তাক থেকে পড়া শুরু করো।':'Wisdom Sure Success-এ কী কী আছে, এক গল্পে';});
+function closeModal(){document.getElementById('modalBg').classList.remove('on')}
+document.getElementById('modalX').addEventListener('click',closeModal);
+document.getElementById('modalBg').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('click',function(e){var b=e.target.closest('.openBtn[data-title]');if(!b)return;
+ document.getElementById('mTitle').textContent=b.dataset.title;
+ document.getElementById('mCls').textContent=b.dataset.cls;
+ document.getElementById('mNote').textContent=b.dataset.note||'জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের পাঠ্যবই';
+ document.getElementById('modalBg').classList.add('on');});
+var flipSets=["পদার্থবিজ্ঞান<br>রসায়ন · জীববিজ্ঞান<br>উচ্চতর গণিত","হিসাববিজ্ঞান<br>ফিন্যান্স · ব্যাংকিং<br>ব্যবসায় উদ্যোগ","বাংলা সাহিত্য<br>সহপাঠ · ব্যাকরণ<br>English for Today","ভূগোল · অর্থনীতি<br>কৃষিশিক্ষা<br>পৌরনীতি ও নাগরিকতা"],fi=0;
+if(!reduced)setInterval(function(){fi=(fi+1)%flipSets.length;document.getElementById('flipWord').innerHTML=flipSets[fi]},3600);
 </script></body></html>
