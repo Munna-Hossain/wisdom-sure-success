@@ -164,6 +164,52 @@ footer p{line-height:1.8}
 .modal{background:#fffdf4;border-radius:24px;max-width:520px;width:100%;padding:34px;box-shadow:0 30px 70px #0006;animation:popIn .45s both;position:relative}
 .modal h3{font-size:30px;margin:6px 0 10px}.modal p{color:#554d3d;line-height:1.8;font-size:17px}
 .modal .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fef3c7;font-size:18px;font-weight:800}
+/* ===== lesson room: chapters + animated lesson + quiz + game ===== */
+.modal{max-width:880px;max-height:92dvh;overflow-y:auto;padding:30px 30px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overscroll-behavior:contain}
+body.lock{overflow:hidden}
+.roomTabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 20px;position:sticky;top:-30px;background:#fffdf4;padding:12px 0 10px;z-index:5}
+.roomTab{border:2px solid #e3d3ac;background:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:16px;transition:transform .2s,background .2s}
+.roomTab:active{transform:scale(.95)}
+.roomTab.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.chGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.chCard{text-align:left;background:#fff;border:2px solid #eadfc6;border-radius:18px;padding:18px;box-shadow:0 10px 22px #7a5a1e14;transition:transform .25s,border-color .25s;animation:riseIn .5s both}
+.chCard:hover{transform:translateY(-4px);border-color:#0f766e}
+.chCard .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fef3c7;color:#92400e;font-weight:800;margin-bottom:8px}
+.chCard b{font-family:"Noto Serif Bengali",serif;font-size:20px;display:block;line-height:1.4}
+.chCard span{color:#6b6252;font-size:14px}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(140deg,#0f766e,#134e4a 60%,#1c1a15 140%);color:#fff;padding:34px 26px 28px;text-align:center;min-height:300px}
+.stage .bigSym{font-family:"Noto Serif Bengali",serif;font-size:clamp(64px,14vw,110px);font-weight:900;line-height:1.1;animation:popIn .6s cubic-bezier(.2,.9,.3,1.3) both;text-shadow:0 14px 34px #0006}
+.stage h4{font-family:"Noto Serif Bengali",serif;font-size:clamp(24px,5vw,34px);margin:8px 0}
+.stage p{font-size:18px;line-height:1.85;max-width:620px;margin:0 auto;color:#e7f5f1}
+.chipFloat{position:absolute;background:#ffffff26;border:1.5px solid #ffffff55;color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;animation:floaty 3.4s ease-in-out infinite;pointer-events:none}
+.stepDots{display:flex;gap:8px;justify-content:center;margin:18px 0 4px}
+.stepDots i{width:34px;height:8px;border-radius:99px;background:#ffffff44;transition:background .3s}
+.stepDots i.on{background:#fbbf24}
+.stageBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.stageBtns button{border:0;border-radius:999px;padding:11px 22px;font-weight:800;font-size:16px;background:#f59e0b;color:#1c1a15;transition:transform .2s}
+.stageBtns button.ghostB{background:#ffffff22;color:#fff;border:2px solid #ffffff66}
+.stageBtns button:active{transform:scale(.95)}
+.qCard{background:#fff;border:2px solid #eadfc6;border-radius:18px;padding:20px;margin-bottom:14px;animation:riseIn .5s both}
+.qCard b.q{font-size:18px;line-height:1.6;display:block;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:#fffdf4;border:2px solid #e3d3ac;border-radius:14px;padding:12px 16px;font-size:16px;font-weight:600;margin-bottom:9px;transition:transform .15s,background .2s,border-color .2s}
+.opt:active{transform:scale(.98)}
+.opt.right{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:.85;cursor:default}
+.why{display:none;background:#fef3c7;border-radius:12px;padding:12px 16px;line-height:1.7;font-size:15px}
+.why.on{display:block;animation:riseIn .4s both}
+.scoreBar{font-weight:800;font-size:18px;color:#0f766e;margin:0 0 16px}
+.gameCols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gameCols h5{margin:0 0 10px;font-size:16px;color:#6b6252}
+.tile{display:block;width:100%;background:#fff;border:2.5px solid #e3d3ac;border-radius:14px;padding:14px 12px;font-size:16px;font-weight:700;margin-bottom:10px;transition:transform .15s,background .2s,border-color .2s;min-height:54px}
+.tile:active{transform:scale(.96)}
+.tile.sel{border-color:#0f766e;background:#ccfbf1;transform:scale(1.03)}
+.tile.done{background:#dcfce7;border-color:#16a34a;color:#14532d;opacity:.75}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.tile.shake{animation:shakeX .35s ease 2;border-color:#dc2626}
+.winMsg{display:none;text-align:center;background:#dcfce7;border:2px solid #16a34a;border-radius:18px;padding:22px;font-size:19px;font-weight:800;color:#14532d;margin-top:16px}
+.winMsg.on{display:block;animation:popIn .5s both}
+@media(max-width:560px){.modal{padding:24px 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.roomTabs{top:-24px}.chGrid{grid-template-columns:1fr}.roomTab{padding:9px 13px;font-size:15px}.stage{padding:28px 18px 24px}}
 </style></head><body>
 <div class="topbar"><div class="wrap"><span>🎓 প্রথম থেকে দ্বাদশ শ্রেণির পাঠ্যবই · সম্পূর্ণ বাংলায় · বিনামূল্যে</span><span><b id="tbBooks">–</b>টি বই &nbsp;·&nbsp; <b>১২</b>টি শ্রেণি &nbsp;·&nbsp; <b>২৬</b>টি WSS বই &nbsp;·&nbsp; <b>২০০০+</b> MCQ</span></div></div>
 <header><div class="wrap nav">
@@ -259,7 +305,7 @@ footer p{line-height:1.8}
 <section id="shikkhok"><div class="wrap two">
 <div class="reveal"><div class="secKick">অভিভাবক ও শিক্ষকদের জন্য</div><h2>পাঠ্যবইয়ের সঙ্গে,<br>পাঠ্যবইয়ের বদলে নয়</h2>
 <p class="lead">প্রতিটি পাঠ জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের পাঠ্যবইয়ের অধ্যায় অনুসরণ করে তৈরি — সংজ্ঞা, উদাহরণ, কাজ ও অনুশীলনী বইয়ের মতোই। অ্যানিমেশন আর খেলা শুধু বোঝাটাকে সহজ করে। পরীক্ষার উত্তরে বইয়ের ভাষাই লিখতে উৎসাহ দিন।</p>
-<ul class="check"><li>কোনো লগইন বা টাকা লাগে না</li><li>মোবাইলেও চলে</li><li>একের পর এক নতুন অধ্যায় যোগ হচ্ছে</li></ul></div>
+<ul class="check"><li>কোনো লগইন বা টাকা লাগে না</li><li>মোবাইলেও চলে</li><li>প্রতিটি বইয়ে অধ্যায়ভিত্তিক পাঠ, কুইজ ও খেলা</li></ul></div>
 <div class="parentGrid">
 <div class="parentCard reveal"><div class="thumb" style="background:linear-gradient(120deg,#3b82f6 50%,#fb923c 50%)"><span class="serif" style="position:absolute;top:14px;left:16px;color:#fff;font-weight:800">ক্লাস থ্রি</span><span class="serif" style="position:absolute;top:14px;right:16px;color:#fff;font-weight:800">ক্লাস ফোর</span><button class="play" onclick="document.getElementById('video').scrollIntoView({behavior:'smooth'})" aria-label="অভিভাবকদের ভিডিও">▶</button><span style="position:absolute;bottom:12px;background:#1c1a15;color:#fff;padding:4px 14px;border-radius:999px;font-weight:700">বাবা এখন মেয়ের ছাত্র</span></div>
 <div class="body"><h3>অভিভাবকদের জন্য</h3><p>এক প্রবাসী বাবা নিজে শিখে নেন মেয়ের ক্লাস ফোরের পড়া।</p></div></div>
@@ -280,11 +326,16 @@ footer p{line-height:1.8}
 <div class="bottom"><span>এটি জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) অফিসিয়াল ওয়েবসাইট নয়। বইয়ের প্রচ্ছদ ও বিষয়বস্তুর স্বত্ব সংশ্লিষ্ট কর্তৃপক্ষের।</span><span>স্বত্ব ২০২৬ Wisdom Sure Success · Made by Munna Hossain</span></div>
 </div></footer>
 
-<div class="modalBg" id="modalBg" role="dialog" aria-modal="true"><div class="modal">
+<div class="modalBg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="modal" id="modalBox">
 <button class="x" id="modalX" aria-label="বন্ধ করো">✕</button>
-<span class="tag" id="mCls"></span><h3 id="mTitle"></h3><p id="mNote"></p>
-<p>এই বইয়ের অধ্যায়ভিত্তিক অ্যানিমেশন পাঠ, কুইজ আর খেলা একে একে যোগ হচ্ছে। SSC 2027-এর বোর্ড প্রশ্নসহ তৈরি বই এখনই নিচের তাকে পাবে।</p>
-<button class="openBtn" onclick="closeModal();document.getElementById('wss').scrollIntoView({behavior:'smooth'})">WSS বইয়ের তাকে যাও</button>
+<span class="tag" id="mCls"></span><h3 id="mTitle"></h3><p id="mNote" style="margin:0"></p>
+<div class="roomTabs" id="roomTabs">
+<button class="roomTab on" data-tab="chapters">📚 অধ্যায়সমূহ</button>
+<button class="roomTab" data-tab="lesson">▶️ অ্যানিমেশন পাঠ</button>
+<button class="roomTab" data-tab="quiz">📋 কুইজ</button>
+<button class="roomTab" data-tab="game">🎮 খেলা</button>
+</div>
+<div id="roomBody"></div>
 </div></div>
 <script>
 var BN='০১২৩৪৫৬৭৮৯';
@@ -331,7 +382,7 @@ function renderBooks(){
    else if(ci===curCls) list.push([t,c,ci,bi]);
  })});
  document.getElementById('grid').innerHTML=list.map(function(x,i){
-  return '<article class="book" style="animation-delay:'+Math.min(i,16)*.05+'s"><div class="cover" style="--c:'+palette[(x[2]+x[3])%palette.length]+'"><small>'+x[1][0]+' · '+x[1][1]+'</small><b>'+x[0]+'</b><small>জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড</small></div><div class="info"><span class="tag">'+x[1][0]+'</span><b>'+x[0]+'</b><span>অধ্যায়ভিত্তিক পাঠ শীঘ্রই আসছে</span><button class="openBtn" data-title="'+x[0]+'" data-cls="'+x[1][0]+'">বইটি খোলো</button></div></article>'}).join('');
+  return '<article class="book" style="animation-delay:'+Math.min(i,16)*.05+'s"><div class="cover" style="--c:'+palette[(x[2]+x[3])%palette.length]+'"><small>'+x[1][0]+' · '+x[1][1]+'</small><b>'+x[0]+'</b><small>জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড</small></div><div class="info"><span class="tag">'+x[1][0]+'</span><b>'+x[0]+'</b><span>অধ্যায় · অ্যানিমেশন পাঠ · কুইজ · খেলা</span><button class="openBtn" data-title="'+x[0]+'" data-cls="'+x[1][0]+'">বইটি খোলো</button></div></article>'}).join('');
  document.getElementById('count').textContent=(q?'খুঁজে পাওয়া ':classes[curCls][0]+' — ')+bn(list.length)+'টি বই দেখাচ্ছে';
  document.getElementById('empty').style.display=list.length?'none':'block';
 }
@@ -403,16 +454,165 @@ document.getElementById('playBtn').addEventListener('click',function(){
  playing=!playing;this.textContent=playing?'❚❚':'▶';
  document.getElementById('eq').classList.toggle('on',playing);
  document.getElementById('vmsg').textContent=playing?'ভিডিও লাইব্রেরি শীঘ্রই আসছে — আপাতত বইয়ের তাক থেকে পড়া শুরু করো।':'Wisdom Sure Success-এ কী কী আছে, এক গল্পে';});
-function closeModal(){document.getElementById('modalBg').classList.remove('on')}
+/* ===== lesson room content: chapters, animated lesson, quiz, matching game ===== */
+var BANKS={
+bangla:{icon:"অ",ch:[["বর্ণ ও ধ্বনি","স্বরবর্ণ ১১টি আর ব্যঞ্জনবর্ণ ৩৯টি। প্রতিটি বর্ণের নিজের ধ্বনি আছে — মুখে বলে বলে শুনলে বর্ণ চেনা সহজ হয়।","অ আ ই ঈ উ ঊ — জোরে জোরে পড়ো, তারপর খাতায় লেখো।"],["শব্দ গঠন","বর্ণ মিলে শব্দ হয়। কার-চিহ্ন (া ি ী ু ূ) বর্ণের গায়ে বসে ধ্বনি বদলে দেয় — ক থেকে কা, কি, কী।","ক + া = কা, ম + া = মা — নিজে আরও পাঁচটি শব্দ বানাও।"],["বাক্য গঠন","কর্তা, কর্ম আর ক্রিয়া মিলে পূর্ণ বাক্য হয়। বাক্যের শেষে দাঁড়ি (।), প্রশ্নে প্রশ্নবোধক (?) বসে।","“আমি বই পড়ি।” — এখানে কর্তা কে, ক্রিয়া কোনটি?"],["গদ্য পাঠ","গল্প বা প্রবন্ধ পড়ার সময় কে, কী, কোথায়, কেন — এই চার প্রশ্নের উত্তর খুঁজলেই মূলভাব ধরা পড়ে।","এক অনুচ্ছেদ পড়ে নিজের ভাষায় দুই লাইনে লেখো।"],["পদ্য পাঠ","কবিতায় ছন্দ আর অন্ত্যমিল থাকে। জোরে আবৃত্তি করলে ছন্দ কানে ধরা দেয়, অর্থও পরিষ্কার হয়।","প্রিয় কবিতার চার লাইন আবৃত্তি করে শোনাও।"],["ব্যাকরণ","সন্ধি, সমাস, কারক, উপসর্গ-প্রত্যয় — ব্যাকরণ হলো ভাষার নিয়মের বই। নিয়ম জানলে ভুল কমে।","বিদ্যা + আলয় = বিদ্যালয় — এটি কোন সন্ধি?"]],
+quiz:[["বাংলা স্বরবর্ণ কয়টি?",["৯টি","১১টি","১৩টি","৩৯টি"],1,"স্বরবর্ণ ১১টি: অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ।"],["কোনটি যুক্তবর্ণ?",["কা","ক্ষ","কি","কে"],1,"ক্‌ + ষ = ক্ষ — দুই বর্ণ মিলে যুক্তবর্ণ।"],["বাক্যের শেষে প্রশ্ন বোঝাতে কোন চিহ্ন বসে?",["দাঁড়ি (।)","কমা (,)","প্রশ্নবোধক (?)","বিস্ময় (!)"] ,2,"প্রশ্নবোধক বাক্যের শেষে ? বসে।"],["“বিদ্যালয়” শব্দে কোন সন্ধি হয়েছে?",["স্বরসন্ধি","ব্যঞ্জনসন্ধি","বিসর্গসন্ধি","কোনোটিই নয়"],0,"বিদ্যা + আলয় — আ + আ = আ, তাই স্বরসন্ধি।"],["কোনটি বিশেষ্য পদ?",["দৌড়ায়","সুন্দর","বই","খুব"],2,"বই কোনো বস্তুর নাম, তাই বিশেষ্য।"]],
+pairs:[["অ","স্বরবর্ণ"],["ক্ষ","যুক্তবর্ণ"],["।","দাঁড়ি"],["বই","বিশেষ্য"]]},
+english:{icon:"Aa",ch:[["Letters & Sounds","English has 26 letters — 5 vowels (a, e, i, o, u) and 21 consonants. Every word is built from these sounds.","Say the alphabet aloud, then write a–z in your khata."],["Words & Meaning","A word carries meaning. Learn words with a picture or a sentence, not alone — then you will remember.","Make one sentence with: book, school, friend."],["Sentence Making","A sentence needs a subject and a verb: “Rahim reads.” Capital letter at the start, full stop at the end.","Write three sentences about your school."],["Grammar Basics","Noun is a name, verb is an action, adjective describes. Tense tells when the action happens.","Find the verb: “She sings a song every day.”"],["Reading Passage","Read the questions first, then the passage. Underline the lines where answers hide.","Read one paragraph and answer: who, what, where?"],["Writing Practice","Paragraph, email, composition — plan first: introduction, body, conclusion. Then write.","Write a paragraph on “My School” in 8 lines."]],
+quiz:[["How many vowels are there in English?",["3","5","7","21"],1,"a, e, i, o, u — 5 vowels."],["Which one is a noun?",["run","beautiful","Dhaka","quickly"],2,"Dhaka is the name of a place — a noun."],["Choose the correct sentence.",["He go to school.","He goes to school.","He going school.","He gone school."],1,"With he/she/it, the verb takes s/es: goes."],["Past form of “go” is —",["goed","went","gone to","going"],1,"go → went → gone."],["Which word is an adjective?",["happy","happiness","happily","happen"],0,"Happy describes a noun — an adjective."]],
+pairs:[["a, e, i, o, u","Vowels"],["Dhaka","Noun"],["go → went","Past tense"],["happy","Adjective"]]},
+math:{icon:"∑",ch:[["সংখ্যা ও স্থানীয় মান","একক, দশক, শতক — সংখ্যার প্রতিটি অঙ্কের মান তার জায়গা অনুযায়ী বদলায়। ৩৫২ মানে ৩ শতক + ৫ দশক + ২ একক।","৭৪৮ সংখ্যাটির দশকের অঙ্কের স্থানীয় মান কত?"],["যোগ, বিয়োগ, গুণ, ভাগ","চার মৌলিক প্রক্রিয়াই সব হিসাবের ভিত্তি। গুণ হলো বারবার যোগ, ভাগ হলো সমান ভাগে ভাগ করা।","২৪ × ৫ আর ১২০ ÷ ৬ — নিজে করে মিলিয়ে দেখো।"],["ভগ্নাংশ","ভগ্নাংশ মানে সমান ভাগের অংশ। উপরে লব, নিচে হর। হর সমান করে যোগ-বিয়োগ করতে হয়।","১/২ + ১/৪ = ? হর ৪ বানিয়ে হিসাব করো।"],["বীজগণিত","অজানা সংখ্যাকে x ধরে সমীকরণ সাজানোই বীজগণিত। দুই পাশে সমান রাখলেই উত্তর মেলে।","x + ৫ = ১২ হলে x = ?"],["জ্যামিতি","বিন্দু, রেখা, কোণ, ত্রিভুজ, বৃত্ত — আকারের গণিতই জ্যামিতি। ত্রিভুজের তিন কোণের যোগফল ১৮০°।","একটি সমকোণী ত্রিভুজ এঁকে কোণগুলো মাপো।"],["পরিসংখ্যান","তথ্য সাজিয়ে গড়, মধ্যক আর প্রচুরক বের করাই পরিসংখ্যান। গড় = মোট যোগফল ÷ মোট সংখ্যা।","৫, ৭, ৯-এর গড় বের করো।"]],
+quiz:[["৭৪৮-এ দশকের অঙ্কের স্থানীয় মান কত?",["৪","৪০","৪০০","৭০০"],1,"৪ দশকের ঘরে আছে, তাই মান ৪০।"],["১/২ + ১/৪ = ?",["২/৬","৩/৪","১/৬","২/৪"],1,"১/২ = ২/৪, তার সঙ্গে ১/৪ যোগে ৩/৪।"],["x + ৫ = ১২ হলে x = ?",["৫","৭","১৭","৬০"],1,"দুই পাশ থেকে ৫ বাদ দিলে x = ৭।"],["ত্রিভুজের তিন কোণের যোগফল কত?",["৯০°","১৮০°","২৭০°","৩৬০°"],1,"যেকোনো ত্রিভুজের কোণত্রয়ের যোগফল ১৮০°।"],["৫, ৭, ৯-এর গড় কত?",["৬","৭","৮","২১"],1,"(৫+৭+৯) ÷ ৩ = ২১ ÷ ৩ = ৭।"]],
+pairs:[["১/২","ভগ্নাংশ"],["x + ৫ = ১২","সমীকরণ"],["১৮০°","ত্রিভুজের কোণ"],["গড়","পরিসংখ্যান"]]},
+science:{icon:"🔬",ch:[["জীব ও জড়","যার প্রাণ আছে, বাড়ে, খাবার খায় — সে জীব। পাথর, পানি, বাতাস জড় বস্তু।","চারপাশে ৫টি জীব আর ৫টি জড়ের নাম লেখো।"],["কোষ — জীবনের একক","সব জীবের দেহ কোষ দিয়ে তৈরি। কোষের ভেতরে নিউক্লিয়াস সব কাজ নিয়ন্ত্রণ করে।","উদ্ভিদ কোষ আর প্রাণী কোষের পার্থক্য বলো।"],["বল ও গতি","বল প্রয়োগে বস্তু নড়ে, থামে বা দিক বদলায়। ঘর্ষণ বল গতির বিপরীতে কাজ করে।","সাইকেলের ব্রেক চাপলে কেন থামে?"],["তাপ ও শক্তি","তাপ এক শক্তি যা গরম বস্তু থেকে ঠান্ডা বস্তুর দিকে যায়। সূর্য পৃথিবীর প্রধান শক্তির উৎস।","রোদে রাখা পানি কেন গরম হয়?"],["পদার্থের অবস্থা","কঠিন, তরল, গ্যাস — তাপ পেলে বরফ গলে পানি, পানি ফুটে বাষ্প হয়।","পানির তিন অবস্থার উদাহরণ দাও।"],["পরিবেশ ও বাস্তুতন্ত্র","উৎপাদক, খাদক আর বিয়োজক মিলে খাদ্যশৃঙ্খল। একটা হারালে পুরো শৃঙ্খল ভেঙে পড়ে।","ঘাস → ঘাসফড়িং → ব্যাঙ — পরের ধাপ কী?"]],
+quiz:[["কোষের নিয়ন্ত্রণ কেন্দ্র কোনটি?",["সাইটোপ্লাজম","নিউক্লিয়াস","কোষপ্রাচীর","ভ্যাকুওল"],1,"নিউক্লিয়াস কোষের সব কাজ নিয়ন্ত্রণ করে।"],["পানির রাসায়নিক সংকেত কোনটি?",["CO₂","O₂","H₂O","NaCl"],2,"দুই হাইড্রোজেন + এক অক্সিজেন = H₂O।"],["কোনটি নবায়নযোগ্য শক্তি?",["কয়লা","সৌরশক্তি","প্রাকৃতিক গ্যাস","পেট্রোল"],1,"সূর্যের আলো ফুরায় না — নবায়নযোগ্য।"],["বরফ গলে পানি হওয়া কোন পরিবর্তন?",["রাসায়নিক","ভৌত","পারমাণবিক","কোনোটিই নয়"],1,"শুধু অবস্থা বদলায়, পদার্থ একই — ভৌত পরিবর্তন।"],["খাদ্যশৃঙ্খলে উৎপাদক কে?",["বাঘ","ঘাস","ব্যাঙ","ছত্রাক"],1,"সবুজ উদ্ভিদ নিজে খাবার বানায় — উৎপাদক।"]],
+pairs:[["H₂O","পানি"],["নিউক্লিয়াস","কোষের কেন্দ্র"],["সূর্য","শক্তির উৎস"],["ঘাস","উৎপাদক"]]},
+ict:{icon:"💻",ch:[["কম্পিউটারের অংশ","মনিটর, কিবোর্ড, মাউস আর সিপিইউ — ইনপুট নেয়, প্রসেস করে, আউটপুট দেয়।","কোনটি ইনপুট আর কোনটি আউটপুট যন্ত্র, সাজাও।"],["সংখ্যা পদ্ধতি","কম্পিউটার বোঝে বাইনারি — শুধু ০ আর ১। দশমিক ৫ মানে বাইনারিতে ১০১।","দশমিক ৯-কে বাইনারিতে বদলাও।"],["ইন্টারনেট ও ওয়েব","ইন্টারনেট হলো নেটওয়ার্কের নেটওয়ার্ক। ওয়েবসাইট দেখতে ব্রাউজার আর ঠিকানা (URL) লাগে।","একটি ওয়েব ঠিকানার অংশগুলো চেনো।"],["প্রোগ্রামিংয়ের শুরু","অ্যালগরিদম মানে ধাপে ধাপে নির্দেশ। ফ্লোচার্টে সেই ধাপ ছবিতে আঁকা হয়।","চা বানানোর অ্যালগরিদম ৫ ধাপে লেখো।"],["ডেটাবেজ","তথ্য সাজিয়ে রাখা আর খুঁজে পাওয়ার ব্যবস্থাই ডেটাবেজ। টেবিল, রেকর্ড, ফিল্ড এর অংশ।","তোমার ক্লাসের হাজিরা খাতা কোন ধরনের ডেটাবেজ?"],["নিরাপত্তা ও নৈতিকতা","শক্ত পাসওয়ার্ড, অচেনা লিংকে ক্লিক নয় — নিজের তথ্য নিজে রক্ষা করো।","তোমার পাসওয়ার্ড কেমন হওয়া উচিত?"]],
+quiz:[["কম্পিউটারের মস্তিষ্ক কোনটি?",["মনিটর","CPU","কিবোর্ড","প্রিন্টার"],1,"CPU সব হিসাব ও নিয়ন্ত্রণ করে।"],["বাইনারি পদ্ধতিতে অঙ্ক কয়টি?",["২টি","৮টি","১০টি","১৬টি"],0,"শুধু ০ আর ১ — ২টি অঙ্ক।"],["কোনটি ইনপুট যন্ত্র?",["প্রিন্টার","স্পিকার","মাউস","মনিটর"],2,"মাউস দিয়ে তথ্য দেওয়া হয় — ইনপুট।"],["১ KB = কত বাইট?",["১০০","৫১২","১০২৪","২০০০"],2,"১ কিলোবাইট = ১০২৪ বাইট।"],["ওয়েবসাইট দেখার সফটওয়্যার কোনটি?",["ব্রাউজার","কম্পাইলার","অ্যান্টিভাইরাস","প্লেয়ার"],0,"ব্রাউজার দিয়ে ওয়েব পেজ দেখা হয়।"]],
+pairs:[["CPU","মস্তিষ্ক"],["০, ১","বাইনারি"],["মাউস","ইনপুট"],["১০২৪ বাইট","১ KB"]]},
+business:{icon:"🧾",ch:[["হিসাবের ধারণা","লেনদেন হলেই হিসাব। প্রতিটি লেনদেনের দুই দিক — ডেবিট আর ক্রেডিট, সবসময় সমান।","নগদে পণ্য কিনলে কোন দুই হিসাব জড়িত?"],["জাবেদা","লেনদেন তারিখ অনুযায়ী প্রথমে জাবেদায় লেখা হয় — এটাই হিসাবের প্রথম বই।","“বেতন দেওয়া হলো ৫০০০ টাকা” — জাবেদা দাও।"],["খতিয়ান ও রেওয়ামিল","জাবেদা থেকে হিসাব খতিয়ানে ওঠে, তারপর রেওয়ামিলে ডেবিট-ক্রেডিট মিলিয়ে দেখা হয়।","রেওয়ামিল না মিললে কী বোঝায়?"],["নগদান বই","নগদ আর ব্যাংকের সব লেনদেন এক বইয়ে — নগদান বই। বাট্টা ঘরও থাকতে পারে।","নগদান বইয়ে ব্যাংক জের কেন থাকে?"],["ব্যাংক ও অর্থায়ন","সঞ্চয়, ঋণ, সুদ — ব্যাংক অর্থ জমা রাখে আর প্রয়োজনে ধার দেয়।","সরল সুদ আর চক্রবৃদ্ধি সুদের পার্থক্য কী?"],["ব্যবসায় উদ্যোগ","ঝুঁকি নিয়ে নতুন কিছু শুরু করাই উদ্যোগ। পরিকল্পনা, পুঁজি আর বাজার — তিনটিই লাগে।","তোমার এলাকায় কোন ব্যবসার সুযোগ আছে?"]],
+quiz:[["হিসাবের প্রথম বই কোনটি?",["খতিয়ান","জাবেদা","রেওয়ামিল","নগদান বই"],1,"লেনদেন সবার আগে জাবেদায় লেখা হয়।"],["ডেবিট-ক্রেডিট মেলানো হয় কোথায়?",["জাবেদায়","রেওয়ামিলে","চালানে","ভাউচারে"],1,"রেওয়ামিলে দুই দিকের যোগফল মেলানো হয়।"],["সম্পদ বাড়লে কোন দিকে লেখা হয়?",["ক্রেডিট","ডেবিট","দুই দিকেই","কোনো দিকেই নয়"],1,"সম্পদ বাড়লে ডেবিট হয়।"],["নগদান বইয়ে কোন লেনদেন ওঠে?",["বাকি বিক্রয়","নগদ ও ব্যাংক","অবচয়","কুঋণ"],1,"শুধু নগদ ও ব্যাংক লেনদেন ওঠে।"],["ব্যাংকের প্রধান কাজ কোনটি?",["পণ্য বিক্রয়","আমানত গ্রহণ ও ঋণদান","কর আদায়","আইন প্রণয়ন"],1,"আমানত নেওয়া আর ঋণ দেওয়াই ব্যাংকের কাজ।"]],
+pairs:[["জাবেদা","প্রথম বই"],["রেওয়ামিল","ডেবিট-ক্রেডিট মিল"],["নগদান বই","নগদ লেনদেন"],["ব্যাংক","আমানত ও ঋণ"]]},
+social:{icon:"🌏",ch:[["আমাদের দেশ বাংলাদেশ","৯ বিভাগ, ৬৪ জেলা। রাজধানী ঢাকা, জাতীয় পতাকা সবুজে লাল বৃত্ত, জাতীয় সংগীত “আমার সোনার বাংলা”।","তোমার জেলা কোন বিভাগে, বলো।"],["মুক্তিযুদ্ধ ১৯৭১","২৬ মার্চ স্বাধীনতার ঘোষণা, ১৬ ডিসেম্বর বিজয়। নয় মাসের যুদ্ধে লাখো শহিদের আত্মত্যাগ।","বিজয় দিবস আর স্বাধীনতা দিবসের তারিখ বলো।"],["ভূগোল ও মানচিত্র","মানচিত্রে দিক, স্কেল আর প্রতীক থাকে। উত্তর সবসময় উপরে ধরা হয়।","মানচিত্র দেখে তোমার জেলার অবস্থান বের করো।"],["অর্থনীতির ধারণা","চাহিদা বাড়লে দাম বাড়ে, জোগান বাড়লে দাম কমে — এটাই বাজারের নিয়ম।","ঈদের আগে পোশাকের দাম কেন বাড়ে?"],["নাগরিকতা ও সংবিধান","সংবিধান দেশের সর্বোচ্চ আইন। নাগরিকের অধিকার আর দায়িত্ব দুটোই সেখানে লেখা।","তোমার দুটি অধিকার আর দুটি দায়িত্ব বলো।"],["বিশ্বপরিচয়","মহাদেশ ৭টি, মহাসাগর ৫টি। বাংলাদেশ দক্ষিণ এশিয়ায়, বঙ্গোপসাগরের তীরে।","বাংলাদেশের প্রতিবেশী দেশগুলোর নাম বলো।"]],
+quiz:[["বাংলাদেশের রাজধানী কোনটি?",["চট্টগ্রাম","ঢাকা","খুলনা","রাজশাহী"],1,"ঢাকা বাংলাদেশের রাজধানী।"],["বিজয় দিবস কবে?",["২৬ মার্চ","২১ ফেব্রুয়ারি","১৬ ডিসেম্বর","১৪ এপ্রিল"],2,"১৬ ডিসেম্বর ১৯৭১ বিজয় অর্জিত হয়।"],["বাংলাদেশে জেলা কয়টি?",["৫৪টি","৬৪টি","৭৪টি","৪৪টি"],1,"বাংলাদেশে ৬৪টি জেলা আছে।"],["জাতীয় সংগীতের রচয়িতা কে?",["কাজী নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","জসীমউদ্দীন","সুকান্ত ভট্টাচার্য"],1,"“আমার সোনার বাংলা” রবীন্দ্রনাথ ঠাকুরের লেখা।"],["দেশের সর্বোচ্চ আইন কোনটি?",["দণ্ডবিধি","সংবিধান","সরকারি আদেশ","পৌর আইন"],1,"সংবিধানই সর্বোচ্চ আইন।"]],
+pairs:[["ঢাকা","রাজধানী"],["১৬ ডিসেম্বর","বিজয় দিবস"],["৬৪","জেলা"],["সংবিধান","সর্বোচ্চ আইন"]]},
+religion:{icon:"🕌",ch:[["ঈমান ও আকিদা","আল্লাহ এক ও অদ্বিতীয় — তাওহিদই ইসলামের মূল ভিত্তি। ঈমানের ছয়টি বিষয়ে বিশ্বাস রাখতে হয়।","ঈমানের ছয়টি বিষয়ের নাম বলো।"],["ইবাদত","নামাজ, রোজা, জাকাত, হজ — ইসলামের পাঁচ স্তম্ভের চারটি ইবাদত। নামাজ দিনে পাঁচ ওয়াক্ত।","পাঁচ ওয়াক্ত নামাজের নাম বলো।"],["কুরআন ও হাদিস","কুরআন আল্লাহর বাণী, হাদিস রাসুল (স.)-এর কথা ও কাজ। দুটোই জীবনের পথনির্দেশ।","একটি ছোট সুরা অর্থসহ মুখস্থ করো।"],["নৈতিক শিক্ষা","সত্যবাদিতা, আমানত রক্ষা, প্রতিবেশীর হক — ভালো চরিত্রই ধর্মের সৌন্দর্য।","আজ একটি ভালো কাজের তালিকা বানাও।"],["নবি-রাসুলদের জীবনী","হজরত মুহাম্মদ (স.)-সহ সব নবির জীবনে ধৈর্য, দয়া আর সততার শিক্ষা আছে।","একজন নবির জীবনের একটি ঘটনা বলো।"],["সহনশীলতা ও সম্প্রীতি","নিজের ধর্ম পালন করে অন্যের ধর্মকে সম্মান করাই সম্প্রীতি। সবাই মিলে শান্তিতে থাকা।","ভিন্ন ধর্মের বন্ধুর সঙ্গে কেমন আচরণ করবে?"]],
+quiz:[["ইসলামের স্তম্ভ কয়টি?",["৩টি","৪টি","৫টি","৭টি"],2,"কালিমা, নামাজ, রোজা, জাকাত, হজ — ৫টি।"],["দিনে কয় ওয়াক্ত নামাজ ফরজ?",["৩ ওয়াক্ত","৫ ওয়াক্ত","৭ ওয়াক্ত","২ ওয়াক্ত"],1,"ফজর, জোহর, আসর, মাগরিব, এশা — ৫ ওয়াক্ত।"],["কুরআন নাজিল শুরু হয় কোন মাসে?",["শাওয়াল","রমজান","মহররম","রজব"],1,"রমজান মাসে কুরআন নাজিল শুরু হয়।"],["জাকাত কাদের হক?",["ধনীদের","গরিব-দুঃখীদের","ব্যবসায়ীদের","করোই নয়"],1,"জাকাত গরিব ও অভাবীদের হক।"],["রাসুল (স.)-এর জন্ম কোথায়?",["মদিনা","মক্কা","তায়েফ","জেরুজালেম"],1,"মক্কা নগরীতে তাঁর জন্ম।"]],
+pairs:[["নামাজ","৫ ওয়াক্ত"],["রমজান","রোজার মাস"],["জাকাত","গরিবের হক"],["মক্কা","রাসুল (স.)-এর জন্মস্থান"]]},
+agri:{icon:"🌾",ch:[["ফসল ও মৌসুম","আউশ, আমন, বোরো — ধানের তিন মৌসুম। মৌসুম বুঝে বীজ বুনলেই ভালো ফলন।","তোমার এলাকায় কোন ধান বেশি হয়?"],["মাটি ও সার","মাটির উর্বরতা বাঁচাতে জৈব সার দরকার। শুধু রাসায়নিক সারে মাটি দুর্বল হয়।","কম্পোস্ট সার কীভাবে বানায়?"],["পশুপালন","গরু, ছাগল, হাঁস-মুরগি পালনে খাবার, বাসস্থান আর টিকা — তিনটিই জরুরি।","মুরগির টিকা কেন দিতে হয়?"],["মাছ চাষ","পুকুরে রুই, কাতলা, মৃগেল একসঙ্গে চাষে স্তরভেদে খাবার খায়, ফলন বাড়ে।","পুকুরের পানি সবুজ হলে কী বোঝায়?"],["খাদ্য ও পুষ্টি","ভাত-রুটি শক্তি দেয়, মাছ-ডিম-ডাল গড়ে শরীর, শাকসবজি-ফল রোগ ঠেকায়।","একদিনের সুষম খাবারের তালিকা বানাও।"],["গৃহ ব্যবস্থাপনা","পরিষ্কার ঘর, নিরাপদ পানি আর হাত ধোয়ার অভ্যাস — সুস্থ পরিবারের ভিত্তি।","খাবারের আগে হাত ধোও কেন?"]],
+quiz:[["বোরো ধানের মৌসুম কোনটি?",["বর্ষা","শীত-বসন্ত","শরৎ","হেমন্ত"],1,"শীতে বোনা, বসন্তে কাটা হয় বোরো ধান।"],["কোনটি জৈব সার?",["ইউরিয়া","গোবর সার","টিএসপি","পটাশ"],1,"গোবর সার জৈব সার।"],["শক্তি দেয় কোন খাবার?",["ভাত","শাক","লেবু","পানি"],0,"শর্করাজাতীয় খাবার শক্তি দেয়।"],["পুকুরে মাছের অক্সিজেন আসে কোথা থেকে?",["মাটি থেকে","পানিতে দ্রবীভূত বাতাস থেকে","সার থেকে","বালি থেকে"],1,"পানিতে মিশে থাকা অক্সিজেন মাছ নেয়।"],["হাত ধোয়ার সঠিক সময় কোনটি?",["খাবারের আগে","ঘুমের পরে শুধু","কখনোই নয়","মাসে একবার"],0,"খাবারের আগে সাবানে হাত ধুতে হয়।"]],
+pairs:[["বোরো","শীতের ধান"],["গোবর","জৈব সার"],["ভাত","শক্তি দেয়"],["টিকা","রোগ প্রতিরোধ"]]},
+arts:{icon:"🎨",ch:[["রেখা ও রং","সরলরেখা, বক্ররেখা আর মৌলিক রং — লাল, নীল, হলুদ মিশিয়েই সব রং তৈরি।","লাল + হলুদ মিশিয়ে কোন রং পাও?"],["আঁকা ও নকশা","আলপনা, নকশিকাঁথা, মাটির কাজ — আমাদের লোকশিল্পের ঐতিহ্য অনেক পুরোনো।","একটি আলপনার নকশা খাতায় আঁকো।"],["সংগীতের তাল-লয়","সা রে গা মা পা ধা নি — সাত স্বর। তাল মানে ছন্দের মাপ, লয় মানে গতি।","সাত স্বর সুরে সুরে গাও।"],["শরীরচর্চা ও খেলা","প্রতিদিন খেলাধুলায় শরীর সুস্থ, মন সতেজ। খেলার আগে ওয়ার্ম-আপ জরুরি।","আজ ২০ মিনিট কোন খেলা খেলবে?"],["স্বাস্থ্য ও পরিচ্ছন্নতা","সুষম খাবার, পর্যাপ্ত ঘুম আর পরিষ্কার থাকা — সুস্থ জীবনের তিন চাবি।","তুমি রাতে কয় ঘণ্টা ঘুমাও?"],["ক্যারিয়ার ভাবনা","নিজের আগ্রহ আর দক্ষতা চিনলেই পেশা বাছা সহজ। পড়াশোনার পাশাপাশি দক্ষতা গড়ো।","বড় হয়ে কী হতে চাও, কেন?"]],
+quiz:[["মৌলিক রং কোনগুলো?",["লাল, নীল, হলুদ","সবুজ, বেগুনি, কমলা","কালো, সাদা, ধূসর","গোলাপি, আকাশি, বাদামি"],0,"লাল, নীল, হলুদ — তিন মৌলিক রং।"],["লাল + হলুদ = ?",["সবুজ","কমলা","বেগুনি","বাদামি"],1,"লাল আর হলুদ মিশলে কমলা হয়।"],["সংগীতে স্বর কয়টি?",["৫টি","৭টি","৯টি","১২টি"],1,"সা রে গা মা পা ধা নি — ৭টি স্বর।"],["খেলার আগে কী করা উচিত?",["ভারী খাবার","ওয়ার্ম-আপ","ঘুম","কিছুই নয়"],1,"ওয়ার্ম-আপে আঘাতের ঝুঁকি কমে।"],["নকশিকাঁথা কোন শিল্প?",["লোকশিল্প","ডিজিটাল আর্ট","ভাস্কর্য","স্থাপত্য"],0,"নকশিকাঁথা বাংলার লোকশিল্প।"]],
+pairs:[["লাল+হলুদ","কমলা"],["সা রে গা মা","সাত স্বর"],["ওয়ার্ম-আপ","খেলার আগে"],["নকশিকাঁথা","লোকশিল্প"]]},
+general:{icon:"📖",ch:[["পাঠ পরিচিতি","প্রথমে পুরো অধ্যায়টা একবার চোখ বুলিয়ে নাও — শিরোনাম, ছবি আর সারসংক্ষেপ দেখলেই ধারণা পরিষ্কার হয়।","অধ্যায়ের শিরোনাম দেখে কী বুঝলে, বলো।"],["মূল ধারণা","কঠিন শব্দগুলো আলাদা করে অর্থ জেনে নাও, তারপর মূল কথাটা নিজের ভাষায় সাজাও।","তিনটি কঠিন শব্দের অর্থ খাতায় লেখো।"],["উদাহরণে বোঝা","প্রতিটি নিয়মের পাশে একটি করে উদাহরণ রাখলেই মনে থাকে বেশি দিন।","নিজের জীবন থেকে একটি উদাহরণ দাও।"],["অনুশীলনী","বইয়ের অনুশীলনীর প্রশ্ন নিজে নিজে সমাধান করো, আটকে গেলে পাঠে ফিরে যাও।","অনুশীলনীর প্রথম তিনটি প্রশ্ন করো।"],["সৃজনশীল প্রশ্ন","উদ্দীপক পড়ে জ্ঞান, অনুধাবন, প্রয়োগ, উচ্চতর দক্ষতা — চার ধাপে উত্তর সাজাও।","একটি উদ্দীপক বানিয়ে চারটি প্রশ্ন করো।"],["পুনরালোচনা","সপ্তাহে একদিন পুরোনো পড়া ঝালিয়ে নিলে পরীক্ষার আগে চাপ কমে।","আজকের পড়া তিন লাইনে সারসংক্ষেপ লেখো।"]],
+quiz:[["পড়া মনে রাখার সেরা উপায় কোনটি?",["শুধু চোখ বুলানো","নিজের ভাষায় লেখা ও অনুশীলন","একবারে সব মুখস্থ","পড়া এড়িয়ে যাওয়া"],1,"লিখে অনুশীলন করলেই পড়া মনে থাকে।"],["সৃজনশীল প্রশ্নে ধাপ কয়টি?",["২টি","৩টি","৪টি","৫টি"],2,"জ্ঞান, অনুধাবন, প্রয়োগ, উচ্চতর দক্ষতা — ৪ ধাপ।"],["কঠিন শব্দ পেলে কী করবে?",["এড়িয়ে যাবে","অর্থ জেনে নেবে","বই বন্ধ করবে","মুখস্থ করবে"],1,"অর্থ জানলেই পাঠ সহজ হয়।"],["পুনরালোচনা কেন দরকার?",["সময় নষ্ট","মনে রাখতে","নম্বর কমাতে","কোনো কারণ নেই"],1,"ঝালিয়ে নিলে পড়া দীর্ঘদিন মনে থাকে।"],["উদ্দীপক কী?",["উত্তর","প্রশ্নের ভিত্তি ঘটনা/তথ্য","সূচিপত্র","প্রচ্ছদ"],1,"উদ্দীপক ধরেই সৃজনশীল প্রশ্নের উত্তর দিতে হয়।"]],
+pairs:[["উদ্দীপক","সৃজনশীল প্রশ্ন"],["অনুশীলনী","নিজে করা"],["সারসংক্ষেপ","মূল কথা"],["পুনরালোচনা","ঝালাই"]]}
+};
+function bankFor(title){
+ if(/English/i.test(title))return BANKS.english;
+ if(/গণিত/.test(title))return BANKS.math;
+ if(/তথ্য ও যোগাযোগ/.test(title))return BANKS.ict;
+ if(/হিসাববিজ্ঞান|ফিন্যান্স|ব্যবসায়|উৎপাদন/.test(title))return BANKS.business;
+ if(/বিজ্ঞান|পদার্থ|রসায়ন|জীববিজ্ঞান/.test(title))return BANKS.science;
+ if(/বাংলা|সাহিত্য|সহপাঠ|চারুপাঠ|আনন্দপাঠ|ব্যাকরণ|অভাগীর|নিমগাছ|মুহম্মদ/.test(title))return BANKS.bangla;
+ if(/ইসলাম|হিন্দু|বৌদ্ধ|খ্রিষ্ট|আরবি|সংস্কৃত|পালি/.test(title))return BANKS.religion;
+ if(/কৃষি|গার্হস্থ্য/.test(title))return BANKS.agri;
+ if(/চারু|সংগীত|শারীরিক|ক্যারিয়ার/.test(title))return BANKS.arts;
+ if(/বাংলাদেশ|ভূগোল|অর্থনীতি|পৌরনীতি|ইতিহাস|সমাজ|যুক্তিবিদ্যা/.test(title))return BANKS.social;
+ return BANKS.general;
+}
+var room={bank:BANKS.general,cls:"",ch:0,step:0,timer:null,playing:false};
+var roomBody=document.getElementById('roomBody');
+function stopStage(){if(room.timer){clearInterval(room.timer);room.timer=null}room.playing=false}
+function setTab(tab){
+ stopStage();
+ [].forEach.call(document.querySelectorAll('.roomTab'),function(t){t.classList.toggle('on',t.dataset.tab===tab)});
+ if(tab==='chapters')renderChapters();
+ else if(tab==='lesson')renderLesson();
+ else if(tab==='quiz')renderQuiz();
+ else renderGame();
+ document.getElementById('modalBox').scrollTop=0;
+}
+document.getElementById('roomTabs').addEventListener('click',function(e){var t=e.target.closest('.roomTab');if(t)setTab(t.dataset.tab)});
+function renderChapters(){
+ roomBody.innerHTML='<div class="chGrid">'+room.bank.ch.map(function(c,i){
+  return '<button class="chCard" data-ch="'+i+'" style="animation-delay:'+(i*.07)+'s"><span class="no">'+bn(i+1)+'</span><b>'+c[0]+'</b><span>অ্যানিমেশন পাঠ · উদাহরণ · নিজে করো</span></button>'}).join('')+'</div>';
+ [].forEach.call(roomBody.querySelectorAll('.chCard'),function(card){
+  card.addEventListener('click',function(){room.ch=+card.dataset.ch;room.step=0;setTab('lesson')})});
+}
+function renderLesson(){
+ var c=room.bank.ch[room.ch];
+ var steps=[["দেখো",room.bank.icon,c[0]+" — "+room.cls+"-এর পাঠ। প্রথমে চোখে দেখো, তারপর বোঝো।"],
+            ["বোঝো","💡",c[1]],
+            ["নিজে করো","✏️",c[2]]];
+ var s=steps[room.step];
+ var chips=c[0].split(/[\s,·—-]+/).filter(Boolean).slice(0,4);
+ roomBody.innerHTML='<div class="stage">'
+  +chips.map(function(w,i){return '<span class="chipFloat" style="top:'+(14+i*16)+'%;'+(i%2?'right:5%':'left:5%')+';animation-delay:'+(i*.6)+'s">'+w+'</span>'}).join('')
+  +'<div style="font-weight:800;color:#fcd9a0">অধ্যায় '+bn(room.ch+1)+' · '+c[0]+'</div>'
+  +'<div class="bigSym" key="'+room.step+'">'+s[1]+'</div><h4>'+s[0]+'</h4><p>'+s[2]+'</p>'
+  +'<div class="stepDots">'+steps.map(function(_,i){return '<i class="'+(i===room.step?'on':'')+'"></i>'}).join('')+'</div>'
+  +'<div class="stageBtns"><button class="ghostB" id="stPrev">← আগের ধাপ</button>'
+  +'<button id="stPlay">'+(room.playing?'❚❚ থামাও':'▶ অ্যানিমেশন চালাও')+'</button>'
+  +'<button class="ghostB" id="stNext">পরের ধাপ →</button></div></div>'
+  +'<div class="stageBtns" style="margin-top:16px">'
+  +(room.ch>0?'<button class="ghostB" id="chPrev" style="background:#fff;color:#211d16;border:2px solid #e3d3ac">← আগের অধ্যায়</button>':'')
+  +(room.ch<room.bank.ch.length-1?'<button id="chNext">পরের অধ্যায়: '+room.bank.ch[room.ch+1][0]+' →</button>':'<button id="goQuiz">অধ্যায় শেষ — এবার কুইজ দাও 📋</button>')
+  +'</div>';
+ function go(step){room.step=(step+3)%3;var was=room.playing;renderLesson();if(was)startStage()}
+ document.getElementById('stPrev').onclick=function(){stopStage();go(room.step-1)};
+ document.getElementById('stNext').onclick=function(){stopStage();go(room.step+1)};
+ document.getElementById('stPlay').onclick=function(){room.playing?stopStage():startStage();renderLesson();if(room.playing)startStage()};
+ var cp=document.getElementById('chPrev'),cn=document.getElementById('chNext'),gq=document.getElementById('goQuiz');
+ if(cp)cp.onclick=function(){room.ch--;room.step=0;setTab('lesson')};
+ if(cn)cn.onclick=function(){room.ch++;room.step=0;setTab('lesson')};
+ if(gq)gq.onclick=function(){setTab('quiz')};
+}
+function startStage(){
+ stopStage();room.playing=true;
+ room.timer=setInterval(function(){room.step=(room.step+1)%3;renderLesson();startStage()},3000);
+}
+function renderQuiz(){
+ var score=0,answered=0,total=room.bank.quiz.length;
+ roomBody.innerHTML='<p class="scoreBar" id="qScore" aria-live="polite">কুইজ — '+bn(total)+'টি প্রশ্ন · স্কোর: ০/'+bn(total)+'</p>'
+  +room.bank.quiz.map(function(q,qi){
+   return '<div class="qCard" style="animation-delay:'+(qi*.08)+'s"><b class="q">'+bn(qi+1)+'. '+q[0]+'</b>'
+   +q[1].map(function(o,oi){return '<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+'কখগঘ'[oi]+') '+o+'</button>'}).join('')
+   +'<div class="why" id="why'+qi+'">💡 '+q[3]+'</div></div>'}).join('');
+ [].forEach.call(roomBody.querySelectorAll('.opt'),function(btn){
+  btn.addEventListener('click',function(){
+   var q=room.bank.quiz[+btn.dataset.q],pick=+btn.dataset.o;
+   var card=btn.closest('.qCard');
+   [].forEach.call(card.querySelectorAll('.opt'),function(o){
+    o.disabled=true;
+    if(+o.dataset.o===q[2])o.classList.add('right');
+    else if(o===btn)o.classList.add('wrong');});
+   document.getElementById('why'+btn.dataset.q).classList.add('on');
+   answered++;if(pick===q[2])score++;
+   document.getElementById('qScore').textContent=(answered===total?(score===total?'🎉 সব ঠিক! ':'শেষ! '):'কুইজ চলছে · ')+'স্কোর: '+bn(score)+'/'+bn(total);
+  })});
+}
+function renderGame(){
+ var pairs=room.bank.pairs;
+ var right=pairs.map(function(p,i){return i}).sort(function(a,b){return ((a*7+3)%5)-((b*7+3)%5)});
+ var sel=-1,done=0;
+ roomBody.innerHTML='<p class="scoreBar" id="gScore" aria-live="polite">🎮 মেলাও খেলা — বাঁয়ের কার্ডে চাপ দিয়ে ডানের সঠিক জোড়া বাছো · মিলেছে: ০/'+bn(pairs.length)+'</p>'
+  +'<div class="gameCols"><div><h5>কার্ড</h5>'+pairs.map(function(p,i){return '<button class="tile" data-l="'+i+'">'+p[0]+'</button>'}).join('')+'</div>'
+  +'<div><h5>জোড়া</h5>'+right.map(function(i){return '<button class="tile" data-r="'+i+'">'+pairs[i][1]+'</button>'}).join('')+'</div></div>'
+  +'<div class="winMsg" id="gWin">🎉 সব জোড়া মিলে গেছে! তুমি জিতেছো।<br><button class="openBtn" id="gAgain" style="margin-top:12px">আবার খেলো</button></div>';
+ var lefts=roomBody.querySelectorAll('[data-l]'),rights=roomBody.querySelectorAll('[data-r]');
+ [].forEach.call(lefts,function(t){t.addEventListener('click',function(){
+  if(t.classList.contains('done'))return;
+  [].forEach.call(lefts,function(x){x.classList.remove('sel')});
+  sel=+t.dataset.l;t.classList.add('sel');})});
+ [].forEach.call(rights,function(t){t.addEventListener('click',function(){
+  if(t.classList.contains('done')||sel<0)return;
+  if(+t.dataset.r===sel){
+   t.classList.add('done');
+   [].forEach.call(lefts,function(x){if(+x.dataset.l===sel){x.classList.add('done');x.classList.remove('sel')}});
+   sel=-1;done++;
+   document.getElementById('gScore').textContent='🎮 মেলাও খেলা · মিলেছে: '+bn(done)+'/'+bn(pairs.length);
+   if(done===pairs.length)document.getElementById('gWin').classList.add('on');
+  }else{
+   t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');
+  }})});
+ roomBody.addEventListener('click',function(e){if(e.target.id==='gAgain')renderGame()});
+}
+function closeModal(){stopStage();document.getElementById('modalBg').classList.remove('on');document.body.classList.remove('lock')}
 document.getElementById('modalX').addEventListener('click',closeModal);
 document.getElementById('modalBg').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 document.addEventListener('click',function(e){var b=e.target.closest('.openBtn[data-title]');
  if(!b){var card=e.target.closest('.book');if(card)b=card.querySelector('.openBtn[data-title]');}
  if(!b)return;
  document.getElementById('mTitle').textContent=b.dataset.title;
  document.getElementById('mCls').textContent=b.dataset.cls;
- document.getElementById('mNote').textContent=b.dataset.note||'জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের পাঠ্যবই';
- document.getElementById('modalBg').classList.add('on');});
+ document.getElementById('mNote').textContent=b.dataset.note||'জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের পাঠ্যবই — অধ্যায় ধরে পড়ো, কুইজ দাও, খেলো।';
+ room.bank=bankFor(b.dataset.title);room.cls=b.dataset.cls;room.ch=0;room.step=0;
+ document.getElementById('modalBg').classList.add('on');document.body.classList.add('lock');
+ setTab('chapters');});
 var flipSets=["পদার্থবিজ্ঞান<br>রসায়ন · জীববিজ্ঞান<br>উচ্চতর গণিত","হিসাববিজ্ঞান<br>ফিন্যান্স · ব্যাংকিং<br>ব্যবসায় উদ্যোগ","বাংলা সাহিত্য<br>সহপাঠ · ব্যাকরণ<br>English for Today","ভূগোল · অর্থনীতি<br>কৃষিশিক্ষা<br>পৌরনীতি ও নাগরিকতা"],fi=0;
 if(!reduced)setInterval(function(){fi=(fi+1)%flipSets.length;document.getElementById('flipWord').innerHTML=flipSets[fi]},3600);
 </script></body></html>
