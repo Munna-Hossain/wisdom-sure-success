@@ -6,6 +6,10 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hind Siliguri",sans-serif;background:#fdf8ec;color:#211d16;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3,.serif{font-family:"Noto Serif Bengali",serif;line-height:1.25}
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;min-height:40px}
+section[id],div[id]{scroll-margin-top:86px}#count,#wssCount{scroll-margin-top:96px}
+button,a,.book{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.classCard:active,.chip:active,.openBtn:active{transform:scale(.96)}
+.book{cursor:pointer}
 .wrap{max-width:1220px;margin:auto;padding:0 22px}
 /* ===== motion graphics keyframes ===== */
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(var(--r,0deg))}}
@@ -333,7 +337,9 @@ function renderBooks(){
 }
 classGrid.addEventListener('click',function(e){var b=e.target.closest('.classCard');if(!b)return;curCls=+b.dataset.i;
  [].forEach.call(classGrid.children,function(x){x.classList.toggle('on',+x.dataset.i===curCls)});
- document.getElementById('q').value='';renderBooks();});
+ document.getElementById('q').value='';renderBooks();
+ /* books render far below the class grid — scroll to them so the tap visibly works */
+ setTimeout(function(){document.getElementById('count').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})},60);});
 document.getElementById('q').addEventListener('input',renderBooks);
 document.querySelectorAll('[data-cls]').forEach(function(a){a.addEventListener('click',function(){curCls=+a.dataset.cls;
  [].forEach.call(classGrid.children,function(x){x.classList.toggle('on',+x.dataset.i===curCls)});renderBooks();})});
@@ -370,7 +376,8 @@ var books=[
 var cats=["সব","বাংলা","গণিত","ইংরেজি","বিজ্ঞান","ব্যবসায়","প্রাথমিক","মডেল টেস্ট"],cur="সব";
 var chips=document.getElementById('chips');
 chips.innerHTML=cats.map(function(c){return '<button class="chip'+(c==="সব"?" on":"")+'" data-c="'+c+'">'+c+'</button>'}).join(' ');
-chips.addEventListener('click',function(e){if(e.target.dataset.c){cur=e.target.dataset.c;[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.dataset.c===cur)});renderWss();}});
+chips.addEventListener('click',function(e){if(e.target.dataset.c){cur=e.target.dataset.c;[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.dataset.c===cur)});renderWss();
+ setTimeout(function(){document.getElementById('wssCount').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})},60);}});
 function renderWss(){
  var list=books.filter(function(b){return cur==="সব"||b[1]===cur});
  document.getElementById('wssGrid').innerHTML=list.map(function(b,i){return '<article class="book" style="animation-delay:'+Math.min(i,16)*.05+'s"><div class="cover" style="--c:'+b[4]+'"><small>WISDOM SURE SUCCESS · SSC 2027</small><b>'+b[0]+'</b><small>Made by Munna Hossain</small></div><div class="info"><span class="tag">'+b[3]+'</span><b>'+b[0]+'</b><span>'+b[2]+'</span><span>বিষয়: '+b[1]+'</span><button class="openBtn" data-title="'+b[0]+'" data-cls="SSC 2027 · '+b[1]+'" data-note="'+b[2]+'">বইটি খোলো</button></div></article>'}).join('');
@@ -399,7 +406,9 @@ document.getElementById('playBtn').addEventListener('click',function(){
 function closeModal(){document.getElementById('modalBg').classList.remove('on')}
 document.getElementById('modalX').addEventListener('click',closeModal);
 document.getElementById('modalBg').addEventListener('click',function(e){if(e.target===this)closeModal()});
-document.addEventListener('click',function(e){var b=e.target.closest('.openBtn[data-title]');if(!b)return;
+document.addEventListener('click',function(e){var b=e.target.closest('.openBtn[data-title]');
+ if(!b){var card=e.target.closest('.book');if(card)b=card.querySelector('.openBtn[data-title]');}
+ if(!b)return;
  document.getElementById('mTitle').textContent=b.dataset.title;
  document.getElementById('mCls').textContent=b.dataset.cls;
  document.getElementById('mNote').textContent=b.dataset.note||'জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের পাঠ্যবই';
