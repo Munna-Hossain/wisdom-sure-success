@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first5'){location.replace(location.pathname+'?v=first5'+location.hash);}}catch(e){}})();</script>
+<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first6'){location.replace(location.pathname+'?v=first6'+location.hash);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#6a1b9a">
-<link rel="manifest" href="manifest.json?v=first5">
-<link rel="icon" href="icon.svg?v=first5" type="image/svg+xml">
+<link rel="manifest" href="manifest.json?v=first6">
+<link rel="icon" href="icon.svg?v=first6" type="image/svg+xml">
 <title>SSC Timer App</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,'Noto Sans Bengali',sans-serif}
@@ -52,7 +52,7 @@ h2{color:#4a148c}.hidden{display:none}
   <div class="card"><h2>নতুন অধ্যায় যোগ করো</h2><input id="newChap" placeholder="অধ্যায়ের নাম"><button id="addChap" style="margin-top:8px">যোগ করো</button></div>
  </div>
 </section>
-<section id="tab-books" class="hidden"><div class="card"><h2>📖 বই — বাংলা ১ম পত্র</h2><div id="bookList"></div></div>
+<section id="tab-books" class="hidden"><div class="card"><h2>📖 বই</h2><div id="bookList"></div></div>
 <div class="card hidden" id="viewerCard"><h2 id="viewerTitle"></h2>
 <div id="pdfWrap" style="width:100%;max-height:72vh;overflow:auto;border:1px solid #b39ddb;border-radius:10px;background:#fff;text-align:center"><canvas id="pdfCanvas" style="width:100%;display:block;image-rendering:auto;touch-action:pan-x pan-y"></canvas><p class="small" id="pdfLoading">পৃষ্ঠা লোড হচ্ছে…</p></div>
 <div class="flex" style="margin-top:10px"><button id="zoomOut" class="ghost">➖ ছোট</button><button id="zoomIn">➕ বড় করো</button><span class="small" id="zoomInfo">১০০%</span><span class="small">দুই আঙুলে pinch / double tap-এও বড় হবে, টেনে সরাও</span></div>
@@ -117,7 +117,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!played)a
  if(!S.voice||played)return;if(e.target&&e.target.id==='voiceToggle')return;announce(true);},{passive:true}));
 // PWA install option
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{
- navigator.serviceWorker.register('sw.js?v=first5').then(r=>r.update()).catch(()=>{});});}
+ navigator.serviceWorker.register('sw.js?v=first6').then(r=>r.update()).catch(()=>{});});}
 let deferredInstall=null;
 const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(standalone){const h=$('installHint');if(h)h.classList.add('hidden');}
@@ -141,7 +141,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  if(b.dataset.tab==='progress')renderProgress();});
 
 // books (Bangla 1st pilot)
-const BOOKS=[['A+ Suggestion','aplus',24],['Answer 100 Suggestion','answer100',19],['Pass Suggestion','pass',15],['Super MCQ','supermcq',36]];let bookUrls={};function loadBookData(cb){if(window.BOOKDATA)return cb();const sc=document.createElement('script');sc.src='books/bangla1st-data.js?v=first5';sc.onload=cb;document.head.appendChild(sc);}function bookUrl(k){if(bookUrls[k])return bookUrls[k];const bin=atob(window.BOOKDATA[k]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bookUrls[k]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));return bookUrls[k];}
+const BOOKS=[['A+ Suggestion','aplus',24,'বাংলা ১ম পত্র'],['Answer 100 Suggestion','answer100',19,'বাংলা ১ম পত্র'],['Pass Suggestion','pass',15,'বাংলা ১ম পত্র'],['Super MCQ','supermcq',36,'বাংলা ১ম পত্র'],['A+ Suggestion','b2aplus',40,'বাংলা ২য় পত্র'],['MCQ','b2mcq',23,'বাংলা ২য় পত্র'],['প্রবন্ধ রচনা ৩২+ পয়েন্ট','b2rochona',45,'বাংলা ২য় পত্র']];let bookUrls={};function loadBookData(cb){if(window.BOOKDATA&&window.BOOKDATA.b2rochona)return cb();const files=['books/bangla1st-data.js?v=first6','books/bangla2nd-data.js?v=first6'];let i=0;(function next(){if(i>=files.length)return cb();const sc=document.createElement('script');sc.src=files[i++];sc.onload=next;sc.onerror=next;document.head.appendChild(sc);})();}function bookUrl(k){if(bookUrls[k])return bookUrls[k];const bin=atob(window.BOOKDATA[k]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bookUrls[k]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));return bookUrls[k];}
 let curBook=null,curPage=1,pdfDoc=null,pdfKey=null,rendering=false,zoom=1;
 function loadPdfJs(cb){if(window.pdfjsLib)return cb();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';cb();};sc.onerror=()=>{$('pdfLoading').textContent='পৃষ্ঠা লোড হয় নাই, ইন্টারনেট চেক করে আবার পড়ো চাপো।';};document.head.appendChild(sc);}
 function showPage(){if(!curBook)return;curPage=Math.max(1,Math.min(curBook[2],curPage));
@@ -152,7 +152,7 @@ function showPage(){if(!curBook)return;curPage=Math.max(1,Math.min(curBook[2],cu
   const cv=$('pdfCanvas');cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);cv.style.width=(zoom*100)+'%';cv.style.maxWidth='none';await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
   $('pdfLoading').style.display='none';if(zoom===1){wrap.scrollTop=0;wrap.scrollLeft=0;}
  }catch(e){$('pdfLoading').textContent='পৃষ্ঠা দেখানো যায় নাই, ডাউনলোড করে পড়ো।';}});}
-$('bookList').innerHTML=BOOKS.map((b,i)=>`<div class="row"><span class="nm"><b>${b[0]}</b><br><span class="small">বাংলা ১ম পত্র • ${bn(b[2])} পৃষ্ঠা</span></span><button data-book="${i}">পড়ো</button><button class="ghost" data-dl="${i}">⬇ ডাউনলোড</button></div>`).join('');
+$('bookList').innerHTML=['বাংলা ১ম পত্র','বাংলা ২য় পত্র'].map(s=>`<h3 style="color:#4a148c;margin:14px 0 4px">${s}</h3>`+BOOKS.map((b,i)=>b[3]!==s?'':`<div class="row"><span class="nm"><b>${b[0]}</b><br><span class="small">${b[3]} • ${bn(b[2])} পৃষ্ঠা</span></span><button data-book="${i}">পড়ো</button><button class="ghost" data-dl="${i}">⬇ ডাউনলোড</button></div>`).join('')).join('');
 $('bookList').querySelectorAll('[data-dl]').forEach(el=>el.onclick=()=>{const b=BOOKS[+el.dataset.dl];loadBookData(()=>{if(window.AndroidSave){AndroidSave.save(b[0]+'.pdf',window.BOOKDATA[b[1]]);return;}const a=document.createElement('a');a.href=bookUrl(b[1]);a.download=b[0]+'.pdf';a.click();});});
 $('bookList').querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{curBook=BOOKS[+el.dataset.book];curPage=1;zoom=1;$('zoomInfo').textContent='১০০%';loadBookData(()=>{
  $('viewerTitle').textContent='📖 '+curBook[0];$('dlBook').href=curBook[1];

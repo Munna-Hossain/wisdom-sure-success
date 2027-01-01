@@ -1,6 +1,6 @@
 // SSC Timer App service worker — offline cache, network-first for the page
-const CACHE = 'ssc-timer-first6';
-const ASSETS = ['./', './index.html', './manifest.json?v=first5', './icon.svg'];
+const CACHE = 'ssc-timer-first7';
+const ASSETS = ['./', './index.html', './manifest.json?v=first6', './icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
