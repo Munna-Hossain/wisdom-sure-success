@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6a1b9a">
+<link rel="manifest" href="manifest.json?v=first2">
+<link rel="icon" href="icon.svg?v=first2" type="image/svg+xml">
 <title>SSC Timer App</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,'Noto Sans Bengali',sans-serif}
@@ -30,7 +33,7 @@ h2{color:#4a148c}.hidden{display:none}
 <section id="tab-timer">
  <div class="card"><h2 id="examLabel">SSC 2027 লিখিত পরীক্ষা শুরু (সম্ভাব্য তারিখ)</h2>
  <div class="count"><div><b id="cd">–</b>দিন</div><div><b id="ch">–</b>ঘণ্টা</div><div><b id="cm">–</b>মিনিট</div><div><b id="cs">–</b>সেকেন্ড</div></div>
- <div class="flex" style="margin-top:10px"><button id="replay">🔊 আবার শোনো</button><button id="voiceToggle" class="ghost"></button></div></div>
+ <div class="flex" style="margin-top:10px"><button id="replay">🔊 আবার শোনো</button><button id="voiceToggle" class="ghost"></button><button id="installBtn" class="ghost hidden">📲 অ্যাপ ইনস্টল করো</button></div><p id="audioStatus" class="small"></p><p id="installHint" class="small">📲 ইনস্টল করলে অ্যাপ খুললেই অডিও বাজবে। বাটন না আসলে Chrome ⋮ মেনু → Install app / Add to Home screen।</p></div>
  <div class="card"><h2>📚 পড়ার টাইমার</h2><div class="count" style="grid-template-columns:1fr"><div><b id="focus">25:00</b></div></div>
  <div class="flex"><button data-min="25">২৫ মিনিট</button><button data-min="50">৫০ মিনিট</button><button data-min="90">৯০ মিনিট</button>
  <button id="focusStart">শুরু</button><button id="focusReset" class="ghost">রিসেট</button></div></div>
@@ -72,17 +75,49 @@ function tick(){let ms=new Date(S.exam)-Date.now(); if(ms<0)ms=0;
  $('cd').textContent=bn(Math.floor(ms/864e5));$('ch').textContent=bn(Math.floor(ms/36e5)%24);
  $('cm').textContent=bn(Math.floor(ms/6e4)%60);$('cs').textContent=bn(Math.floor(ms/1e3)%60);}
 setInterval(tick,1000);tick();
-// audio + TTS
-let played=false;
-function announce(){if(!S.voice)return; const a=$('minister'); a.currentTime=0;
- a.play().then(()=>{played=true;}).catch(()=>{});
- a.onended=()=>{try{const u=new SpeechSynthesisUtterance('শোনো, পরীক্ষার আর মাত্র '+daysLeft()+' দিন বাকি আছে। ঠিকমতো লেখাপড়া করো।');
-  u.lang='bn-BD';u.rate=.92;speechSynthesis.speak(u);}catch(e){}};}
-$('replay').onclick=announce;
+// audio + TTS — entry autoplay: unmuted try, muted fallback (no unmute-loop), first-tap fallback
+let played=false,spoken=false,attempting=false;
+const setStatus=t=>{const e=$('audioStatus');if(e)e.textContent=t;};
+function speakDays(){if(spoken||!S.voice)return;spoken=true;
+ try{const u=new SpeechSynthesisUtterance('শোনো, পরীক্ষার আর মাত্র '+daysLeft()+' দিন বাকি আছে। ঠিকমতো লেখাপড়া করো।');
+  u.lang='bn-BD';u.rate=.92;speechSynthesis.speak(u);}catch(e){}}
+function markAudible(){played=true;const a=$('minister');a.muted=false;a.volume=1;setStatus('🔊 বাজতেছে — ঠিকমতো লেখাপড়া করো তো?');}
+function attemptPlay(){if(attempting||played)return;
+ if(!S.voice){setStatus('🔇 ভয়েস বন্ধ আছে — “ভয়েস চালু” বাটনে tap করো');return;}
+ attempting=true;const a=$('minister');a.muted=false;a.volume=1;
+ a.onended=()=>{if(played){setStatus('✅ শোনা শেষ');speakDays();}else{played=false;setStatus('🔇 সাউন্ড চালু করতে একবার tap করো');}};
+ const blocked=()=>{attempting=false;a.muted=true;const q=a.play();
+  if(q)q.then(()=>setStatus('🔇 সাউন্ড চালু করতে একবার tap করো')).catch(()=>setStatus('🔇 সাউন্ড চালু করতে একবার tap করো'));
+  else setStatus('🔇 সাউন্ড চালু করতে একবার tap করো');};
+ const pr=a.play();
+ if(pr)pr.then(()=>{attempting=false;setTimeout(()=>{if(!a.paused&&!a.muted&&a.currentTime>0)markAudible();else if(!played)blocked();},350);}).catch(blocked);
+ else attempting=false;}
+function announce(restart){if(!S.voice){setStatus('🔇 ভয়েস বন্ধ আছে — “ভয়েস চালু” বাটনে tap করো');return;}
+ const a=$('minister');if(restart||a.ended){played=false;spoken=false;try{a.currentTime=0;}catch(e){}}attemptPlay();}
+$('replay').onclick=()=>{played=false;spoken=false;const a=$('minister');a.muted=false;a.volume=1;
+ try{a.currentTime=0;}catch(e){}const pr=a.play();if(pr)pr.then(markAudible).catch(()=>announce(true));else markAudible();};
 function voiceBtn(){$('voiceToggle').textContent=S.voice?'🔇 ভয়েস বন্ধ':'🔊 ভয়েস চালু';}
-$('voiceToggle').onclick=()=>{S.voice=!S.voice;save();voiceBtn();if(!S.voice){$('minister').pause();speechSynthesis.cancel();}};
-voiceBtn(); announce();
-document.addEventListener('pointerdown',()=>{if(S.voice&&!played)announce();},{once:false});
+$('voiceToggle').onclick=()=>{S.voice=!S.voice;save();voiceBtn();
+ if(!S.voice){$('minister').pause();speechSynthesis.cancel();played=false;setStatus('🔇 ভয়েস বন্ধ আছে — “ভয়েস চালু” বাটনে tap করো');}
+ else announce(true);};
+voiceBtn();announce();
+window.addEventListener('load',()=>announce());
+window.addEventListener('pageshow',()=>announce());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!played)announce();});
+['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,e=>{
+ if(!S.voice||played)return;if(e.target&&e.target.id==='voiceToggle')return;announce(true);},{passive:true}));
+// PWA install option
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{
+ navigator.serviceWorker.register('sw.js?v=first2').then(r=>r.update()).catch(()=>{});});}
+let deferredInstall=null;
+const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone){const h=$('installHint');if(h)h.classList.add('hidden');}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
+ if(!standalone)$('installBtn').classList.remove('hidden');});
+$('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();
+ try{await deferredInstall.userChoice;}catch(e){}deferredInstall=null;$('installBtn').classList.add('hidden');};
+window.addEventListener('appinstalled',()=>{$('installBtn').classList.add('hidden');
+ const h=$('installHint');if(h)h.textContent='✅ ইনস্টল হইছে — এখন অ্যাপ খুললেই অডিও বাজবে।';});
 // focus timer
 let fSec=25*60,fInt=null;
 function fShow(){$('focus').textContent=bn(String(Math.floor(fSec/60)).padStart(2,'0'))+':'+bn(String(fSec%60).padStart(2,'0'));}
