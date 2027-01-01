@@ -6,8 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="SSC Timer">
-<link rel="manifest" href="manifest.json?v=3">
-<meta name="app-version" content="ssc-timer-v3">
+<link rel="manifest" href="manifest.json?v=4">
+<meta name="app-version" content="ssc-timer-v4">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>SSC Timer App</title>
 <style>
@@ -38,7 +38,6 @@ h2{color:#4a148c}.hidden{display:none}
 <section id="tab-timer">
  <div class="card"><h2 id="examLabel">SSC 2027 লিখিত পরীক্ষা শুরু (সম্ভাব্য তারিখ)</h2>
  <div class="count"><div><b id="cd">–</b>দিন</div><div><b id="ch">–</b>ঘণ্টা</div><div><b id="cm">–</b>মিনিট</div><div><b id="cs">–</b>সেকেন্ড</div></div>
- <p class="small">পরীক্ষার তারিখ বদলাও:</p><input type="datetime-local" id="examInput">
  <div class="flex" style="margin-top:10px"><button id="replay">🔊 আবার শোনো</button><button id="voiceToggle" class="ghost"></button><button id="installBtn" class="ghost hidden">📲 অ্যাপ ইনস্টল করো</button></div><p id="installHint" class="small">📲 ইনস্টল করে রাখলে ঢুকলেই অডিও বাজবে। Chrome-এর ⋮ মেনু → “Install app / Add to Home screen”।</p><p id="audioStatus" class="small" style="font-weight:700;color:#4a148c">🔊 অডিও চালু হইতেছে…</p></div>
  <div class="card"><h2>📚 পড়ার টাইমার</h2><div class="count" style="grid-template-columns:1fr"><div><b id="focus">25:00</b></div></div>
  <div class="flex"><button data-min="25">২৫ মিনিট</button><button data-min="50">৫০ মিনিট</button><button data-min="90">৯০ মিনিট</button>
@@ -68,7 +67,7 @@ const NOTES={"বাংলা ২য় পত্র":"মানবণ্টন:
 "English 2nd Paper":"মানবণ্টন: Grammar ৬০ (Q1–Q9) + Writing ৪০। Paragraph, Application/Letter, Composition ২০টা করে।"};
 const DIVNAME={science:"বিজ্ঞান বিভাগ",humanities:"মানবিক বিভাগ",business:"ব্যবসায় শিক্ষা বিভাগ"};
 let S=JSON.parse(localStorage.getItem('sscTimer')||'{}');
-S.exam=S.exam||'2027-03-14T10:00'; S.voice=S.voice!==false; S.ticks=S.ticks||{}; S.custom=S.custom||{}; S.deleted=S.deleted||{}; S.renamed=S.renamed||{};
+S.exam='2027-03-14T10:00'; // fixed per SSC routine; changed only in code S.voice=S.voice!==false; S.ticks=S.ticks||{}; S.custom=S.custom||{}; S.deleted=S.deleted||{}; S.renamed=S.renamed||{};
 const save=()=>localStorage.setItem('sscTimer',JSON.stringify(S));
 const $=id=>document.getElementById(id);
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -76,8 +75,6 @@ function items(div,subj){let base=(CATALOG[div][subj]||[]).map((n,i)=>({id:div+'
  base=base.filter(x=>!S.deleted[x.id]);
  (S.custom[div+'|'+subj]||[]).forEach((n,i)=>base.push({id:div+'|'+subj+'|c'+i,name:n})); return base;}
 // countdown
-$('examInput').value=S.exam;
-$('examInput').onchange=e=>{S.exam=e.target.value;save();tick();};
 function daysLeft(){return Math.max(0,Math.ceil((new Date(S.exam)-Date.now())/864e5));}
 function tick(){let ms=new Date(S.exam)-Date.now(); if(ms<0)ms=0;
  $('cd').textContent=bn(Math.floor(ms/864e5));$('ch').textContent=bn(Math.floor(ms/36e5)%24);
@@ -139,7 +136,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!played)a
   announce(true);},{passive:true}));
 // PWA: service worker + install prompt (installed app = reliable entry autoplay)
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{
- navigator.serviceWorker.register('sw.js?v=3').then(r=>r.update()).catch(()=>{});});}
+ navigator.serviceWorker.register('sw.js?v=4').then(r=>r.update()).catch(()=>{});});}
 let deferredInstall=null;
 const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(standalone){const h=$('installHint'); if(h)h.classList.add('hidden');}
