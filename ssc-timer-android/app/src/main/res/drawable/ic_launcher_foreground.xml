@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- clock face -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,22 a32,32 0 1,0 0.01,0 z M54,30 a24,24 0 1,1 -0.01,0 z"
+        android:fillType="evenOdd" />
+    <!-- hour hand -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51,54 L51,38 L57,38 L57,54 Z" />
+    <!-- minute hand -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M54,51 L70,51 L70,57 L54,57 Z" />
+    <!-- centre dot -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M54,49 a5,5 0 1,0 0.01,0 z" />
+    <!-- SSC bar -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M34,90 L74,90 L74,96 L34,96 Z" />
+</vector>
