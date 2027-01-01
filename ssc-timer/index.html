@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first4'){location.replace(location.pathname+'?v=first4'+location.hash);}}catch(e){}})();</script>
+<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first5'){location.replace(location.pathname+'?v=first5'+location.hash);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#6a1b9a">
-<link rel="manifest" href="manifest.json?v=first4">
-<link rel="icon" href="icon.svg?v=first4" type="image/svg+xml">
+<link rel="manifest" href="manifest.json?v=first5">
+<link rel="icon" href="icon.svg?v=first5" type="image/svg+xml">
 <title>SSC Timer App</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,'Noto Sans Bengali',sans-serif}
@@ -54,7 +54,8 @@ h2{color:#4a148c}.hidden{display:none}
 </section>
 <section id="tab-books" class="hidden"><div class="card"><h2>📖 বই — বাংলা ১ম পত্র</h2><div id="bookList"></div></div>
 <div class="card hidden" id="viewerCard"><h2 id="viewerTitle"></h2>
-<div id="pdfWrap" style="width:100%;max-height:72vh;overflow:auto;border:1px solid #b39ddb;border-radius:10px;background:#fff;text-align:center"><canvas id="pdfCanvas" style="width:100%;display:block"></canvas><p class="small" id="pdfLoading">পৃষ্ঠা লোড হচ্ছে…</p></div>
+<div id="pdfWrap" style="width:100%;max-height:72vh;overflow:auto;border:1px solid #b39ddb;border-radius:10px;background:#fff;text-align:center"><canvas id="pdfCanvas" style="width:100%;display:block;image-rendering:auto;touch-action:pan-x pan-y"></canvas><p class="small" id="pdfLoading">পৃষ্ঠা লোড হচ্ছে…</p></div>
+<div class="flex" style="margin-top:10px"><button id="zoomOut" class="ghost">➖ ছোট</button><button id="zoomIn">➕ বড় করো</button><span class="small" id="zoomInfo">১০০%</span><span class="small">দুই আঙুলে pinch / double tap-এও বড় হবে, টেনে সরাও</span></div>
 <div class="flex" style="margin-top:10px"><button id="prevPage">⬅ আগের পৃষ্ঠা</button><button id="nextPage">পরের পৃষ্ঠা ➡</button>
 <input id="pageJump" type="number" min="1" placeholder="পৃষ্ঠা" style="width:90px"><button id="goPage" class="ghost">যাও</button>
 <a id="dlBook" href="#" download><button>⬇ ডাউনলোড</button></a><button id="closeViewer" class="ghost">বন্ধ</button></div>
@@ -116,7 +117,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!played)a
  if(!S.voice||played)return;if(e.target&&e.target.id==='voiceToggle')return;announce(true);},{passive:true}));
 // PWA install option
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{
- navigator.serviceWorker.register('sw.js?v=first4').then(r=>r.update()).catch(()=>{});});}
+ navigator.serviceWorker.register('sw.js?v=first5').then(r=>r.update()).catch(()=>{});});}
 let deferredInstall=null;
 const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(standalone){const h=$('installHint');if(h)h.classList.add('hidden');}
@@ -140,26 +141,33 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  if(b.dataset.tab==='progress')renderProgress();});
 
 // books (Bangla 1st pilot)
-const BOOKS=[['A+ Suggestion','aplus',24],['Answer 100 Suggestion','answer100',19],['Pass Suggestion','pass',15],['Super MCQ','supermcq',36]];let bookUrls={};function loadBookData(cb){if(window.BOOKDATA)return cb();const sc=document.createElement('script');sc.src='books/bangla1st-data.js?v=first4';sc.onload=cb;document.head.appendChild(sc);}function bookUrl(k){if(bookUrls[k])return bookUrls[k];const bin=atob(window.BOOKDATA[k]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bookUrls[k]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));return bookUrls[k];}
-let curBook=null,curPage=1,pdfDoc=null,pdfKey=null,rendering=false;
+const BOOKS=[['A+ Suggestion','aplus',24],['Answer 100 Suggestion','answer100',19],['Pass Suggestion','pass',15],['Super MCQ','supermcq',36]];let bookUrls={};function loadBookData(cb){if(window.BOOKDATA)return cb();const sc=document.createElement('script');sc.src='books/bangla1st-data.js?v=first5';sc.onload=cb;document.head.appendChild(sc);}function bookUrl(k){if(bookUrls[k])return bookUrls[k];const bin=atob(window.BOOKDATA[k]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bookUrls[k]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));return bookUrls[k];}
+let curBook=null,curPage=1,pdfDoc=null,pdfKey=null,rendering=false,zoom=1;
 function loadPdfJs(cb){if(window.pdfjsLib)return cb();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';cb();};sc.onerror=()=>{$('pdfLoading').textContent='পৃষ্ঠা লোড হয় নাই, ইন্টারনেট চেক করে আবার পড়ো চাপো।';};document.head.appendChild(sc);}
 function showPage(){if(!curBook)return;curPage=Math.max(1,Math.min(curBook[2],curPage));
  $('pageInfo').textContent='পৃষ্ঠা '+bn(curPage)+' / '+bn(curBook[2]);$('pdfLoading').textContent='পৃষ্ঠা লোড হচ্ছে…';$('pdfLoading').style.display='block';
  loadPdfJs(async()=>{try{
   if(pdfKey!==curBook[1]){const bin=atob(window.BOOKDATA[curBook[1]]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);pdfDoc=await pdfjsLib.getDocument({data:arr}).promise;pdfKey=curBook[1];}
-  const page=await pdfDoc.getPage(curPage);const wrap=$('pdfWrap');const scale=(wrap.clientWidth-4)/page.getViewport({scale:1}).width*2;const vp=page.getViewport({scale});
-  const cv=$('pdfCanvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-  $('pdfLoading').style.display='none';wrap.scrollTop=0;
+  const page=await pdfDoc.getPage(curPage);const wrap=$('pdfWrap');const fit=(wrap.clientWidth-4)/page.getViewport({scale:1}).width;const dpr=Math.min(3,Math.max(2.5,window.devicePixelRatio||2.5));let scale=fit*dpr*zoom;const maxW=4200;if(page.getViewport({scale:1}).width*scale>maxW)scale=maxW/page.getViewport({scale:1}).width;const vp=page.getViewport({scale});
+  const cv=$('pdfCanvas');cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);cv.style.width=(zoom*100)+'%';cv.style.maxWidth='none';await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+  $('pdfLoading').style.display='none';if(zoom===1){wrap.scrollTop=0;wrap.scrollLeft=0;}
  }catch(e){$('pdfLoading').textContent='পৃষ্ঠা দেখানো যায় নাই, ডাউনলোড করে পড়ো।';}});}
 $('bookList').innerHTML=BOOKS.map((b,i)=>`<div class="row"><span class="nm"><b>${b[0]}</b><br><span class="small">বাংলা ১ম পত্র • ${bn(b[2])} পৃষ্ঠা</span></span><button data-book="${i}">পড়ো</button><button class="ghost" data-dl="${i}">⬇ ডাউনলোড</button></div>`).join('');
 $('bookList').querySelectorAll('[data-dl]').forEach(el=>el.onclick=()=>{const b=BOOKS[+el.dataset.dl];loadBookData(()=>{if(window.AndroidSave){AndroidSave.save(b[0]+'.pdf',window.BOOKDATA[b[1]]);return;}const a=document.createElement('a');a.href=bookUrl(b[1]);a.download=b[0]+'.pdf';a.click();});});
-$('bookList').querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{curBook=BOOKS[+el.dataset.book];curPage=1;loadBookData(()=>{
+$('bookList').querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{curBook=BOOKS[+el.dataset.book];curPage=1;zoom=1;$('zoomInfo').textContent='১০০%';loadBookData(()=>{
  $('viewerTitle').textContent='📖 '+curBook[0];$('dlBook').href=curBook[1];
  $('dlBook').onclick=e=>{e.preventDefault();if(window.AndroidSave){AndroidSave.save(curBook[0]+'.pdf',window.BOOKDATA[curBook[1]]);return;}const a=document.createElement('a');a.href=bookUrl(curBook[1]);a.download=curBook[0]+'.pdf';a.click();};$('viewerCard').classList.remove('hidden');showPage();$('viewerCard').scrollIntoView();});});
 $('prevPage').onclick=()=>{curPage--;showPage();};
 $('nextPage').onclick=()=>{curPage++;showPage();};
 $('goPage').onclick=()=>{const n=parseInt($('pageJump').value);if(n){curPage=n;showPage();}};
 $('closeViewer').onclick=()=>{$('viewerCard').classList.add('hidden');};
+function setZoom(z,cx,cy){zoom=Math.max(1,Math.min(4,Math.round(z*10)/10));$('zoomInfo').textContent=bn(Math.round(zoom*100))+'%';showPage();}
+$('zoomIn').onclick=()=>setZoom(zoom+0.5);$('zoomOut').onclick=()=>setZoom(zoom-0.5);
+(function(){const wrap=$('pdfWrap');let pinchD=0,pinchZ=1,lastTap=0;
+ wrap.addEventListener('touchstart',e=>{if(e.touches.length===2){pinchD=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pinchZ=zoom;}},{passive:true});
+ wrap.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinchD){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);const z=Math.max(1,Math.min(4,pinchZ*d/pinchD));$('pdfCanvas').style.width=(z*100)+'%';$('zoomInfo').textContent=bn(Math.round(z*100))+'%';wrap.dataset.pz=z;}},{passive:true});
+ wrap.addEventListener('touchend',e=>{if(wrap.dataset.pz){const z=parseFloat(wrap.dataset.pz);delete wrap.dataset.pz;pinchD=0;if(Math.abs(z-zoom)>0.05)setZoom(z);}
+  else if(e.changedTouches.length===1){const now=Date.now();if(now-lastTap<350){setZoom(zoom>1?1:2.5);}lastTap=now;}},{passive:true});})();
 // chapters
 function renderChapters(){const div=S.division;
  $('divPick').classList.toggle('hidden',!!div);$('chapWrap').classList.toggle('hidden',!div);
