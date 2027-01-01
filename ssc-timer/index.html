@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first6'){location.replace(location.pathname+'?v=first6'+location.hash);}}catch(e){}})();</script>
+<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first7'){location.replace(location.pathname+'?v=first7'+location.hash);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#6a1b9a">
-<link rel="manifest" href="manifest.json?v=first6">
-<link rel="icon" href="icon.svg?v=first6" type="image/svg+xml">
+<link rel="manifest" href="manifest.json?v=first7">
+<link rel="icon" href="icon.svg?v=first7" type="image/svg+xml">
 <title>SSC Timer App</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,'Noto Sans Bengali',sans-serif}
@@ -117,7 +117,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!played)a
  if(!S.voice||played)return;if(e.target&&e.target.id==='voiceToggle')return;announce(true);},{passive:true}));
 // PWA install option
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{
- navigator.serviceWorker.register('sw.js?v=first6').then(r=>r.update()).catch(()=>{});});}
+ navigator.serviceWorker.register('sw.js?v=first7').then(r=>r.update()).catch(()=>{});});}
 let deferredInstall=null;
 const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(standalone){const h=$('installHint');if(h)h.classList.add('hidden');}
@@ -141,7 +141,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  if(b.dataset.tab==='progress')renderProgress();});
 
 // books (Bangla 1st pilot)
-const BOOKS=[['A+ Suggestion','aplus',24,'বাংলা ১ম পত্র'],['Answer 100 Suggestion','answer100',19,'বাংলা ১ম পত্র'],['Pass Suggestion','pass',15,'বাংলা ১ম পত্র'],['Super MCQ','supermcq',36,'বাংলা ১ম পত্র'],['A+ Suggestion','b2aplus',40,'বাংলা ২য় পত্র'],['MCQ','b2mcq',23,'বাংলা ২য় পত্র'],['প্রবন্ধ রচনা ৩২+ পয়েন্ট','b2rochona',45,'বাংলা ২য় পত্র']];let bookUrls={};function loadBookData(cb){if(window.BOOKDATA&&window.BOOKDATA.b2rochona)return cb();const files=['books/bangla1st-data.js?v=first6','books/bangla2nd-data.js?v=first6'];let i=0;(function next(){if(i>=files.length)return cb();const sc=document.createElement('script');sc.src=files[i++];sc.onload=next;sc.onerror=next;document.head.appendChild(sc);})();}function bookUrl(k){if(bookUrls[k])return bookUrls[k];const bin=atob(window.BOOKDATA[k]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bookUrls[k]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));return bookUrls[k];}
+const BOOKS=[['A+ Suggestion','aplus',24,'বাংলা ১ম পত্র','bangla1st'],['Answer 100 Suggestion','answer100',19,'বাংলা ১ম পত্র','bangla1st'],['Pass Suggestion','pass',15,'বাংলা ১ম পত্র','bangla1st'],['Super MCQ','supermcq',36,'বাংলা ১ম পত্র','bangla1st'],['A+ Suggestion','b2aplus',40,'বাংলা ২য় পত্র','bangla2nd'],['MCQ','b2mcq',23,'বাংলা ২য় পত্র','bangla2nd'],['প্রবন্ধ রচনা ৩২+ পয়েন্ট','b2rochona',45,'বাংলা ২য় পত্র','bangla2nd'],['A+ Suggestion','e1aplus',40,'English 1st Paper','english1st'],['Answer 100 Suggestion','e1answer100',37,'English 1st Paper','english1st'],['Pass Suggestion','e1pass',16,'English 1st Paper','english1st'],['A+ Suggestion','e2aplus',38,'English 2nd Paper','english2nd'],['Answer 100 Suggestion','e2answer100',35,'English 2nd Paper','english2nd'],['Pass Suggestion','e2pass',16,'English 2nd Paper','english2nd'],['A+ Suggestion','hmaplus',78,'উচ্চতর গণিত','highermath'],['Pass Suggestion','hmpass',39,'উচ্চতর গণিত','highermath'],['600+ MCQ','hmmcq',51,'উচ্চতর গণিত','highermath'],['A+ Suggestion','phyaplus',70,'পদার্থবিজ্ঞান','physics'],['Answer 100 Suggestion','phyanswer100',36,'পদার্থবিজ্ঞান','physics'],['Pass Suggestion','phypass',18,'পদার্থবিজ্ঞান','physics'],['Super MCQ','physupermcq',19,'পদার্থবিজ্ঞান','physics-mcq'],['A+ One Book','accaplus',121,'হিসাববিজ্ঞান','accounting'],['Super Suggestion Detailed','accsuper120',120,'হিসাববিজ্ঞান','accounting'],['Super Suggestion Short','accsuper60',60,'হিসাববিজ্ঞান','accounting'],['Answer 100 Suggestion','finanswer100',96,'ফিন্যান্স ও ব্যাংকিং','finance'],['Pass Suggestion','finpass',96,'ফিন্যান্স ও ব্যাংকিং','finance'],['Super MCQ','finsupermcq',18,'ফিন্যান্স ও ব্যাংকিং','finance'],['A+ Suggestion','bioaplus',79,'জীববিজ্ঞান','biology'],['Answer 100 Suggestion','bioanswer100',40,'জীববিজ্ঞান','biology'],['Pass Suggestion','biopass',17,'জীববিজ্ঞান','biology'],['Super MCQ Vol 1 (Questions)','biosupermcq1',52,'জীববিজ্ঞান','biology-mcq'],['Super MCQ Vol 2 (Answers)','biosupermcq2',66,'জীববিজ্ঞান','biology-mcq']];let bookUrls={};const loadedData={};const DATAPARTS={'physics':2,'physics-mcq':5,'biology':6,'biology-mcq':2};function loadBookData(book,cb){if(window.BOOKDATA&&window.BOOKDATA[book[1]])return cb();const f=book[4];if(loadedData[f])return cb();loadedData[f]=1;const n=DATAPARTS[f]||0;if(!n){const sc=document.createElement('script');sc.src='books/'+f+'-data.js?v=first7';sc.onload=cb;sc.onerror=cb;document.head.appendChild(sc);return;}window.BOOKPARTS=[];let i=1;(function next(){if(i>n){try{eval(window.BOOKPARTS.join(''));}catch(e){}window.BOOKPARTS=[];return cb();}const sc=document.createElement('script');sc.src='books/'+f+'-data-'+(i++)+'.js?v=first7';sc.onload=next;sc.onerror=next;document.head.appendChild(sc);})();}function bookUrl(k){if(bookUrls[k])return bookUrls[k];const bin=atob(window.BOOKDATA[k]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bookUrls[k]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));return bookUrls[k];}
 let curBook=null,curPage=1,pdfDoc=null,pdfKey=null,rendering=false,zoom=1;
 function loadPdfJs(cb){if(window.pdfjsLib)return cb();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';cb();};sc.onerror=()=>{$('pdfLoading').textContent='পৃষ্ঠা লোড হয় নাই, ইন্টারনেট চেক করে আবার পড়ো চাপো।';};document.head.appendChild(sc);}
 function showPage(){if(!curBook)return;curPage=Math.max(1,Math.min(curBook[2],curPage));
@@ -152,11 +152,14 @@ function showPage(){if(!curBook)return;curPage=Math.max(1,Math.min(curBook[2],cu
   const cv=$('pdfCanvas');cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);cv.style.width=(zoom*100)+'%';cv.style.maxWidth='none';await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
   $('pdfLoading').style.display='none';if(zoom===1){wrap.scrollTop=0;wrap.scrollLeft=0;}
  }catch(e){$('pdfLoading').textContent='পৃষ্ঠা দেখানো যায় নাই, ডাউনলোড করে পড়ো।';}});}
-$('bookList').innerHTML=['বাংলা ১ম পত্র','বাংলা ২য় পত্র'].map(s=>`<h3 style="color:#4a148c;margin:14px 0 4px">${s}</h3>`+BOOKS.map((b,i)=>b[3]!==s?'':`<div class="row"><span class="nm"><b>${b[0]}</b><br><span class="small">${b[3]} • ${bn(b[2])} পৃষ্ঠা</span></span><button data-book="${i}">পড়ো</button><button class="ghost" data-dl="${i}">⬇ ডাউনলোড</button></div>`).join('')).join('');
-$('bookList').querySelectorAll('[data-dl]').forEach(el=>el.onclick=()=>{const b=BOOKS[+el.dataset.dl];loadBookData(()=>{if(window.AndroidSave){AndroidSave.save(b[0]+'.pdf',window.BOOKDATA[b[1]]);return;}const a=document.createElement('a');a.href=bookUrl(b[1]);a.download=b[0]+'.pdf';a.click();});});
-$('bookList').querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{curBook=BOOKS[+el.dataset.book];curPage=1;zoom=1;$('zoomInfo').textContent='১০০%';loadBookData(()=>{
- $('viewerTitle').textContent='📖 '+curBook[0];$('dlBook').href=curBook[1];
- $('dlBook').onclick=e=>{e.preventDefault();if(window.AndroidSave){AndroidSave.save(curBook[0]+'.pdf',window.BOOKDATA[curBook[1]]);return;}const a=document.createElement('a');a.href=bookUrl(curBook[1]);a.download=curBook[0]+'.pdf';a.click();};$('viewerCard').classList.remove('hidden');showPage();$('viewerCard').scrollIntoView();});});
+const SUBJECTS=[...new Set(BOOKS.map(b=>b[3]))];function renderSubjects(){$('bookList').innerHTML=SUBJECTS.map(sub=>{const bs=BOOKS.filter(b=>b[3]===sub);return `<div class="row"><span class="nm"><b>${sub}</b><br><span class="small">${bn(bs.length)}টা বই • ${bn(bs.reduce((a,b)=>a+b[2],0))} পৃষ্ঠা</span></span><button data-subject="${sub}">খোলো</button></div>`;}).join('');$('bookList').querySelectorAll('[data-subject]').forEach(el=>el.onclick=()=>renderSubjectBooks(el.dataset.subject));}
+function renderSubjectBooks(sub){$('bookList').innerHTML=`<button class="ghost" id="backSubjects">← সব বিষয়</button><h3 style="color:#4a148c;margin:14px 0 4px">${sub}</h3>`+BOOKS.map((b,i)=>b[3]!==sub?'':`<div class="row"><span class="nm"><b>${b[0]}</b><br><span class="small">${b[3]} • ${bn(b[2])} পৃষ্ঠা</span></span><button data-book="${i}">পড়ো</button><button class="ghost" data-dl="${i}">⬇ ডাউনলোড</button></div>`).join('');
+$('backSubjects').onclick=renderSubjects;
+$('bookList').querySelectorAll('[data-dl]').forEach(el=>el.onclick=()=>{const b=BOOKS[+el.dataset.dl];loadBookData(b,()=>{if(window.AndroidSave){AndroidSave.save(b[3]+' - '+b[0]+'.pdf',window.BOOKDATA[b[1]]);return;}const a=document.createElement('a');a.href=bookUrl(b[1]);a.download=b[3]+' - '+b[0]+'.pdf';a.click();});});
+$('bookList').querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{curBook=BOOKS[+el.dataset.book];curPage=1;zoom=1;$('zoomInfo').textContent='১০০%';loadBookData(curBook,()=>{
+ $('viewerTitle').textContent='📖 '+curBook[3]+' — '+curBook[0];$('dlBook').href=curBook[1];
+ $('dlBook').onclick=e=>{e.preventDefault();if(window.AndroidSave){AndroidSave.save(curBook[3]+' - '+curBook[0]+'.pdf',window.BOOKDATA[curBook[1]]);return;}const a=document.createElement('a');a.href=bookUrl(curBook[1]);a.download=curBook[3]+' - '+curBook[0]+'.pdf';a.click();};$('viewerCard').classList.remove('hidden');showPage();$('viewerCard').scrollIntoView();});});}
+renderSubjects();
 $('prevPage').onclick=()=>{curPage--;showPage();};
 $('nextPage').onclick=()=>{curPage++;showPage();};
 $('goPage').onclick=()=>{const n=parseInt($('pageJump').value);if(n){curPage=n;showPage();}};
