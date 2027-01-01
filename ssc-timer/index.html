@@ -145,10 +145,10 @@ let curBook=null,curPage=1;
 function showPage(){if(!curBook)return;curPage=Math.max(1,Math.min(curBook[2],curPage));
  $('pdfFrame').src=bookUrl(curBook[1])+'#page='+curPage;$('pageInfo').textContent='পৃষ্ঠা '+bn(curPage)+' / '+bn(curBook[2]);}
 $('bookList').innerHTML=BOOKS.map((b,i)=>`<div class="row"><span class="nm"><b>${b[0]}</b><br><span class="small">বাংলা ১ম পত্র • ${bn(b[2])} পৃষ্ঠা</span></span><button data-book="${i}">পড়ো</button><button class="ghost" data-dl="${i}">⬇ ডাউনলোড</button></div>`).join('');
-$('bookList').querySelectorAll('[data-dl]').forEach(el=>el.onclick=()=>{const b=BOOKS[+el.dataset.dl];loadBookData(()=>{const a=document.createElement('a');a.href=bookUrl(b[1]);a.download=b[0]+'.pdf';a.click();});});
+$('bookList').querySelectorAll('[data-dl]').forEach(el=>el.onclick=()=>{const b=BOOKS[+el.dataset.dl];loadBookData(()=>{if(window.AndroidSave){AndroidSave.save(b[0]+'.pdf',window.BOOKDATA[b[1]]);return;}const a=document.createElement('a');a.href=bookUrl(b[1]);a.download=b[0]+'.pdf';a.click();});});
 $('bookList').querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{curBook=BOOKS[+el.dataset.book];curPage=1;loadBookData(()=>{
  $('viewerTitle').textContent='📖 '+curBook[0];$('dlBook').href=curBook[1];
- $('dlBook').onclick=e=>{e.preventDefault();const a=document.createElement('a');a.href=bookUrl(curBook[1]);a.download=curBook[0]+'.pdf';a.click();};$('viewerCard').classList.remove('hidden');showPage();$('viewerCard').scrollIntoView();});});
+ $('dlBook').onclick=e=>{e.preventDefault();if(window.AndroidSave){AndroidSave.save(curBook[0]+'.pdf',window.BOOKDATA[curBook[1]]);return;}const a=document.createElement('a');a.href=bookUrl(curBook[1]);a.download=curBook[0]+'.pdf';a.click();};$('viewerCard').classList.remove('hidden');showPage();$('viewerCard').scrollIntoView();});});
 $('prevPage').onclick=()=>{curPage--;showPage();};
 $('nextPage').onclick=()=>{curPage++;showPage();};
 $('goPage').onclick=()=>{const n=parseInt($('pageJump').value);if(n){curPage=n;showPage();}};
