@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
+<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first2'){location.replace(location.pathname+'?v=first2'+location.hash);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#6a1b9a">
 <link rel="manifest" href="manifest.json?v=first2">
@@ -108,7 +109,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!played)a
  if(!S.voice||played)return;if(e.target&&e.target.id==='voiceToggle')return;announce(true);},{passive:true}));
 // PWA install option
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{
- navigator.serviceWorker.register('sw.js?v=first2').then(r=>r.update()).catch(()=>{});});}
+ navigator.serviceWorker.register('sw.js?v=first3').then(r=>r.update()).catch(()=>{});});}
 let deferredInstall=null;
 const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(standalone){const h=$('installHint');if(h)h.classList.add('hidden');}
