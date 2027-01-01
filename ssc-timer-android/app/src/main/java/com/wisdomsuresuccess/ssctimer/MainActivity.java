@@ -4,7 +4,9 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.webkit.CookieManager;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -16,7 +18,7 @@ import android.widget.FrameLayout;
 public class MainActivity extends Activity {
 
     private static final String APP_URL =
-            "https://munna-hossain.github.io/wisdom-sure-success/ssc-timer/";
+            "https://munna-hossain.github.io/wisdom-sure-success/ssc-timer/?v=5";
     private static final String APP_HOST = "munna-hossain.github.io";
 
     private WebView webView;
@@ -66,7 +68,29 @@ public class MainActivity extends Activity {
             }
         });
 
-        setContentView(webView);
+        // Keep content clear of camera cutout / status bar / gesture bar:
+        // root layout receives system-window insets as padding.
+        FrameLayout root = new FrameLayout(this);
+        root.setFitsSystemWindows(true);
+        root.setBackgroundColor(0xFF6A1B9A);
+        root.addView(webView);
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int left = insets.getSystemWindowInsetLeft();
+            int top = insets.getSystemWindowInsetTop();
+            int right = insets.getSystemWindowInsetRight();
+            int bottom = insets.getSystemWindowInsetBottom();
+            if (android.os.Build.VERSION.SDK_INT >= 28
+                    && insets.getDisplayCutout() != null) {
+                left = Math.max(left, insets.getDisplayCutout().getSafeInsetLeft());
+                top = Math.max(top, insets.getDisplayCutout().getSafeInsetTop());
+                right = Math.max(right, insets.getDisplayCutout().getSafeInsetRight());
+                bottom = Math.max(bottom, insets.getDisplayCutout().getSafeInsetBottom());
+            }
+            v.setPadding(left, top, right, bottom);
+            return insets;
+        });
+        setContentView(root);
+        root.requestApplyInsets();
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
