@@ -14,11 +14,18 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.webkit.JavascriptInterface;
+import android.content.ContentValues;
+import android.provider.MediaStore;
+import android.os.Environment;
+import android.util.Base64;
+import android.widget.Toast;
+import java.io.OutputStream;
 
 public class MainActivity extends Activity {
 
     private static final String APP_URL =
-            "https://munna-hossain.github.io/wisdom-sure-success/ssc-timer/?v=5";
+            "https://munna-hossain.github.io/wisdom-sure-success/ssc-timer/?v=first4";
     private static final String APP_HOST = "munna-hossain.github.io";
 
     private WebView webView;
@@ -40,6 +47,14 @@ public class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
+        // Fit phone screen exactly like browser: no system font scaling,
+        // normal layout, no forced dark recoloring.
+        settings.setTextZoom(100);
+        settings.setLayoutAlgorithm(WebSettings.LayoutAlgorithm.NORMAL);
+        webView.setInitialScale(0);
+        if (android.os.Build.VERSION.SDK_INT >= 29) {
+            settings.setForceDark(WebSettings.FORCE_DARK_OFF);
+        }
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setAllowFileAccess(false);
@@ -50,6 +65,17 @@ public class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false);
 
+        webView.addJavascriptInterface(new Object(){
+            @JavascriptInterface public void save(String name,String b64){
+                try{byte[] data=Base64.decode(b64,Base64.DEFAULT);
+                ContentValues cv=new ContentValues();cv.put(MediaStore.Downloads.DISPLAY_NAME,name);
+                cv.put(MediaStore.Downloads.MIME_TYPE,"application/pdf");
+                cv.put(MediaStore.Downloads.RELATIVE_PATH,Environment.DIRECTORY_DOWNLOADS);
+                Uri uri=getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,cv);
+                OutputStream os=getContentResolver().openOutputStream(uri);os.write(data);os.close();
+                runOnUiThread(()->Toast.makeText(MainActivity.this,"ডাউনলোড হইছে: "+name,Toast.LENGTH_LONG).show());
+                }catch(Exception e){runOnUiThread(()->Toast.makeText(MainActivity.this,"ডাউনলোড হয় নাই",Toast.LENGTH_LONG).show());}
+            }},"AndroidSave");
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override

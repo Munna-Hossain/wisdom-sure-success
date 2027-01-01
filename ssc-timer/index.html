@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first3'){location.replace(location.pathname+'?v=first3'+location.hash);}}catch(e){}})();</script>
+<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first4'){location.replace(location.pathname+'?v=first4'+location.hash);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#6a1b9a">
-<link rel="manifest" href="manifest.json?v=first3">
-<link rel="icon" href="icon.svg?v=first3" type="image/svg+xml">
+<link rel="manifest" href="manifest.json?v=first4">
+<link rel="icon" href="icon.svg?v=first4" type="image/svg+xml">
 <title>SSC Timer App</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,'Noto Sans Bengali',sans-serif}
@@ -54,7 +54,7 @@ h2{color:#4a148c}.hidden{display:none}
 </section>
 <section id="tab-books" class="hidden"><div class="card"><h2>📖 বই — বাংলা ১ম পত্র</h2><div id="bookList"></div></div>
 <div class="card hidden" id="viewerCard"><h2 id="viewerTitle"></h2>
-<iframe id="pdfFrame" style="width:100%;height:65vh;border:1px solid #b39ddb;border-radius:10px;background:#fff"></iframe>
+<div id="pdfWrap" style="width:100%;max-height:72vh;overflow:auto;border:1px solid #b39ddb;border-radius:10px;background:#fff;text-align:center"><canvas id="pdfCanvas" style="width:100%;display:block"></canvas><p class="small" id="pdfLoading">পৃষ্ঠা লোড হচ্ছে…</p></div>
 <div class="flex" style="margin-top:10px"><button id="prevPage">⬅ আগের পৃষ্ঠা</button><button id="nextPage">পরের পৃষ্ঠা ➡</button>
 <input id="pageJump" type="number" min="1" placeholder="পৃষ্ঠা" style="width:90px"><button id="goPage" class="ghost">যাও</button>
 <a id="dlBook" href="#" download><button>⬇ ডাউনলোড</button></a><button id="closeViewer" class="ghost">বন্ধ</button></div>
@@ -140,10 +140,17 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  if(b.dataset.tab==='progress')renderProgress();});
 
 // books (Bangla 1st pilot)
-const BOOKS=[['A+ Suggestion','aplus',24],['Answer 100 Suggestion','answer100',19],['Pass Suggestion','pass',15],['Super MCQ','supermcq',36]];let bookUrls={};function loadBookData(cb){if(window.BOOKDATA)return cb();const sc=document.createElement('script');sc.src='books/bangla1st-data.js?v=first3';sc.onload=cb;document.head.appendChild(sc);}function bookUrl(k){if(bookUrls[k])return bookUrls[k];const bin=atob(window.BOOKDATA[k]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bookUrls[k]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));return bookUrls[k];}
-let curBook=null,curPage=1;
+const BOOKS=[['A+ Suggestion','aplus',24],['Answer 100 Suggestion','answer100',19],['Pass Suggestion','pass',15],['Super MCQ','supermcq',36]];let bookUrls={};function loadBookData(cb){if(window.BOOKDATA)return cb();const sc=document.createElement('script');sc.src='books/bangla1st-data.js?v=first4';sc.onload=cb;document.head.appendChild(sc);}function bookUrl(k){if(bookUrls[k])return bookUrls[k];const bin=atob(window.BOOKDATA[k]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bookUrls[k]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));return bookUrls[k];}
+let curBook=null,curPage=1,pdfDoc=null,pdfKey=null,rendering=false;
+function loadPdfJs(cb){if(window.pdfjsLib)return cb();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';cb();};sc.onerror=()=>{$('pdfLoading').textContent='পৃষ্ঠা লোড হয় নাই, ইন্টারনেট চেক করে আবার পড়ো চাপো।';};document.head.appendChild(sc);}
 function showPage(){if(!curBook)return;curPage=Math.max(1,Math.min(curBook[2],curPage));
- $('pdfFrame').src=bookUrl(curBook[1])+'#page='+curPage;$('pageInfo').textContent='পৃষ্ঠা '+bn(curPage)+' / '+bn(curBook[2]);}
+ $('pageInfo').textContent='পৃষ্ঠা '+bn(curPage)+' / '+bn(curBook[2]);$('pdfLoading').textContent='পৃষ্ঠা লোড হচ্ছে…';$('pdfLoading').style.display='block';
+ loadPdfJs(async()=>{try{
+  if(pdfKey!==curBook[1]){const bin=atob(window.BOOKDATA[curBook[1]]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);pdfDoc=await pdfjsLib.getDocument({data:arr}).promise;pdfKey=curBook[1];}
+  const page=await pdfDoc.getPage(curPage);const wrap=$('pdfWrap');const scale=(wrap.clientWidth-4)/page.getViewport({scale:1}).width*2;const vp=page.getViewport({scale});
+  const cv=$('pdfCanvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+  $('pdfLoading').style.display='none';wrap.scrollTop=0;
+ }catch(e){$('pdfLoading').textContent='পৃষ্ঠা দেখানো যায় নাই, ডাউনলোড করে পড়ো।';}});}
 $('bookList').innerHTML=BOOKS.map((b,i)=>`<div class="row"><span class="nm"><b>${b[0]}</b><br><span class="small">বাংলা ১ম পত্র • ${bn(b[2])} পৃষ্ঠা</span></span><button data-book="${i}">পড়ো</button><button class="ghost" data-dl="${i}">⬇ ডাউনলোড</button></div>`).join('');
 $('bookList').querySelectorAll('[data-dl]').forEach(el=>el.onclick=()=>{const b=BOOKS[+el.dataset.dl];loadBookData(()=>{if(window.AndroidSave){AndroidSave.save(b[0]+'.pdf',window.BOOKDATA[b[1]]);return;}const a=document.createElement('a');a.href=bookUrl(b[1]);a.download=b[0]+'.pdf';a.click();});});
 $('bookList').querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{curBook=BOOKS[+el.dataset.book];curPage=1;loadBookData(()=>{
@@ -152,7 +159,7 @@ $('bookList').querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{curBoo
 $('prevPage').onclick=()=>{curPage--;showPage();};
 $('nextPage').onclick=()=>{curPage++;showPage();};
 $('goPage').onclick=()=>{const n=parseInt($('pageJump').value);if(n){curPage=n;showPage();}};
-$('closeViewer').onclick=()=>{$('viewerCard').classList.add('hidden');$('pdfFrame').src='';};
+$('closeViewer').onclick=()=>{$('viewerCard').classList.add('hidden');};
 // chapters
 function renderChapters(){const div=S.division;
  $('divPick').classList.toggle('hidden',!!div);$('chapWrap').classList.toggle('hidden',!div);
