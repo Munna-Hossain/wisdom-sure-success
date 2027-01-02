@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first9'){location.replace(location.pathname+'?v=first9'+location.hash);}}catch(e){}})();</script>
+<script>(function(){try{var v=new URLSearchParams(location.search).get('v');if(v&&v!=='first10'){location.replace(location.pathname+'?v=first10'+location.hash);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#6a1b9a">
-<link rel="manifest" href="manifest.json?v=first9">
-<link rel="icon" href="icon.svg?v=first9" type="image/svg+xml">
+<link rel="manifest" href="manifest.json?v=first10">
+<link rel="icon" href="icon.svg?v=first10" type="image/svg+xml">
 <title>SSC Timer App</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,'Noto Sans Bengali',sans-serif}
@@ -29,7 +29,7 @@ nav button.sel{border-top:4px solid #ff9800;font-weight:700}
 h2{color:#4a148c}.hidden{display:none}
 .divbtn{display:block;width:100%;margin:10px 0;font-size:20px;padding:18px}
 
-#animCanvas{width:100%;height:340px;display:block;border-radius:12px;background:#bfe7ff;touch-action:none}
+#animCanvas,#animCanvas3d{width:100%;height:340px;display:block;border-radius:12px;background:#bfe7ff;touch-action:none} #animCanvas3d{display:none} #animSoundStatus{font-weight:700;color:#4a148c}
 .animTitle{font-size:20px;font-weight:700;color:#4a148c;margin:8px 0 2px}
 .animCap{font-size:16px;line-height:1.55;margin:4px 0}
 nav button{font-size:14px;padding:12px 1px;white-space:nowrap}
@@ -69,7 +69,7 @@ nav button{font-size:14px;padding:12px 1px;white-space:nowrap}
 <section id="tab-animation" class="hidden"><div class="card"><h2>🧊 ৩ডি এনিমেশন — পুরো বই</h2>
 <p class="small">বই/PDF-এর ছবি না — গল্পের চরিত্র, জায়গা আর ঘটনাই ৩ডি দৃশ্যে অভিনয় করে। অটো চলবে, দৃশ্য টেনে ঘোরানো যায়।</p>
 <select id="animSel"></select>
-<canvas id="animCanvas" width="720" height="520"></canvas>
+<canvas id="animCanvas3d" width="720" height="520"></canvas><canvas id="animCanvas" width="720" height="520"></canvas><p class="small" id="animSoundStatus">🔊 এনিমেশনে ঢুকলেই সাউন্ড চালু হবে — মূলভাব আসল ভয়েসে বাজবে</p>
 <div class="animTitle" id="animTitle"></div><p class="animCap" id="animCap"></p><p class="small" id="animInfo"></p>
 <div class="flex"><button id="animPlay">⏸ থামাও</button><button id="animPrev" class="ghost">⬅ আগের দৃশ্য</button><button id="animNext">পরের দৃশ্য ➡</button>
 <button id="animVoice" class="ghost">🔊 সাউন্ড চালু করো</button><button id="animReplay" class="ghost">🔁 আবার শোনো</button><button id="animRotL" class="ghost">⟲ ঘোরাও</button><button id="animRotR" class="ghost">⟳ ঘোরাও</button></div>
@@ -132,7 +132,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!played)a
  if(!S.voice||played)return;if(e.target&&e.target.id==='voiceToggle')return;announce(true);},{passive:true}));
 // PWA install option
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{
- navigator.serviceWorker.register('sw.js?v=first9').then(r=>r.update()).catch(()=>{});});}
+ navigator.serviceWorker.register('sw.js?v=first10').then(r=>r.update()).catch(()=>{});});}
 let deferredInstall=null;
 const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(standalone){const h=$('installHint');if(h)h.classList.add('hidden');}
@@ -156,7 +156,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  if(b.dataset.tab==='progress')renderProgress();if(b.dataset.tab==='animation')startAnim();else stopAnimTimer();});
 
 // books (Bangla 1st pilot)
-const BOOKS=[['A+ Suggestion','aplus',24,'বাংলা ১ম পত্র','bangla1st'],['Answer 100 Suggestion','answer100',19,'বাংলা ১ম পত্র','bangla1st'],['Pass Suggestion','pass',15,'বাংলা ১ম পত্র','bangla1st'],['Super MCQ','supermcq',36,'বাংলা ১ম পত্র','bangla1st'],['A+ Suggestion','b2aplus',40,'বাংলা ২য় পত্র','bangla2nd'],['MCQ','b2mcq',23,'বাংলা ২য় পত্র','bangla2nd'],['প্রবন্ধ রচনা ৩২+ পয়েন্ট','b2rochona',45,'বাংলা ২য় পত্র','bangla2nd'],['A+ Suggestion','e1aplus',40,'English 1st Paper','english1st'],['Answer 100 Suggestion','e1answer100',37,'English 1st Paper','english1st'],['Pass Suggestion','e1pass',16,'English 1st Paper','english1st'],['A+ Suggestion','e2aplus',38,'English 2nd Paper','english2nd'],['Answer 100 Suggestion','e2answer100',35,'English 2nd Paper','english2nd'],['Pass Suggestion','e2pass',16,'English 2nd Paper','english2nd'],['A+ Suggestion','hmaplus',78,'উচ্চতর গণিত','highermath'],['Pass Suggestion','hmpass',39,'উচ্চতর গণিত','highermath'],['600+ MCQ','hmmcq',51,'উচ্চতর গণিত','highermath'],['A+ Suggestion','phyaplus',70,'পদার্থবিজ্ঞান','physics'],['Answer 100 Suggestion','phyanswer100',36,'পদার্থবিজ্ঞান','physics'],['Pass Suggestion','phypass',18,'পদার্থবিজ্ঞান','physics'],['Super MCQ','physupermcq',19,'পদার্থবিজ্ঞান','physics-mcq'],['A+ One Book','accaplus',121,'হিসাববিজ্ঞান','accounting'],['Super Suggestion Detailed','accsuper120',120,'হিসাববিজ্ঞান','accounting'],['Super Suggestion Short','accsuper60',60,'হিসাববিজ্ঞান','accounting'],['Answer 100 Suggestion','finanswer100',96,'ফিন্যান্স ও ব্যাংকিং','finance'],['Pass Suggestion','finpass',96,'ফিন্যান্স ও ব্যাংকিং','finance'],['Super MCQ','finsupermcq',18,'ফিন্যান্স ও ব্যাংকিং','finance'],['A+ Suggestion','bioaplus',79,'জীববিজ্ঞান','biology'],['Answer 100 Suggestion','bioanswer100',40,'জীববিজ্ঞান','biology'],['Pass Suggestion','biopass',17,'জীববিজ্ঞান','biology'],['Super MCQ Vol 1 (Questions)','biosupermcq1',52,'জীববিজ্ঞান','biology-mcq'],['Super MCQ Vol 2 (Answers)','biosupermcq2',66,'জীববিজ্ঞান','biology-mcq'],['গদ্য ১: প্রত্যুপকার', 'g1prottyupokar', 24, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ২: ফুলের বিবাহ', 'g2fuler', 28, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৩: সুভা', 'g3subha', 29, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৪: বই পড়া', 'g4boipora', 24, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৫: অভাগীর স্বর্গ', 'g5abhagi', 27, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৬: নিরীহ বাঙালি', 'g6niriho', 25, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৭: পল্লিসাহিত্য', 'g7polli', 39, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৮: আম-আঁটির ভেঁপু', 'g8ambhepu', 27, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৯: মানুষ মুহম্মদ (স.)', 'g9manush', 26, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১০: নিমগাছ', 'g10nimgach', 25, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১১: উপেক্ষিত শক্তির উদ্বোধন', 'g11upekkhito', 31, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১২: প্রবাস বন্ধু', 'g12probas', 35, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১৩: মমতাদি', 'g13momotadi', 34, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১৪: একুশের গল্প', 'g14ekush', 31, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১৫: আমাদের নতুন গৌরবগাথা', 'g15gourab', 33, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['পদ্য ২: কপোতাক্ষ নদ', 'podkopotakkho', 24, 'বাংলা ১ম পত্র', 'bangla1goddo', 'পদ্য'],['A+ Super Suggestion','mathaplus',40,'সাধারণ গণিত','math'],['Answer 100 Suggestion','mathanswer100',39,'সাধারণ গণিত','math'],['Pass Suggestion','mathpass',40,'সাধারণ গণিত','math'],['MCQ ৬৩৭ উত্তরসহ','mathmcq',35,'সাধারণ গণিত','math']];let bookUrls={};const loadedData={};const DATAPARTS={'math':3,'bangla1goddo':6,'physics':2,'physics-mcq':5,'biology':6,'biology-mcq':2};function loadBookData(book,cb){if(window.BOOKDATA&&window.BOOKDATA[book[1]])return cb();const f=book[4];if(loadedData[f])return cb();loadedData[f]=1;const n=DATAPARTS[f]||0;if(!n){const sc=document.createElement('script');sc.src='books/'+f+'-data.js?v=first9';sc.onload=cb;sc.onerror=cb;document.head.appendChild(sc);return;}window.BOOKPARTS=[];let i=1;(function next(){if(i>n){try{eval(window.BOOKPARTS.join(''));}catch(e){}window.BOOKPARTS=[];return cb();}const sc=document.createElement('script');sc.src='books/'+f+'-data-'+(i++)+'.js?v=first9';sc.onload=next;sc.onerror=next;document.head.appendChild(sc);})();}function bookUrl(k){if(bookUrls[k])return bookUrls[k];const bin=atob(window.BOOKDATA[k]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bookUrls[k]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));return bookUrls[k];}
+const BOOKS=[['A+ Suggestion','aplus',24,'বাংলা ১ম পত্র','bangla1st'],['Answer 100 Suggestion','answer100',19,'বাংলা ১ম পত্র','bangla1st'],['Pass Suggestion','pass',15,'বাংলা ১ম পত্র','bangla1st'],['Super MCQ','supermcq',36,'বাংলা ১ম পত্র','bangla1st'],['A+ Suggestion','b2aplus',40,'বাংলা ২য় পত্র','bangla2nd'],['MCQ','b2mcq',23,'বাংলা ২য় পত্র','bangla2nd'],['প্রবন্ধ রচনা ৩২+ পয়েন্ট','b2rochona',45,'বাংলা ২য় পত্র','bangla2nd'],['A+ Suggestion','e1aplus',40,'English 1st Paper','english1st'],['Answer 100 Suggestion','e1answer100',37,'English 1st Paper','english1st'],['Pass Suggestion','e1pass',16,'English 1st Paper','english1st'],['A+ Suggestion','e2aplus',38,'English 2nd Paper','english2nd'],['Answer 100 Suggestion','e2answer100',35,'English 2nd Paper','english2nd'],['Pass Suggestion','e2pass',16,'English 2nd Paper','english2nd'],['A+ Suggestion','hmaplus',78,'উচ্চতর গণিত','highermath'],['Pass Suggestion','hmpass',39,'উচ্চতর গণিত','highermath'],['600+ MCQ','hmmcq',51,'উচ্চতর গণিত','highermath'],['A+ Suggestion','phyaplus',70,'পদার্থবিজ্ঞান','physics'],['Answer 100 Suggestion','phyanswer100',36,'পদার্থবিজ্ঞান','physics'],['Pass Suggestion','phypass',18,'পদার্থবিজ্ঞান','physics'],['Super MCQ','physupermcq',19,'পদার্থবিজ্ঞান','physics-mcq'],['A+ One Book','accaplus',121,'হিসাববিজ্ঞান','accounting'],['Super Suggestion Detailed','accsuper120',120,'হিসাববিজ্ঞান','accounting'],['Super Suggestion Short','accsuper60',60,'হিসাববিজ্ঞান','accounting'],['Answer 100 Suggestion','finanswer100',96,'ফিন্যান্স ও ব্যাংকিং','finance'],['Pass Suggestion','finpass',96,'ফিন্যান্স ও ব্যাংকিং','finance'],['Super MCQ','finsupermcq',18,'ফিন্যান্স ও ব্যাংকিং','finance'],['A+ Suggestion','bioaplus',79,'জীববিজ্ঞান','biology'],['Answer 100 Suggestion','bioanswer100',40,'জীববিজ্ঞান','biology'],['Pass Suggestion','biopass',17,'জীববিজ্ঞান','biology'],['Super MCQ Vol 1 (Questions)','biosupermcq1',52,'জীববিজ্ঞান','biology-mcq'],['Super MCQ Vol 2 (Answers)','biosupermcq2',66,'জীববিজ্ঞান','biology-mcq'],['গদ্য ১: প্রত্যুপকার', 'g1prottyupokar', 24, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ২: ফুলের বিবাহ', 'g2fuler', 28, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৩: সুভা', 'g3subha', 29, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৪: বই পড়া', 'g4boipora', 24, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৫: অভাগীর স্বর্গ', 'g5abhagi', 27, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৬: নিরীহ বাঙালি', 'g6niriho', 25, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৭: পল্লিসাহিত্য', 'g7polli', 39, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৮: আম-আঁটির ভেঁপু', 'g8ambhepu', 27, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ৯: মানুষ মুহম্মদ (স.)', 'g9manush', 26, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১০: নিমগাছ', 'g10nimgach', 25, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১১: উপেক্ষিত শক্তির উদ্বোধন', 'g11upekkhito', 31, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১২: প্রবাস বন্ধু', 'g12probas', 35, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১৩: মমতাদি', 'g13momotadi', 34, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১৪: একুশের গল্প', 'g14ekush', 31, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['গদ্য ১৫: আমাদের নতুন গৌরবগাথা', 'g15gourab', 33, 'বাংলা ১ম পত্র', 'bangla1goddo', 'গদ্য'],['পদ্য ২: কপোতাক্ষ নদ', 'podkopotakkho', 24, 'বাংলা ১ম পত্র', 'bangla1goddo', 'পদ্য'],['A+ Super Suggestion','mathaplus',40,'সাধারণ গণিত','math'],['Answer 100 Suggestion','mathanswer100',39,'সাধারণ গণিত','math'],['Pass Suggestion','mathpass',40,'সাধারণ গণিত','math'],['MCQ ৬৩৭ উত্তরসহ','mathmcq',35,'সাধারণ গণিত','math']];let bookUrls={};const loadedData={};const DATAPARTS={'math':3,'bangla1goddo':6,'physics':2,'physics-mcq':5,'biology':6,'biology-mcq':2};function loadBookData(book,cb){if(window.BOOKDATA&&window.BOOKDATA[book[1]])return cb();const f=book[4];if(loadedData[f])return cb();loadedData[f]=1;const n=DATAPARTS[f]||0;if(!n){const sc=document.createElement('script');sc.src='books/'+f+'-data.js?v=first10';sc.onload=cb;sc.onerror=cb;document.head.appendChild(sc);return;}window.BOOKPARTS=[];let i=1;(function next(){if(i>n){try{eval(window.BOOKPARTS.join(''));}catch(e){}window.BOOKPARTS=[];return cb();}const sc=document.createElement('script');sc.src='books/'+f+'-data-'+(i++)+'.js?v=first10';sc.onload=next;sc.onerror=next;document.head.appendChild(sc);})();}function bookUrl(k){if(bookUrls[k])return bookUrls[k];const bin=atob(window.BOOKDATA[k]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bookUrls[k]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));return bookUrls[k];}
 let curBook=null,curPage=1,pdfDoc=null,pdfKey=null,rendering=false,zoom=1;
 function loadPdfJs(cb){if(window.pdfjsLib)return cb();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';cb();};sc.onerror=()=>{$('pdfLoading').textContent='পৃষ্ঠা লোড হয় নাই, ইন্টারনেট চেক করে আবার পড়ো চাপো।';};document.head.appendChild(sc);}
 function showPage(){if(!curBook)return;curPage=Math.max(1,Math.min(curBook[2],curPage));
@@ -237,15 +237,30 @@ function animSteps(a){const st=[
  {t:'রিভিশন আর নিজে যাচাই',c:'দাগানো লাইন আবার পড়ো, MCQ নিজে দাও, ভুলগুলো চিহ্নিত করে আবার দেখো।',env:'home',chars:'ছাত্র'},
  {t:'এবার বইটা পড়ো',c:'এনিমেশন শেষ — এবার বইটা খুলে পড়ো আর অনুশীলন করো।',env:'library',chars:'ছাত্র'}];
  st.forEach(x=>x.voice=x.t+'। '+x.c);return st;}
-let animUtter=null;
-function animSpeak(txt){if(!animVoice)return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='bn-BD';u.rate=.95;
- const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('bn'));if(vs.length)u.voice=vs[0];
- u.onend=()=>{if(animPlaying&&animUtter===u){clearTimeout(animTimer);animTimer=setTimeout(()=>animAdvance(1),600);}};
- animUtter=u;speechSynthesis.speak(u);return true;}catch(e){return false;}}
+let animUtter=null,animAudioEl=null,animAudioLoading=false,animCtx=null;
+function animStatus(t){const e=$('animSoundStatus');if(e)e.textContent=t;}
+function animChime(){try{animCtx=animCtx||new (window.AudioContext||window.webkitAudioContext)();if(animCtx.state==='suspended')animCtx.resume();const o=animCtx.createOscillator(),g=animCtx.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.12,animCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,animCtx.currentTime+.5);o.connect(g);g.connect(animCtx.destination);o.start();o.stop(animCtx.currentTime+.55);}catch(e){}}
+function loadAnimAudio(cb){if(window.ANIM_AUDIO&&Object.keys(window.ANIM_AUDIO).length>=23)return cb(true);if(animAudioLoading)return setTimeout(()=>loadAnimAudio(cb),300);animAudioLoading=true;animStatus('🔊 সাউন্ড লোড হচ্ছে…');let i=1;(function next(){if(i>2){animAudioLoading=false;return cb(!!window.ANIM_AUDIO);}const sc=document.createElement('script');sc.src='audio-data-'+(i++)+'.js?v=first10';sc.onload=next;sc.onerror=next;document.head.appendChild(sc);})();}
+function stopAnimVoice(){try{speechSynthesis.cancel();}catch(e){}if(animAudioEl){try{animAudioEl.pause();}catch(e){}animAudioEl=null;}}
+function animSpeak(txt){if(!animVoice)return false;stopAnimVoice();animChime();
+ const a=ANIM[animI];
+ // Mulbhab (step 0): Space-er toiri asol mp3 voice — phone-e Bangla TTS na thakleo bajbe
+ if(animStep===0){loadAnimAudio(ok=>{if(!animPlaying||animStep!==0)return;const src=ok&&window.ANIM_AUDIO&&window.ANIM_AUDIO[a[1]];
+   if(src){animAudioEl=new Audio(src);animAudioEl.volume=1;animStatus('🔊 মূলভাব — আসল ভয়েস বাজতেছে');
+     animAudioEl.onended=()=>{if(animPlaying){clearTimeout(animTimer);animTimer=setTimeout(()=>animAdvance(1),600);}};
+     const pr=animAudioEl.play();if(pr)pr.catch(()=>{animStatus('🔇 সাউন্ড চালু করতে 🔊 বাটনে একবার tap করো');animTTS(txt);});}
+   else animTTS(txt);});return true;}
+ return animTTS(txt);}
+function animTTS(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang='bn-BD';u.rate=.95;u.volume=1;
+  const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('bn'));
+  if(vs.length){u.voice=vs[0];animStatus('🔊 ভয়েস বাজতেছে — '+vs[0].name);}
+  else animStatus('🔊 সাউন্ড অন — ফোনে বাংলা ভয়েস না থাকলে মূলভাবের আসল ভয়েস শোনো (আগের দৃশ্য)');
+  u.onend=()=>{if(animPlaying&&animUtter===u){clearTimeout(animTimer);animTimer=setTimeout(()=>animAdvance(1),600);}};
+  animUtter=u;speechSynthesis.speak(u);return true;}catch(e){return false;}}
 function showAnim(){const a=ANIM[animI],steps=animSteps(a),st=steps[animStep];
  $('animSel').value=animI;$('animTitle').textContent=bn(animI+1)+'. '+(animStep===0?st.t:a[0]+' — '+st.t);$('animCap').textContent=st.c;
  $('animInfo').textContent='কনটেন্ট '+bn(animI+1)+'/'+bn(ANIM.length)+' • দৃশ্য '+bn(animStep+1)+'/'+bn(steps.length)+' • অটো চলবে, টেনে ঘোরানো যায়';
- $('animPlay').textContent=animPlaying?'⏸ থামাও':'▶ চালাও';$('animVoice').textContent=animVoice?'🔊 ভয়েস অন':'🔇 সাউন্ড চালু করো';
+ $('animPlay').textContent=animPlaying?'⏸ থামাও':'▶ চালাও';$('animVoice').textContent=animVoice?'🔊 সাউন্ড অন':'🔇 সাউন্ড চালু করো';
  clearTimeout(animTimer);const spoke=animPlaying&&st.voice?animSpeak(st.voice):false;
  if(animPlaying)animTimer=setTimeout(()=>animAdvance(1),spoke?Math.max(12000,st.voice.length*260):8000);
  drawAnim();}
@@ -253,28 +268,104 @@ function animAdvance(d){const steps=animSteps(ANIM[animI]);animStep+=d;
  if(animStep>=steps.length){animStep=0;animI=(animI+1)%ANIM.length;}
  if(animStep<0){animI=(animI-1+ANIM.length)%ANIM.length;animStep=animSteps(ANIM[animI]).length-1;}
  showAnim();}
-function stopAnimTimer(){clearTimeout(animTimer);if(animRAF)cancelAnimationFrame(animRAF);animRAF=null;try{speechSynthesis.cancel();}catch(e){}}
+function stopAnimTimer(){clearTimeout(animTimer);if(animRAF)cancelAnimationFrame(animRAF);animRAF=null;stopAnimVoice();}
 function startAnim(){if(!$('animSel').options.length){$('animSel').innerHTML=ANIM.map((a,i)=>`<option value="${i}">${bn(i+1)}. ${a[0]}</option>`).join('');}
- animPlaying=true;showAnim();animLoop();}
+ animPlaying=true;animVoice=true;animChime();loadAnimAudio(()=>{});loadThree();showAnim();animLoop();}
 function animLoop(){if(animRAF)cancelAnimationFrame(animRAF);const loop=()=>{if($('tab-animation').classList.contains('hidden'))return;drawAnim();animRAF=requestAnimationFrame(loop);};loop();}
 $('animSel').onchange=e=>{animI=+e.target.value;animStep=0;showAnim();};
-$('animPlay').onclick=()=>{animPlaying=!animPlaying;if(!animPlaying){clearTimeout(animTimer);try{speechSynthesis.pause();}catch(e){}$('animPlay').textContent='▶ চালাও';drawAnim();return;}try{speechSynthesis.resume();}catch(e){}showAnim();};
+$('animPlay').onclick=()=>{animPlaying=!animPlaying;if(!animPlaying){clearTimeout(animTimer);try{speechSynthesis.pause();}catch(e){}if(animAudioEl)try{animAudioEl.pause();}catch(e){}$('animPlay').textContent='▶ চালাও';drawAnim();return;}animChime();try{speechSynthesis.resume();}catch(e){}if(animAudioEl&&animAudioEl.paused&&!animAudioEl.ended){animAudioEl.play().catch(()=>showAnim());return;}showAnim();};
 $('animNext').onclick=()=>animAdvance(1);$('animPrev').onclick=()=>animAdvance(-1);
 $('animNextC').onclick=()=>{animI=(animI+1)%ANIM.length;animStep=0;showAnim();};
 $('animPrevC').onclick=()=>{animI=(animI-1+ANIM.length)%ANIM.length;animStep=0;showAnim();};
-$('animVoice').onclick=()=>{animVoice=!animVoice;if(!animVoice)try{speechSynthesis.cancel();}catch(e){}showAnim();};
-$('animReplay').onclick=()=>{animPlaying=true;showAnim();};
+$('animVoice').onclick=()=>{animVoice=!animVoice;if(!animVoice){stopAnimVoice();animStatus('🔇 সাউন্ড বন্ধ');}else{animPlaying=true;animChime();}showAnim();};
+$('animReplay').onclick=()=>{animPlaying=true;animVoice=true;animChime();showAnim();};
 $('animRotL').onclick=()=>{animAngle-=.4;drawAnim();};$('animRotR').onclick=()=>{animAngle+=.4;drawAnim();};
 $('animBook').onclick=()=>{const i=BOOKS.findIndex(b=>b[1]===ANIM[animI][1]);stopAnimTimer();
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('sel',x.dataset.tab==='books'));
  ['timer','chapters','books','animation','progress'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!=='books'));
  if(i>=0)openBook(i);};
-(function(){const cv=$('animCanvas');let drag=null;
+(function(){['animCanvas','animCanvas3d'].forEach(id=>{const cv=$(id);if(!cv)return;let drag=null;
  cv.addEventListener('pointerdown',e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId);});
  cv.addEventListener('pointermove',e=>{if(drag===null)return;animAngle+=(e.clientX-drag)*.01;drag=e.clientX;drawAnim();});
- cv.addEventListener('pointerup',()=>drag=null);})();
-// --- tiny 3D scene renderer (perspective projection, rotating camera) ---
-function drawAnim(){const cv=$('animCanvas');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+ cv.addEventListener('pointerup',()=>drag=null);});})();
+
+// --- Space-moto real 3D (Three.js): dynamic camera, particles, rigged character, PBR, volumetric shaft/fog ---
+let threeReady=false,threeLoading=false,T3=null,threeKey='';
+function loadThree(){if(window.THREE){initThree();return;}if(threeLoading)return;threeLoading=true;import('./three.module.js?v=first10').then(m=>{window.THREE=m;threeLoading=false;initThree();}).catch(()=>{threeLoading=false;});}
+function initThree(){if(threeReady||!window.THREE)return;try{const cv=$('animCanvas3d');
+ const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(720,520,false);renderer.shadowMap.enabled=true;
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x8fd3ff);scene.fog=new THREE.FogExp2(0xdff4ff,0.028);
+ const camera=new THREE.PerspectiveCamera(50,720/520,0.1,100);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x558b2f,0.95));
+ const sun=new THREE.DirectionalLight(0xfff2c4,1.15);sun.position.set(6,9,4);sun.castShadow=true;scene.add(sun);
+ const spot=new THREE.SpotLight(0xfff9c4,0.9,30,0.5,0.6);spot.position.set(5,8,2);scene.add(spot);
+ // volumetric light shaft (additive cone)
+ const shaft=new THREE.Mesh(new THREE.ConeGeometry(3.2,11,24,1,true),new THREE.MeshBasicMaterial({color:0xfff9c4,transparent:true,opacity:0.13,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+ shaft.position.set(2.5,4.5,0);shaft.rotation.z=0.35;scene.add(shaft);
+ // particles
+ const pg=new THREE.BufferGeometry(),pn=260,pp=new Float32Array(pn*3);
+ for(let i=0;i<pn;i++){pp[i*3]=(Math.random()-0.5)*16;pp[i*3+1]=Math.random()*6;pp[i*3+2]=(Math.random()-0.5)*12;}
+ pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+ const particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffe082,size:0.09,transparent:true,opacity:0.9}));scene.add(particles);
+ const world=new THREE.Group();scene.add(world);
+ T3={renderer,scene,camera,world,particles,shaft,chars:[]};threeReady=true;
+ cv.style.display='block';$('animCanvas').style.display='none';threeKey='';drawAnim();
+}catch(e){threeReady=false;}}
+function mat(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?0.75:r,metalness:0.08});}
+function box3(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;T3.world.add(m);return m;}
+function sph3(r,c,x,y,z){const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),mat(c,0.6));m.position.set(x,y,z);m.castShadow=true;T3.world.add(m);return m;}
+function cyl3(rt,rb,h,c,x,y,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,16),mat(c));m.position.set(x,y,z);m.castShadow=true;T3.world.add(m);return m;}
+function tree3(x,z,s){cyl3(0.09*s,0.13*s,1.2*s,0x6d4c41,x,0.6*s,z);sph3(0.75*s,0x2e7d32,x,1.8*s,z);sph3(0.5*s,0x43a047,x-0.4*s,1.45*s,z+0.2);}
+function house3(x,z,w,c){box3(w,1.6,1.5,c,x,0.8,z);const roof=new THREE.Mesh(new THREE.ConeGeometry(w*0.75,0.9,4),mat(0xc62828));roof.position.set(x,2.05,z);roof.rotation.y=Math.PI/4;roof.castShadow=true;T3.world.add(roof);box3(0.45,0.95,0.08,0x4e342e,x,0.48,z+0.78);}
+function char3(x,z,col){const g=new THREE.Group();g.position.set(x,0,z);
+ const torso=new THREE.Mesh(new THREE.CylinderGeometry(0.30,0.42,1.0,14),mat(col,0.65));torso.position.y=1.35;torso.castShadow=true;g.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(0.34,20,16),mat(0xf2c49b,0.55));head.position.y=2.18;head.castShadow=true;g.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(0.355,20,12,0,Math.PI*2,0,Math.PI*0.55),mat(0x263238,0.9));hair.position.y=2.24;g.add(hair);
+ function limb(px,py,len,c,r){const pivot=new THREE.Group();pivot.position.set(px,py,0);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r*0.85,len,10),mat(c,0.7));m.position.y=-len/2;m.castShadow=true;pivot.add(m);g.add(pivot);return pivot;}
+ const armL=limb(-0.42,1.78,0.85,col,0.11),armR=limb(0.42,1.78,0.85,col,0.11);
+ const legL=limb(-0.18,0.92,0.92,0x263238,0.13),legR=limb(0.18,0.92,0.92,0x263238,0.13);
+ T3.world.add(g);return {g,armL,armR,legL,legR,head,baseX:x};}
+function buildThreeScene(st){if(!T3)return;const w=T3.world;while(w.children.length)w.remove(w.children[0]);T3.chars=[];
+ const env=st.env;
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(11,36),mat(env==='desert'?0xffe082:0x7cb342,0.95));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;w.add(ground);
+ sph3(0.55,0xfff59d,6.5,5.2,-4);
+ if(env==='river'||env==='boat'){const river=new THREE.Mesh(new THREE.PlaneGeometry(20,5),new THREE.MeshStandardMaterial({color:0x29b6f6,roughness:0.25,metalness:0.35}));river.rotation.x=-Math.PI/2;river.position.set(0,0.03,2.8);w.add(river);tree3(-4.5,-1,1.2);tree3(4.6,-1.2,1.35);}
+ if(env==='boat'){box3(3,0.5,1.1,0x8d6e63,0,0.45,2.6);cyl3(0.05,0.05,1.9,0x5d4037,0,1.5,2.6);box3(0.06,1.3,0.9,0xfff8e1,0.35,1.65,2.6);}
+ if(env==='garden'||env==='grove'||env==='tree'){tree3(-3.8,-0.6,1.3);tree3(3.9,-0.8,1.45);tree3(-2.2,-2,0.95);tree3(2.4,-2.2,1);
+  const fc=[0xe91e63,0xff9800,0x9c27b0,0xf44336,0xffeb3b];for(let i=0;i<42;i++)sph3(0.11,fc[i%5],-4.8+(i*37%96)/10,0.22,-1+(i*53%42)/12);}
+ if(env==='village'||env==='home'||env==='courtyard'){house3(-3.6,-1.2,2.4,0xffe0b2);house3(3.4,-1.5,2.6,0xc8e6c9);tree3(4.8,0.4,1.15);tree3(-4.9,0.2,1);}
+ if(env==='city'){box3(1.6,3,1.4,0x90caf9,-4.2,1.5,-1.6);box3(1.4,2.2,1.3,0xffcc80,-2.4,1.1,-2);box3(1.7,3.5,1.4,0xce93d8,3,1.75,-1.8);box3(1.2,2,1.2,0xa5d6a7,4.7,1,-1);}
+ if(env==='library'||env==='classroom'){box3(10,3.6,0.4,0xefebe9,0,1.8,-2.6);const bc=[0xc62828,0x1565c0,0x2e7d32,0xef6c00,0x6a1b9a];
+  for(let r=0;r<3;r++)for(let i=0;i<13;i++)box3(0.5,0.85,0.22,bc[(i+r)%5],-4.4+i*0.74,0.65+r*1.05,-2.3);}
+ if(env==='road'||env==='procession'){const road=new THREE.Mesh(new THREE.PlaneGeometry(2.6,14),mat(0x78909c,0.9));road.rotation.x=-Math.PI/2;road.position.set(0,0.02,0.5);w.add(road);tree3(-3.9,-0.6,1.25);tree3(4,-0.8,1.3);house3(-4.6,-2.4,2,0xffe0b2);}
+ if(env==='minar'){[-1.8,-0.6,0.6,1.8].forEach((x,i)=>cyl3(0.16,0.34,i===1||i===2?3.8:2.8,0xeceff1,x,(i===1||i===2?1.9:1.4),-1.4));box3(5,0.4,1,0xb0bec5,0,0.2,-1.2);}
+ if(env==='flag'){cyl3(0.06,0.06,4.6,0x37474f,-1.4,2.3,-1);box3(2.5,1.5,0.06,0x006a4e,0,3.7,-1);const disc=new THREE.Mesh(new THREE.CircleGeometry(0.45,24),mat(0xf42a41,0.6));disc.position.set(-0.15,3.7,-0.95);w.add(disc);tree3(3.8,-0.8,1.2);}
+ if(env==='desert'){tree3(4,0,0.85);sph3(0.3,0x2e7d32,-4,0.5,-1);}
+ if(!['river','boat','garden','grove','tree','village','home','courtyard','city','library','classroom','road','procession','minar','flag','desert'].includes(env)){tree3(-4,-1,1.25);tree3(4.1,-1.2,1.4);house3(0,-2.8,2.6,0xffe0b2);}
+ const names=(st.chars||'ছাত্র').split(',').filter(Boolean),cols=[0x6a1b9a,0x00838f,0xc62828,0x2e7d32,0xef6c00];
+ names.forEach((nm,i)=>{T3.chars.push(char3((i-(names.length-1)/2)*1.9,0.5+(i%2)*0.6,cols[i%5]));});
+}
+function drawThree(){const a=ANIM[animI],st=animSteps(a)[animStep],t=(Date.now()-animT0)/1000;
+ const key=animI+'-'+animStep;if(key!==threeKey){threeKey=key;buildThreeScene(st);}
+ // dynamic camera: wide -> tracking -> close-up -> low orbit (Space moto)
+ const phase=(t%16)/16,camA=animAngle+Math.sin(t*0.28)*0.45+phase*1.5;
+ const radius=9.5-Math.sin(phase*Math.PI)*3.4,height=3.4+Math.sin(phase*Math.PI*2)*1.5;
+ T3.camera.position.set(Math.sin(camA)*radius,height,Math.cos(camA)*radius);
+ T3.camera.lookAt(0,1.25,0);
+ T3.particles.rotation.y=t*0.05;T3.particles.position.y=Math.sin(t*0.7)*0.25;
+ T3.shaft.material.opacity=0.10+Math.sin(t*1.6)*0.045;T3.shaft.rotation.z=0.35+Math.sin(t*0.5)*0.06;
+ T3.chars.forEach((c,i)=>{const sw=animPlaying?Math.sin(t*4.2+i*1.7):0;
+  c.g.position.x=c.baseX+(animPlaying?Math.sin(t*1.4+i*2)*0.45:0);
+  c.g.position.y=animPlaying?Math.abs(Math.sin(t*4.2+i))*0.14:0;
+  c.g.rotation.y=Math.sin(t*0.9+i)*0.35;
+  c.armL.rotation.x=sw*0.85;c.armR.rotation.x=-sw*0.85;
+  c.armL.rotation.z=0.25+Math.sin(t*2+i)*0.18;c.armR.rotation.z=-0.25-Math.cos(t*2+i)*0.18;
+  c.legL.rotation.x=-sw*0.75;c.legR.rotation.x=sw*0.75;
+  c.head.rotation.y=Math.sin(t*1.3+i*2)*0.4;});
+ T3.renderer.render(T3.scene,T3.camera);}
+
+// --- fallback 2D renderer (Three.js load na hole) ---
+function drawAnim(){if(threeReady){try{drawThree();return;}catch(e){threeReady=false;$('animCanvas3d').style.display='none';$('animCanvas').style.display='block';}}const cv=$('animCanvas');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
  const a=ANIM[animI],st=animSteps(a)[animStep],t=(Date.now()-animT0)/1000;
  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#8fd3ff');sky.addColorStop(.55,'#dff4ff');sky.addColorStop(.56,'#9ccc65');sky.addColorStop(1,'#558b2f');
  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);

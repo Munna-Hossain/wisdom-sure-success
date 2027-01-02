@@ -27,6 +27,6 @@
  "orientation": "portrait",
  "scope": "./",
  "short_name": "SSC Timer",
- "start_url": "./index.html?v=first9",
+ "start_url": "./index.html?v=first10",
  "theme_color": "#6a1b9a"
 }
